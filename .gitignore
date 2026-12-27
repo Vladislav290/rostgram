@@ -1,0 +1,17 @@
+.gradle/
+.kotlin/
+build/
+rust/target/
+shots/
+local.properties
+
+# Keys and signing never leave the owner's computer.
+keys.properties
+*.jks
+*.keystore
+signing.txt
+
+# Put here by tools/get-tdlib.ps1 and tools/build-rust.ps1.
+tdlib/src/main/java/org/
+tdlib/src/main/jniLibs/
+app/src/main/jniLibs/

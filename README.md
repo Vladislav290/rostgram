@@ -1,4 +1,4 @@
-<p align="center"><img src="avatar.png" width="128" alt="RostGram"></p>
+<p align="center"><img src="docs/avatar.png" width="128" alt="RostGram"></p>
 
 # RostGram
 
@@ -9,11 +9,11 @@ An unofficial Telegram client for Android, written from scratch in Kotlin, Jetpa
 > This is an early version. It builds and passes its tests, but has not been checked with a real account on a phone yet. What it lacks is written below.
 
 <p align="center">
-  <img src="chats.webp" width="19%" alt="chats">
-  <img src="chat.webp" width="19%" alt="chat">
-  <img src="chat-black.webp" width="19%" alt="chat-black">
-  <img src="look.webp" width="19%" alt="look">
-  <img src="call.webp" width="19%" alt="call">
+  <img src="docs/screens/chats.webp" width="19%" alt="chats">
+  <img src="docs/screens/chat.webp" width="19%" alt="chat">
+  <img src="docs/screens/chat-black.webp" width="19%" alt="chat-black">
+  <img src="docs/screens/look.webp" width="19%" alt="look">
+  <img src="docs/screens/call.webp" width="19%" alt="call">
 </p>
 
 The pictures are real screens of the app, the people and the messages are invented.

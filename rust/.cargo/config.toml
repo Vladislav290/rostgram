@@ -1,0 +1,5 @@
+[build]
+# The keys of the computer are not needed: everything is in Cargo.lock.
+
+[net]
+retry = 3

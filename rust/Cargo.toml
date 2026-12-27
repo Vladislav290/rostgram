@@ -1,0 +1,32 @@
+[package]
+name = "rost"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "The native part of RostGram: chats sealed with a phrase, themes and links"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+aes-gcm = { version = "0.10", default-features = false, features = ["aes", "alloc"] }
+base64 = { version = "0.22", default-features = false, features = ["alloc"] }
+getrandom = "0.2"
+hmac = "0.12"
+jni = { version = "0.21", default-features = false }
+scrypt = { version = "0.11", default-features = false }
+sha2 = "0.10"
+unicode-normalization = "0.1"
+zeroize = "1"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+# The key is derived a thousand times slower without optimization.
+[profile.dev.package."*"]
+opt-level = 3
