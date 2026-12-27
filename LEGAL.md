@@ -1,0 +1,19 @@
+# What RostGram is made of
+
+RostGram is an unofficial app. It is not connected with Telegram and is not approved by it. The name Telegram belongs to its owner.
+
+The code in this repository is under the GNU General Public License, version 3 or later.
+
+| Part | License | How it is used |
+| --- | --- | --- |
+| [TDLib](https://github.com/tdlib/td) | Boost 1.0 | in the build of [TGX-Android/tdlib](https://github.com/TGX-Android/tdlib), fetched by `tools/get-tdlib.ps1` |
+| [OpenSSL](https://www.openssl.org) | Apache 2.0 | together with TDLib |
+| [ntgcalls](https://github.com/pytgcalls/ntgcalls) | LGPL 3.0 | sound of calls, an unchanged library from Maven Central |
+| [WebRTC](https://webrtc.org) | BSD 3-Clause | inside ntgcalls |
+| [tor-android](https://github.com/guardianproject/tor-android) and [Tor](https://www.torproject.org) | BSD 3-Clause | an unchanged library from Maven Central |
+| [RustCrypto](https://github.com/RustCrypto): aes-gcm, scrypt, hmac, sha2 | MIT or Apache 2.0 | the cipher of chats with a phrase |
+| [Jetpack Compose, Media3](https://developer.android.com/jetpack) and [Material Icons](https://fonts.google.com/icons) | Apache 2.0 | the interface and video |
+| [Coil](https://github.com/coil-kt/coil), [Lottie](https://github.com/airbnb/lottie-android), [ZXing](https://github.com/zxing/zxing) | Apache 2.0 | pictures, animated stickers, QR codes |
+| [Onest](https://github.com/simpals/onest) | OFL 1.1 | the font |
+
+This product uses software developed by the Tor Project but is not produced, sponsored or endorsed by it.
