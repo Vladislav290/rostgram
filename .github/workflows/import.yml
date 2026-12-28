@@ -33,7 +33,7 @@ jobs:
           git config user.name "$GITHUB_ACTOR"
           git config user.email "$GITHUB_ACTOR_ID+$GITHUB_ACTOR@users.noreply.github.com"
           git add -A
-          printf 'RostGram 0.1.0\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\n' > "$RUNNER_TEMP/message"
+          printf 'RostGram 2.0.0\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\n' > "$RUNNER_TEMP/message"
           git commit -qF "$RUNNER_TEMP/message"
           git push
 
@@ -54,14 +54,10 @@ jobs:
             for part in "$apk".part?? "$apk.sha256"; do gh release delete-asset "$tag" "$part" -y; done
           fi
 
-      # The first releases were made before the sources were here: their tags move to them.
+      # The release is made first, so that the APK can be put together: its tag moves to these sources.
       - name: Point the release at the sources.
         run: |
           set -euo pipefail
-          tag=$(gh release view --json tagName --jq .tagName 2>/dev/null || true)
-          [ -n "$tag" ] || exit 0
-          if gh release view "$tag" --json assets --jq '.assets[].name' | grep -qx source.zip; then
-            git tag -f "$tag"
-            git push -f origin "refs/tags/$tag"
-            gh release delete-asset "$tag" source.zip -y
-          fi
+          [ "$(gh release view --json tagName --jq .tagName)" = v2.0.0 ] || exit 0
+          git tag -f v2.0.0
+          git push -f origin refs/tags/v2.0.0
