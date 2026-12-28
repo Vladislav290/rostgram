@@ -74,6 +74,12 @@ object Demo {
     private fun file(id: Int) = TdApi.File(id, 40_000, 40_000, TdApi.LocalFile("", true, false, false, false, 0, 0, 0), TdApi.RemoteFile("", "", false, true, 40_000))
 
     fun fill() {
+        io.github.rostgram.core.Td.accounts.value = listOf(io.github.rostgram.core.Line(0) to "Влад", io.github.rostgram.core.Line(1) to "Рабочий").map { (line, name) ->
+            line.face.value = io.github.rostgram.core.Face(ME + line.slot, name, 3 + line.slot, null)
+            line.auth.value = TdApi.AuthorizationStateReady()
+            line.unread.value = line.slot * 4
+            line
+        }
         Store.chats.clear()
         Store.users.clear()
         listOf(user(ME, "Влад", "", 3), user(ANNA, "Анна", "Лесная", 2, true), user(2, "Максим", "", 5), user(3, "Оля", "Р.", 0), user(4, "Тимур", "", 1), user(5, "Мама", "", 6)).forEach { Store.users[it.id] = it }

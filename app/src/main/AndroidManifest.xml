@@ -42,16 +42,12 @@
         android:theme="@style/Start">
 
         <activity
-            android:name=".MainActivity"
+            android:name=".Screen"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density|fontScale|locale|layoutDirection"
             android:exported="true"
             android:launchMode="singleTask"
             android:showWhenLocked="false"
             android:windowSoftInputMode="adjustResize">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -65,6 +61,78 @@
             </intent-filter>
         </activity>
 
+        <!-- One of these is on at a time: that is the icon in the launcher. See ui/Icons.kt. -->
+        <activity-alias android:name=".MainActivity" android:enabled="true" android:exported="true"
+            android:icon="@mipmap/ic_launcher" android:label="RostGram" android:targetActivity=".Screen">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".icon.Amoled" android:enabled="false" android:exported="true"
+            android:icon="@mipmap/ic_launcher_amoled" android:label="RostGram" android:targetActivity=".Screen">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".icon.Mono" android:enabled="false" android:exported="true"
+            android:icon="@mipmap/ic_launcher_mono" android:label="RostGram" android:targetActivity=".Screen">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".icon.Midnight" android:enabled="false" android:exported="true"
+            android:icon="@mipmap/ic_launcher_midnight" android:label="RostGram" android:targetActivity=".Screen">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".icon.Iris" android:enabled="false" android:exported="true"
+            android:icon="@mipmap/ic_launcher_iris" android:label="RostGram" android:targetActivity=".Screen">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".icon.Sunset" android:enabled="false" android:exported="true"
+            android:icon="@mipmap/ic_launcher_sunset" android:label="RostGram" android:targetActivity=".Screen">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".icon.Sea" android:enabled="false" android:exported="true"
+            android:icon="@mipmap/ic_launcher_sea" android:label="RostGram" android:targetActivity=".Screen">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".icon.Cherry" android:enabled="false" android:exported="true"
+            android:icon="@mipmap/ic_launcher_cherry" android:label="RostGram" android:targetActivity=".Screen">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".icon.Gold" android:enabled="false" android:exported="true"
+            android:icon="@mipmap/ic_launcher_gold" android:label="RostGram" android:targetActivity=".Screen">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".icon.Rainbow" android:enabled="false" android:exported="true"
+            android:icon="@mipmap/ic_launcher_rainbow" android:label="RostGram" android:targetActivity=".Screen">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
         <service
             android:name=".phone.KeepService"
             android:exported="false"
@@ -77,6 +145,8 @@
             android:name=".call.CallService"
             android:exported="false"
             android:foregroundServiceType="phoneCall|microphone" />
+
+        <service android:name=".phone.LookJob" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
 
         <receiver android:name=".call.CallButtons" android:exported="false" />
         <receiver android:name=".phone.NoteButtons" android:exported="false" />

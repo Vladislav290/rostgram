@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.sp
 import io.github.rostgram.core.Prefs
 import io.github.rostgram.core.Rost
 import io.github.rostgram.core.Td
+import io.github.rostgram.core.Tunnel
 import io.github.rostgram.core.TdError
 import io.github.rostgram.core.say
 import org.drinkless.tdlib.TdApi
@@ -67,6 +68,11 @@ object Links {
                     if (info.chatId != 0L) Way.asked = info.chatId else Way.invite = Way.Invite(link, info.title, info.memberCount, info.createsJoinRequest)
                 }
                 is TdApi.InternalLinkTypeStickerSet -> Way.stickers = type.stickerSetName
+                is TdApi.InternalLinkTypeProxy -> {
+                    // Only added: a message must not be able to change the way out by itself.
+                    Tunnel.add(link)
+                    on { Way.go(Place.Part("connection")) }
+                }
                 null -> browser(link)
                 else -> if (link.startsWith("tg:")) Td.troubles.tryEmit(say("Такие ссылки RostGram ещё не открывает", "RostGram cannot open such links yet")) else browser(link)
             }

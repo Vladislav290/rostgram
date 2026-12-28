@@ -67,6 +67,42 @@ fun TdApi.ChatList.key(): Int = when (this) {
     else -> Int.MIN_VALUE
 }
 
+/**
+ * What was read in ghost mode. The server and the other side do not hear of it, but the number at the chat has to go:
+ * for each chat it is remembered how many of the unread messages the person has already seen.
+ */
+object Peeked {
+    private val counts: ConcurrentHashMap<String, Int> by lazy {
+        ConcurrentHashMap(Prefs.peeked.split(';').mapNotNull { one -> one.substringAfter('=', "").toIntOrNull()?.let { one.substringBefore('=') to it } }.toMap())
+    }
+
+    private fun key(chat: Long) = "${Td.active.slot}/$chat"
+    private fun save() {
+        Prefs.peeked = counts.entries.joinToString(";") { "${it.key}=${it.value}" }
+    }
+
+    fun left(chat: Long, unread: Int): Int = (unread - (counts[key(chat)] ?: 0)).coerceAtLeast(0)
+
+    fun all(chat: Long, unread: Int) {
+        if (unread <= 0 || counts.put(key(chat), unread) == unread) return
+        save()
+        Store.touch()
+    }
+
+    /** Some of them were really read, here or on another device. */
+    fun trim(chat: Long, unread: Int) {
+        val old = counts[key(chat)] ?: return
+        if (unread >= old) return
+        if (unread > 0) counts[key(chat)] = unread else counts.remove(key(chat))
+        save()
+    }
+
+    /** The account is gone. */
+    fun forget(slot: Int) {
+        if (counts.keys.removeIf { it.startsWith("$slot/") }) save()
+    }
+}
+
 /** Everything TDLib has told so far. It is written on TDLib's thread only and read from anywhere. */
 object Store {
     val users = ConcurrentHashMap<Long, TdApi.User>()
@@ -167,6 +203,7 @@ object Store {
             is TdApi.UpdateChatReadInbox -> chats[update.chatId]?.let {
                 it.lastReadInboxMessageId = update.lastReadInboxMessageId
                 it.unreadCount = update.unreadCount
+                Peeked.trim(update.chatId, update.unreadCount)
             }
             is TdApi.UpdateChatReadOutbox -> chats[update.chatId]?.lastReadOutboxMessageId = update.lastReadOutboxMessageId
             is TdApi.UpdateChatDraftMessage -> chats[update.chatId]?.let {
@@ -222,14 +259,14 @@ object Store {
         return ChatRow(
             id = chat.id,
             title = title(chat),
-            preview = draft.ifEmpty { last?.let(Words::preview).orEmpty() },
+            preview = if (Locks.has(chat.id)) say("Чат закрыт", "The chat is locked") else draft.ifEmpty { last?.let(Words::preview).orEmpty() },
             author = if (draft.isEmpty() && group && last != null && !Words.service(last.content)) {
                 if (last.isOutgoing) say("Ты", "You") else name(last.senderId).substringBefore(' ')
             } else "",
-            draft = draft.isNotEmpty(),
+            draft = draft.isNotEmpty() && !Locks.has(chat.id),
             typing = action(chat.id, group),
             time = last?.date ?: 0,
-            unread = chat.unreadCount,
+            unread = Peeked.left(chat.id, chat.unreadCount),
             mentions = chat.unreadMentionCount,
             marked = chat.isMarkedAsUnread,
             muted = muted(chat),

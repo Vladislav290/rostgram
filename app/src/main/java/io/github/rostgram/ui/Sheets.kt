@@ -1,5 +1,6 @@
 package io.github.rostgram.ui
 
+import androidx.compose.material.icons.rounded.Bookmark
 import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -116,6 +117,14 @@ fun MessageMenu(bubble: Bubble, chat: TdApi.Chat, close: () -> Unit, onReply: ()
             if (text.isNotEmpty() && message.canBeSaved) Line(say("Скопировать", "Copy"), icon = Icons.Rounded.ContentCopy, onClick = { Links.copy(text, secret = chat.type is TdApi.ChatTypeSecret || Phrases.entry(chat.id) != null); close() })
             if (can?.canBeEdited == true && Words.text(message.content) != null) Line(say("Изменить", "Edit"), icon = Icons.Rounded.Edit, onClick = { onEdit(); close() })
             if (can?.canBeForwarded == true) Line(say("Переслать", "Forward"), icon = Icons.AutoMirrored.Rounded.Forward, onClick = { onForward(); close() })
+            // The sealed text stays in its chat, see Forward.
+            if (Prefs.saveButton && can?.canBeForwarded == true && !message.isOutgoing && Phrases.entry(chat.id) == null) Line(say("В избранное", "To saved messages"), icon = Icons.Rounded.Bookmark, onClick = {
+                act {
+                    val saved = Td.ask(TdApi.CreatePrivateChat(Store.me, false)).id
+                    Td.ask(TdApi.ForwardMessages(saved, null, message.chatId, longArrayOf(message.id), TdApi.MessageSendOptions().apply { disableNotification = true }, false, false))
+                    Td.troubles.tryEmit(say("Сохранено в избранном", "Kept in saved messages"))
+                }
+            })
             if (can?.canBePinned == true) Line(if (message.isPinned) say("Открепить", "Unpin") else say("Закрепить", "Pin"), icon = Icons.Rounded.PushPin, onClick = {
                 act { if (message.isPinned) Td.ask(TdApi.UnpinChatMessage(message.chatId, message.id)) else Td.ask(TdApi.PinChatMessage(message.chatId, message.id, true, false)) }
             })

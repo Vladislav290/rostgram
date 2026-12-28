@@ -1,5 +1,6 @@
 package io.github.rostgram.ui
 
+import androidx.compose.foundation.combinedClickable
 import android.graphics.BitmapFactory
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.SizeTransform
@@ -80,13 +81,14 @@ import kotlinx.coroutines.withContext
 import org.drinkless.tdlib.TdApi
 
 /** Everything that can be pressed gives way a little under the finger. */
-fun Modifier.press(shape: Shape? = null, enabled: Boolean = true, onClick: () -> Unit): Modifier = composed {
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
+fun Modifier.press(shape: Shape? = null, enabled: Boolean = true, onLong: (() -> Unit)? = null, onClick: () -> Unit): Modifier = composed {
     val touch = remember { MutableInteractionSource() }
     val pressed by touch.collectIsPressedAsState()
     val scale by animateFloatAsState(if (pressed) 0.965f else 1f, spring(Spring.DampingRatioMediumBouncy, Spring.StiffnessMedium), label = "press")
     graphicsLayer { scaleX = scale; scaleY = scale }
         .let { if (shape != null) it.clip(shape) else it }
-        .clickable(touch, androidx.compose.material3.ripple(), enabled, role = Role.Button, onClick = onClick)
+        .combinedClickable(touch, androidx.compose.material3.ripple(), enabled, role = Role.Button, onLongClick = onLong, onClick = onClick)
 }
 
 /** Follows a file and, if asked, brings it. */
@@ -191,7 +193,7 @@ fun TopLine(title: String, onBack: (() -> Unit)?, modifier: Modifier = Modifier,
 fun Group(title: String? = null, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     Column(modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(bottom = 14.dp)) {
         if (title != null) Text(title, Modifier.padding(start = 14.dp, top = 6.dp, bottom = 8.dp), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
-        Column(Modifier.clip(RoundedCornerShape(26.dp)), verticalArrangement = Arrangement.spacedBy(3.dp), content = content)
+        Column(Modifier.clip(RoundedCornerShape(Style.now.group.dp)), verticalArrangement = Arrangement.spacedBy(3.dp), content = content)
     }
 }
 

@@ -165,7 +165,7 @@ fun ChatScreen(id: Long, target: Long) {
             if (at >= 0) {
                 val far = Math.abs(at - list.firstVisibleItemIndex) > 30
                 val middle = -(list.layoutInfo.viewportSize.height / 3)
-                if (far || Prefs.calm) list.scrollToItem(at, middle) else list.animateScrollToItem(at, middle)
+                if (far || Prefs.still) list.scrollToItem(at, middle) else list.animateScrollToItem(at, middle)
                 flash = message
                 delay(1300)
                 flash = 0
@@ -192,7 +192,7 @@ fun ChatScreen(id: Long, target: Long) {
     // A new message is followed only if the person was at the end already, or has sent it.
     val newest = bubbles.firstOrNull()
     LaunchedEffect(newest?.id) {
-        if (newest != null && (list.firstVisibleItemIndex <= 2 || newest.message.sendingState != null)) if (Prefs.calm) list.scrollToItem(0) else list.animateScrollToItem(0)
+        if (newest != null && (list.firstVisibleItemIndex <= 2 || newest.message.sendingState != null)) if (Prefs.still) list.scrollToItem(0) else list.animateScrollToItem(0)
     }
 
     val colors = chatColors
@@ -220,6 +220,7 @@ fun ChatScreen(id: Long, target: Long) {
                     }
                 }
             }
+            if (Store.writable(chat)) Chroma(newest?.id, Modifier.align(Alignment.BottomCenter))
             if (!ready && bubbles.isEmpty()) LoadingIndicator(Modifier.align(Alignment.Center).size(56.dp))
             if (ready && bubbles.isEmpty()) Text(say("Здесь пока ни слова", "Not a word here yet"), Modifier.align(Alignment.Center).clip(leaf()).background(colors.theirs).padding(horizontal = 20.dp, vertical = 12.dp), color = colors.onTheirs)
             val down by remember { derivedStateOf { list.firstVisibleItemIndex > 4 } }
@@ -228,7 +229,8 @@ fun ChatScreen(id: Long, target: Long) {
                     Surface(Modifier.size(48.dp).press(leaf(50, 20)) { scope.launch { talk.toEnd(); if (list.firstVisibleItemIndex > 40) list.scrollToItem(20); list.animateScrollToItem(0) } }, leaf(50, 20), MaterialTheme.colorScheme.surfaceContainerHigh, shadowElevation = 3.dp) {
                         Box(contentAlignment = Alignment.Center) { Icon(Icons.Rounded.KeyboardArrowDown, say("К новым", "To the newest")) }
                     }
-                    if (chat.unreadCount > 0) Count(chat.unreadCount, false, Modifier.align(Alignment.TopCenter).graphicsLayer { translationY = -10.dp.toPx() })
+                    val left = io.github.rostgram.core.Peeked.left(chat.id, chat.unreadCount)
+                if (left > 0) Count(left, false, Modifier.align(Alignment.TopCenter).graphicsLayer { translationY = -10.dp.toPx() })
                 }
             }
         }
@@ -236,7 +238,7 @@ fun ChatScreen(id: Long, target: Long) {
             Store.joinable(chat) -> Bottom { Button({ Td.act { Td.ask(TdApi.JoinChat(id)) } }, Modifier.fillMaxWidth().padding(12.dp).height(52.dp)) { Text(say("Вступить", "Join")) } }
             chat.type is TdApi.ChatTypeSecret && !Store.writable(chat) -> {
                 val state = Store.secrets[(chat.type as TdApi.ChatTypeSecret).secretChatId]?.state
-                Bottom { Note(if (state is TdApi.SecretChatStatePending) say("Жду, пока собеседник появится в сети и примет ключ", "Waiting for the other side to come online and take the key") else say("Секретный чат закрыт", "The secret chat is closed")) }
+                Bottom { Notice(if (state is TdApi.SecretChatStatePending) say("Жду, пока собеседник появится в сети и примет ключ", "Waiting for the other side to come online and take the key") else say("Секретный чат закрыт", "The secret chat is closed")) }
             }
             chat.blockList != null -> Bottom { TextButton({ Td.act { Td.ask(TdApi.SetMessageSenderBlockList(sender(chat), null)) } }, Modifier.fillMaxWidth().height(56.dp)) { Text(say("Разблокировать", "Unblock")) } }
             !Store.writable(chat) -> Bottom { val muted = Store.muted(chat); TextButton({ Td.act { mute(id, !muted) } }, Modifier.fillMaxWidth().height(56.dp)) { Text(if (muted) say("Включить звук", "Unmute") else say("Выключить звук", "Mute")) } }
@@ -261,7 +263,7 @@ fun sender(chat: TdApi.Chat): TdApi.MessageSender = Store.person(chat)?.let { Td
 private fun Bottom(content: @Composable () -> Unit) = Surface(color = MaterialTheme.colorScheme.surfaceContainer) { Box(Modifier.fillMaxWidth().navigationBarsPadding()) { content() } }
 
 @Composable
-private fun Note(text: String) = Text(text, Modifier.fillMaxWidth().padding(18.dp), textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurfaceVariant)
+private fun Notice(text: String) = Text(text, Modifier.fillMaxWidth().padding(18.dp), textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurfaceVariant)
 
 @Composable
 private fun Day(text: String) = Box(Modifier.fillMaxWidth().padding(vertical = 10.dp), contentAlignment = Alignment.Center) {
@@ -345,7 +347,7 @@ private fun Writer(chat: TdApi.Chat, reply: TdApi.Message?, editing: TdApi.Messa
         if (text.text.isNotEmpty() && editing == null && !(Prefs.ghost && Prefs.ghostTyping)) Td.call { TdApi.SendChatAction(id, null, "", TdApi.ChatActionTyping()) }
     }
 
-    fun send() {
+    fun send(how: Send.How = Send.How()) {
         val typed = text.text
         if (typed.isBlank()) return
         val edited = editing
@@ -355,7 +357,7 @@ private fun Writer(chat: TdApi.Chat, reply: TdApi.Message?, editing: TdApi.Messa
         dropEdit()
         Td.act {
             try {
-                if (edited != null) Send.edit(edited, typed) else Send.text(id, typed, answered)
+                if (edited != null) Send.edit(edited, typed) else Send.text(id, typed, answered, how)
             } catch (error: Exception) {
                 // Nothing that was typed gets lost.
                 if (text.text.isEmpty()) text = TextFieldValue(typed, TextRange(typed.length))
@@ -366,6 +368,7 @@ private fun Writer(chat: TdApi.Chat, reply: TdApi.Message?, editing: TdApi.Messa
 
     val recorder = remember { Recorder(context) }
     var recording by remember { mutableStateOf(false) }
+    var later by remember { mutableStateOf(false) }
     DisposableEffect(recorder) { onDispose { recorder.stop(false) } }
     val microphone = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { if (it) recording = recorder.start() }
     BackHandler(panel) { panel = false }
@@ -412,7 +415,7 @@ private fun Writer(chat: TdApi.Chat, reply: TdApi.Message?, editing: TdApi.Messa
                 }
                 val writes = text.text.isNotBlank() || editing != null
                 Surface(
-                    Modifier.padding(start = 8.dp).size(54.dp).press(leaf(50, 20)) {
+                    Modifier.padding(start = 8.dp).size(54.dp).press(leaf(50, 20), onLong = if (text.text.isNotBlank() && editing == null) ({ later = true }) else null) {
                         when {
                             writes -> send()
                             recording -> {
@@ -443,6 +446,7 @@ private fun Writer(chat: TdApi.Chat, reply: TdApi.Message?, editing: TdApi.Messa
             }
         }
     }
+    if (later) LaterSheet(secret, { later = false }) { send(it) }
     // The keyboard and the panel are never open together.
     val open = WindowInsets.ime.getBottom(LocalDensity.current) > 0
     LaunchedEffect(open) { if (open) panel = false }

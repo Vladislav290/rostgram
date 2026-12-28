@@ -140,7 +140,7 @@ fun Stick(sticker: TdApi.Sticker, modifier: Modifier = Modifier, moving: Boolean
                     }
                 }
                 if (animation == null) thumb?.path?.let { AsyncImage(it, null, Modifier.fillMaxSize()) }
-                if (moving && !Prefs.calm) LottieAnimation(animation, Modifier.fillMaxSize(), iterations = LottieConstants.IterateForever)
+                if (moving && !Prefs.still) LottieAnimation(animation, Modifier.fillMaxSize(), iterations = LottieConstants.IterateForever)
                 else LottieAnimation(animation, { 0f }, Modifier.fillMaxSize())
             }
             path != null && sticker.format is TdApi.StickerFormatWebp -> AsyncImage(path, sticker.emoji, Modifier.fillMaxSize(), contentScale = ContentScale.Fit)

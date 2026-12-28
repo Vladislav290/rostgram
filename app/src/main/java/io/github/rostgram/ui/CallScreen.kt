@@ -69,6 +69,7 @@ fun CallScreen(live: Live) {
     val context = LocalContext.current
     val colors = MaterialTheme.colorScheme
     val user = Store.users[live.user]
+    val name = live.name.ifEmpty { Store.name(user) }
     val ringing = !live.outgoing && live.stage == Live.Stage.Ringing
     val talking = live.stage == Live.Stage.Talking || live.stage == Live.Stage.Weak
     val microphone = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { given ->
@@ -92,16 +93,16 @@ fun CallScreen(live: Live) {
         Column(Modifier.fillMaxSize().systemBarsPadding().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Spacer(Modifier.weight(0.7f))
             Box(contentAlignment = Alignment.Center) {
-                if (!live.over && !Prefs.calm) {
+                if (!live.over && !Prefs.still) {
                     val waves = rememberInfiniteTransition(label = "waves")
                     for (i in 0..2) {
                         val part by waves.animateFloat(0f, 1f, infiniteRepeatable(tween(if (talking) 4200 else 2400, i * 700, EaseOutCubic), RepeatMode.Restart), label = "wave$i")
                         Box(Modifier.size(150.dp).graphicsLayer { scaleX = 1 + part * 0.9f; scaleY = 1 + part * 0.9f; alpha = (1 - part) * 0.28f }.background(colors.primary, leaf(50, 14)))
                     }
                 }
-                UserAvatar(user, 150.dp)
+                if (user != null) UserAvatar(user, 150.dp) else Avatar(name, 0, null, 0, 150.dp)
             }
-            Text(Store.name(user), Modifier.padding(top = 34.dp), style = MaterialTheme.typography.displaySmall, textAlign = TextAlign.Center)
+            Text(name, Modifier.padding(top = 34.dp), style = MaterialTheme.typography.displaySmall, textAlign = TextAlign.Center)
             var clock by remember { mutableLongStateOf(0L) }
             LaunchedEffect(live.since) { while (live.since > 0) { clock = System.currentTimeMillis() - live.since; delay(500) } }
             val status = when (live.stage) {
@@ -140,7 +141,7 @@ fun CallScreen(live: Live) {
 private fun Key(icon: ImageVector, name: String, back: Color, front: Color, onClick: () -> Unit) {
     val color by animateColorAsState(back, label = "key")
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Box(Modifier.size(78.dp).press(RoundedCornerShape(topStartPercent = 50, topEndPercent = 50, bottomEndPercent = 20, bottomStartPercent = 50), onClick = onClick).background(color), contentAlignment = Alignment.Center) { Icon(icon, name, Modifier.size(32.dp), front) }
+        Box(Modifier.size(78.dp).press(RoundedCornerShape(50), onClick = onClick).background(color), contentAlignment = Alignment.Center) { Icon(icon, name, Modifier.size(32.dp), front) }
         Text(name, Modifier.padding(top = 8.dp), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }

@@ -62,13 +62,69 @@ class ShotTest {
     @Test fun chats() = shot("chats") { io.github.rostgram.ui.Chats() }
     @Test fun chatsLight() = shot("chats-light", mode = 1) { io.github.rostgram.ui.Chats() }
     @Test fun chat() = shot("chat") { io.github.rostgram.ui.ChatScreen(Demo.ANNA, 0) }
+    @Test fun chroma() { Prefs.calm = false; Prefs.chroma = 2; shot("chroma") { io.github.rostgram.ui.ChatScreen(Demo.ANNA, 0) } }
     @Test fun chatLight() = shot("chat-light", "sky", 1) { io.github.rostgram.ui.ChatScreen(Demo.ANNA, 0) }
     @Test fun chatBlack() = shot("chat-black", "iris", 2, true) { io.github.rostgram.ui.ChatScreen(Demo.GROUP, 0) }
+    @Test fun unsafe() { io.github.rostgram.core.Guard.signs.value = listOf("/data/local/tmp/ksud"); shot("unsafe") { io.github.rostgram.ui.Chats() }; io.github.rostgram.core.Guard.signs.value = emptyList() }
+    @Test fun compact() { Prefs.style = 1; shot("compact") { io.github.rostgram.ui.Chats() }; Prefs.style = 0 }
+    @Test fun cards() { Prefs.style = 2; shot("cards", "iris") { io.github.rostgram.ui.Chats() }; Prefs.style = 0 }
+    @Test fun work() = shot("work") { SettingsPart("work") }
+    @Test fun servers() { io.github.rostgram.core.Tunnel.kept.value = listOf("vless://11111111-2222-4333-8444-555555555555@example.com:443?security=reality&pbk=x#Мой сервер", "bitmask://Amsterdam", "tg://proxy?server=proxy.example&port=443&secret=ee").map { io.github.rostgram.core.Tunnel.Kept(it) }; Prefs.tunnel = true; io.github.rostgram.core.Tunnel.state.value = io.github.rostgram.core.TorLink.State.On; shot("servers") { SettingsPart("connection") }; Prefs.tunnel = false; io.github.rostgram.core.Tunnel.state.value = io.github.rostgram.core.TorLink.State.Off }
+    @Test fun accounts() = shot("accounts") { Box(contentAlignment = androidx.compose.ui.Alignment.BottomCenter) { io.github.rostgram.ui.AccountList {} } }
+    @Test fun settingsLight() = shot("settings-light", mode = 1) { SettingsScreen() }
     @Test fun settings() = shot("settings") { SettingsScreen() }
     @Test fun look() = shot("look", "dawn") { SettingsPart("look") }
     @Test fun privacy() = shot("privacy", mode = 1) { SettingsPart("privacy") }
-    @Test fun tor() = shot("tor") { SettingsPart("tor") }
+    @Test fun tor() = shot("tor") { SettingsPart("connection") }
     @Test fun login() = shot("login", mode = 1) { Login(TdApi.AuthorizationStateWaitPhoneNumber()) }
     @Test fun hello() { Prefs.greeted = false; shot("hello") { Login(TdApi.AuthorizationStateWaitPhoneNumber()) } }
     @Test fun call() = shot("call") { CallScreen(Live(1, Demo.ANNA, true, Live.Stage.Talking, listOf("🌱", "🚀", "🐳", "🍓"), System.currentTimeMillis() - 83_000)) }
+
+    /** A chat that was read in ghost mode loses its number, and gets a new one only for what comes later. */
+    @Test fun peeked() {
+        val p = io.github.rostgram.core.Peeked
+        org.junit.Assert.assertEquals(3, p.left(5, 3))
+        p.all(5, 3)
+        org.junit.Assert.assertEquals(0, p.left(5, 3))
+        p.trim(5, 5)
+        org.junit.Assert.assertEquals(2, p.left(5, 5))
+        p.trim(5, 1)
+        org.junit.Assert.assertEquals(0, p.left(5, 1))
+        p.trim(5, 0)
+        org.junit.Assert.assertEquals(1, p.left(5, 1))
+    }
+
+    /** Each account keeps its invented phone until the person asks for another, and nothing of the real one is in it. */
+    @Test fun mask() {
+        val mask = io.github.rostgram.core.Mask
+        val first = mask.of(1)
+        org.junit.Assert.assertEquals(first, mask.of(1))
+        mask.renew(1)
+        org.junit.Assert.assertNotEquals(first, mask.of(1))
+        org.junit.Assert.assertEquals("en", mask.of(1).language)
+        org.junit.Assert.assertNotEquals(android.os.Build.MODEL, mask.of(1).model)
+    }
+
+    /** A picture gives its strongest colour, and settings come back as they were, but not those of the phone. */
+    @Test fun colorsAndSettings() {
+        val picture = Bitmap.createBitmap(60, 60, Bitmap.Config.ARGB_8888).apply { eraseColor(0xFF888888.toInt()); for (x in 0 until 60) for (y in 0 until 20) setPixel(x, y, 0xFFE02040.toInt()) }
+        val seed = io.github.rostgram.ui.OwnIcon.seed(picture)
+        org.junit.Assert.assertTrue(seed.red > 0.7f && seed.green < 0.4f)
+        Prefs.corner = 11
+        Prefs.tor = true
+        val copy = Prefs.dump()
+        org.junit.Assert.assertFalse(copy.has("tor"))
+        Prefs.corner = 20
+        Prefs.load(copy)
+        org.junit.Assert.assertEquals(11, Prefs.corner)
+        Prefs.tor = false
+        io.github.rostgram.core.Locks.set(5, true)
+        io.github.rostgram.core.Locks.shut()
+        org.junit.Assert.assertTrue(io.github.rostgram.core.Locks.closed(5))
+        io.github.rostgram.core.Locks.open(5)
+        org.junit.Assert.assertFalse(io.github.rostgram.core.Locks.closed(5))
+        io.github.rostgram.core.Locks.set(5, false)
+        for (hour in 0..23) { val now = java.time.LocalDateTime.of(2027, 1, 31, hour, 30); org.junit.Assert.assertTrue(io.github.rostgram.ui.moments(now).all { it.second > now }) }
+    }
+    @Test fun icons() = shot("icons") { androidx.compose.foundation.layout.Column { io.github.rostgram.ui.IconPart() } }
 }

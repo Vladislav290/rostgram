@@ -21,8 +21,8 @@ android {
         applicationId = "io.github.rostgram"
         minSdk = 31
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 4
+        versionName = "2.0.0"
         buildConfigField("int", "API_ID", secret("API_ID").ifEmpty { "0" })
         buildConfigField("String", "API_HASH", "\"${secret("API_HASH")}\"")
         ndk { abiFilters += "arm64-v8a" }
@@ -66,7 +66,8 @@ android {
     }
 
     packaging {
-        jniLibs.useLegacyPackaging = false
+        // Snowflake and lyrebird are programs, Android starts them only from unpacked files.
+        jniLibs.useLegacyPackaging = true
         resources.excludes += "META-INF/**"
     }
 

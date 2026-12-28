@@ -231,7 +231,16 @@ class Talk(val chat: Long) {
 
     /** Tells the other side that the messages were read, unless the person hides it. */
     fun seen(ids: List<Long>, force: Boolean = false) {
-        if (ids.isEmpty() || (Prefs.ghost && !force)) return
+        if (ids.isEmpty()) return
+        if (Prefs.ghost && !force) {
+            // Nobody hears of it, but the person has seen everything down to the newest one.
+            val newest = synchronized(all) { all.values.firstOrNull { !it.isOutgoing }?.id }
+            if (atEnd.value && newest in ids) {
+                Peeked.all(chat, Store.chats[chat]?.unreadCount ?: 0)
+                io.github.rostgram.phone.Notes.hush(chat)
+            }
+            return
+        }
         Td.scope.launch { Td.call { TdApi.ViewMessages(chat, ids.toLongArray(), TdApi.MessageSourceChatHistory(), false) } }
     }
 

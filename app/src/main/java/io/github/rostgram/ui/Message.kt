@@ -215,7 +215,7 @@ private fun Inside(bubble: Bubble, chat: TdApi.Chat, ink: Ink, bare: Boolean, na
             is TdApi.MessagePhoto -> {
                 if (vanishing || content.isSecret) Vanish(message, ink, say("Исчезающее фото", "Disappearing photo")) else {
                     val size = content.photo.size(900)
-                    Picture(size?.photo, content.photo.minithumbnail, Modifier.padding(horizontal = 4.dp).widthIn(min = 170.dp, max = 330.dp).fillMaxWidth().aspectRatio(ratio(size?.width ?: 1, size?.height ?: 1).coerceIn(0.6f, 2.2f)).clip(RoundedCornerShape((Prefs.corner - 4).coerceAtLeast(4).dp)).press { Way.go(Place.Picture(message.chatId, message.id)) }, load = Prefs.autoPhotos)
+                    Picture(size?.photo, content.photo.minithumbnail, Modifier.padding(horizontal = 4.dp).widthIn(min = 170.dp, max = 330.dp).fillMaxWidth().aspectRatio(ratio(size?.width ?: 1, size?.height ?: 1).coerceIn(0.6f, 2.2f)).clip(RoundedCornerShape((Prefs.corner - 4).coerceAtLeast(4).dp)).press { Way.go(Place.Picture(message.chatId, message.id)) }, load = Prefs.photosNow)
                 }
                 Caption(text, ink, pad, tail)
             }
@@ -228,11 +228,11 @@ private fun Inside(bubble: Bubble, chat: TdApi.Chat, ink: Ink, bare: Boolean, na
                 Caption(text, ink, pad, tail)
             }
             is TdApi.MessageAnimation -> {
-                val state = fileState(content.animation.animation, Prefs.autoPhotos)
+                val state = fileState(content.animation.animation, Prefs.photosNow)
                 Box(Modifier.padding(horizontal = 4.dp).widthIn(min = 170.dp, max = 300.dp).fillMaxWidth().aspectRatio(ratio(content.animation.width, content.animation.height).coerceIn(0.6f, 2.2f)).clip(RoundedCornerShape((Prefs.corner - 4).coerceAtLeast(4).dp)), contentAlignment = Alignment.Center) {
                     Picture(content.animation.thumbnail?.file, content.animation.minithumbnail, Modifier.fillMaxSize())
                     val path = state?.path
-                    if (path != null && !Prefs.calm) Film(path, Modifier.fillMaxSize(), silent = true) else if (path == null) Progress(state, Icons.Rounded.PlayArrow) { toggleLoad(state) }
+                    if (path != null && !Prefs.still) Film(path, Modifier.fillMaxSize(), silent = true) else if (path == null) Progress(state, Icons.Rounded.PlayArrow) { toggleLoad(state) }
                 }
                 Caption(text, ink, pad, tail)
             }

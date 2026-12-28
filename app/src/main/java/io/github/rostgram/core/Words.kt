@@ -149,7 +149,7 @@ object Words {
         return Math.round((midnight(System.currentTimeMillis()) - midnight(time * 1000L)) / 86_400_000.0).toInt()
     }
 
-    private fun format(pattern: String, time: Int) = SimpleDateFormat(pattern, Locale.getDefault()).format(Date(time * 1000L))
+    private fun format(pattern: String, time: Int) = SimpleDateFormat(pattern, Locale.forLanguageTag(Tongue.code)).format(Date(time * 1000L))
     fun hour(time: Int): String = format("HH:mm", time)
 
     /** For the list of chats: an hour, a day of the week or a date. */

@@ -1,5 +1,6 @@
 package io.github.rostgram.ui
 
+import io.github.rostgram.core.Locks
 import android.net.Uri
 import androidx.activity.compose.PredictiveBackHandler
 import androidx.compose.animation.AnimatedContent
@@ -77,6 +78,9 @@ object Way {
     var invite by mutableStateOf<Invite?>(null)
     var stickers by mutableStateOf("")
 
+    /** Asks for the finger, the face or the code of the phone, and goes on only after that. Set by the activity. */
+    var prove: (title: String, then: () -> Unit) -> Unit = { _, _ -> }
+
     /** True while the last step was a step back: the screens move the other way. */
     var backwards by mutableStateOf(false)
         private set
@@ -110,6 +114,7 @@ object Way {
 @Composable
 fun Root(closed: Boolean, unlock: () -> Unit) = RostTheme {
     val auth by Td.auth.collectAsStateWithLifecycle()
+    val slot by Td.slot.collectAsStateWithLifecycle()
     val call by Calls.now.collectAsStateWithLifecycle()
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
         Box(Modifier.fillMaxSize()) {
@@ -117,7 +122,8 @@ fun Root(closed: Boolean, unlock: () -> Unit) = RostTheme {
             AnimatedContent(if (closed) 2 else if (inside) 1 else 0, label = "gate", transitionSpec = { fadeIn(tween(320)) togetherWith fadeOut(tween(220)) }) { gate ->
                 when (gate) {
                     2 -> Closed(unlock)
-                    1 -> Inside()
+                    // The screens of one account have nothing to do with those of another.
+                    1 -> androidx.compose.runtime.key(slot) { Inside() }
                     else -> Login(auth)
                 }
             }
@@ -171,7 +177,7 @@ private fun Inside() {
             clip = part > 0f
         },
         transitionSpec = {
-            if (Prefs.calm) fadeIn(tween(120)) togetherWith fadeOut(tween(90))
+            if (Prefs.still) fadeIn(tween(120)) togetherWith fadeOut(tween(90))
             else if (Way.backwards) (slideInHorizontally(fast) { -it / 4 } + fadeIn(tween(160))) togetherWith (slideOutHorizontally(fast) { it } + fadeOut(tween(180)))
             else (slideInHorizontally(fast) { it } + fadeIn(tween(120))) togetherWith (slideOutHorizontally(fast) { -it / 4 } + fadeOut(tween(200)))
         },
@@ -181,12 +187,12 @@ private fun Inside() {
                 when (place) {
                     Place.Chats -> Chats()
                     Place.Archive -> Archive()
-                    is Place.Chat -> ChatScreen(place.id, place.message)
-                    is Place.Info -> Info(place.id)
+                    is Place.Chat -> if (Locks.closed(place.id)) LockedChat(place.id) else ChatScreen(place.id, place.message)
+                    is Place.Info -> if (Locks.closed(place.id)) LockedChat(place.id) else Info(place.id)
                     Place.New -> NewChat()
                     Place.Settings -> SettingsScreen()
                     is Place.Part -> SettingsPart(place.name)
-                    is Place.Picture -> Viewer(place.chat, place.message)
+                    is Place.Picture -> if (Locks.closed(place.chat)) LockedChat(place.chat) else Viewer(place.chat, place.message)
                 }
             }
         }

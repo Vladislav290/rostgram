@@ -60,10 +60,18 @@ class Vault(context: Context) {
         return cipher.doFinal(all, IV, all.size - IV)
     }
 
+    /** The name under which the key of an account lies. */
+    fun database(slot: Int) = if (slot == 0) "database" else "database$slot"
+
     /** The key of TDLib's database. A damaged one is not replaced silently: that would lose the account. */
-    fun database(): ByteArray = read("database") ?: ByteArray(32).also {
+    fun key(slot: Int): ByteArray = read(database(slot)) ?: ByteArray(32).also {
         SecureRandom().nextBytes(it)
-        write("database", it)
+        write(database(slot), it)
+    }
+
+    @Synchronized
+    fun forget(name: String) {
+        File(folder, name).delete()
     }
 
     @Synchronized

@@ -30,10 +30,16 @@ object Phrases {
     var version by mutableIntStateOf(0)
         private set
 
-    fun open(vault: Vault) {
+    private var file = "phrases"
+    private fun file(slot: Int) = if (slot == 0) "phrases" else "phrases$slot"
+
+    /** Every account has phrases of its own. */
+    fun open(vault: Vault, slot: Int = 0) {
         this.vault = vault
+        file = file(slot)
         chats.clear()
-        val saved = runCatching { vault.read("phrases") }.getOrNull() ?: return
+        version++
+        val saved = runCatching { vault.read(file) }.getOrNull() ?: return
         val json = JSONObject(String(saved))
         for (id in json.keys()) {
             val entry = json.getJSONObject(id)
@@ -42,12 +48,16 @@ object Phrases {
     }
 
     private fun save() {
-        val json = JSONObject()
-        for ((id, entry) in chats) {
-            json.put(id.toString(), JSONObject().put("key", java.util.Base64.getEncoder().encodeToString(entry.key)).put("since", entry.since))
-        }
-        vault.write("phrases", json.toString().toByteArray())
+        vault.write(file, dump().toString().toByteArray())
         version++
+    }
+
+    fun dump(): JSONObject = JSONObject().apply { for ((id, entry) in chats) put(id.toString(), JSONObject().put("key", java.util.Base64.getEncoder().encodeToString(entry.key)).put("since", entry.since)) }
+
+    /** What is here already wins: it is newer than the copy. */
+    fun load(from: JSONObject) {
+        for (id in from.keys()) from.getJSONObject(id).let { chats.putIfAbsent(id.toLong(), Entry(java.util.Base64.getDecoder().decode(it.getString("key")), it.getInt("since"))) }
+        save()
     }
 
     fun entry(chat: Long): Entry? = chats[chat]
@@ -78,6 +88,11 @@ object Phrases {
     fun clear() {
         chats.clear()
         save()
+    }
+
+    /** The phrases of an account that is not on the screen. */
+    fun erase(slot: Int) {
+        if (file(slot) != file) vault.forget(file(slot))
     }
 
     fun random(): String {

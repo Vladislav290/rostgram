@@ -1,0 +1,588 @@
+Open RostGram|Відкрити RostGram|Адкрыць RostGram|RostGram öffnen
+Updates|Оновлення|Абнаўленні|Updates
+Check for updates|Перевірити оновлення|Праверыць абнаўленні|Nach Updates suchen
+Version {} is out|Вийшла версія {}|Выйшла версія {}|Version {} ist da
+Update now?|Оновити зараз?|Абнавіць зараз?|Jetzt aktualisieren?
+Update|Оновити|Абнавіць|Aktualisieren
+Later|Пізніше|Пазней|Später
+Skip|Пропустити|Прапусціць|Überspringen
+The call failed|Дзвінок не вдався|Званок не ўдаўся|Der Anruf ist fehlgeschlagen
+Calls do not work on this phone|Дзвінки на цьому телефоні не працюють|Званкі на гэтым тэлефоне не працуюць|Anrufe funktionieren auf diesem Handy nicht
+Tor is on, calls are closed. You can allow them in the Tor settings|Tor увімкнено, дзвінки закриті. Дозволити їх можна в налаштуваннях Tor|Tor уключаны, званкі закрытыя. Дазволіць іх можна ў наладах Tor|Tor ist an, Anrufe sind gesperrt. In den Tor-Einstellungen kannst du sie erlauben
+Declined|Відхилено|Адхілена|Abgelehnt
+No answer|Немає відповіді|Няма адказу|Keine Antwort
+The connection was lost|Зв'язок обірвався|Сувязь абарвалася|Die Verbindung ist abgebrochen
+Incoming call|Вхідний дзвінок|Уваходны званок|Eingehender Anruf
+Ongoing call|Триває дзвінок|Ідзе званок|Laufender Anruf
+Could not encrypt, the message was not sent|Не вдалося зашифрувати, повідомлення не надіслано|Не ўдалося зашыфраваць, паведамленне не адпраўлена|Verschlüsseln ging nicht, die Nachricht wurde nicht gesendet
+Too long for one message|Задовге для одного повідомлення|Задоўга для аднаго паведамлення|Zu lang für eine Nachricht
+Files are not sealed by the phrase, so they are not sent into this chat|Файли фразою не шифруються, тому в цей чат вони не надсилаються|Файлы фразай не шыфруюцца, таму ў гэты чат яны не адпраўляюцца|Dateien werden nicht mit der Phrase verschlüsselt, darum gehen sie nicht in diesen Chat
+The file did not open|Файл не відкрився|Файл не адкрыўся|Die Datei ließ sich nicht öffnen
+You|Ти|Ты|Du
+Saved messages|Збережене|Захаванае|Gespeichertes
+Deleted account|Видалений акаунт|Выдалены акаўнт|Gelöschtes Konto
+is recording|записує голос|запісвае голас|nimmt auf
+is recording a video|записує відео|запісвае відэа|nimmt ein Video auf
+is choosing a sticker|вибирає стікер|выбірае стыкер|wählt einen Sticker
+is sending a file|надсилає файл|адпраўляе файл|sendet eine Datei
+is typing|друкує|друкуе|schreibt
+channel|канал|канал|Kanal
+group|група|група|Gruppe
+There is no such number|Такого номера немає|Такога нумара няма|Diese Nummer gibt es nicht
+The code is wrong|Код неправильний|Код няправільны|Der Code ist falsch
+The code is too old, ask for a new one|Код застарів, запитай новий|Код састарэў, запытай новы|Der Code ist abgelaufen, fordere einen neuen an
+The password is wrong|Пароль неправильний|Пароль няправільны|Das Passwort ist falsch
+Telegram has banned this number|Telegram заблокував цей номер|Telegram заблакаваў гэты нумар|Telegram hat diese Nummer gesperrt
+Too often, wait a little|Занадто часто, зачекай трохи|Занадта часта, пачакай крыху|Zu oft, warte ein wenig
+Too often, wait {}|Занадто часто, зачекай {}|Занадта часта, пачакай {}|Zu oft, warte {}
+The person's privacy settings do not allow it|Не дозволяють налаштування приватності цієї людини|Не дазваляюць налады прыватнасці гэтага чалавека|Die Privatsphäre-Einstellungen der Person erlauben das nicht
+{} s|{} с|{} с|{} s
+{} min|{} хв|{} хв|{} Min
+{} h|{} год|{} гадз|{} Std
+The database did not open: {}|База не відкрилася: {}|База не адкрылася: {}|Die Datenbank ließ sich nicht öffnen: {}
+Tor did not start, the network is closed|Tor не ввімкнувся, мережу закрито|Tor не ўключыўся, сетка закрыта|Tor startete nicht, das Netz ist gesperrt
+It did not work|Не вийшло|Не атрымалася|Das hat nicht geklappt
+the service did not start|служба не запустилася|служба не запусцілася|der Dienst startete nicht
+🔐 Sealed with a phrase|🔐 Зашифровано фразою|🔐 Зашыфравана фразай|🔐 Mit einer Phrase verschlüsselt
+Disappearing message|Зникаюче повідомлення|Знікальнае паведамленне|Selbstlöschende Nachricht
+Photo|Фото|Фота|Foto
+Video|Відео|Відэа|Video
+File|Файл|Файл|Datei
+Music|Музика|Музыка|Musik
+Voice message, {}|Голосове, {}|Галасавое, {}|Sprachnachricht, {}
+Video message, {}|Відеоповідомлення, {}|Відэапаведамленне, {}|Videonachricht, {}
+{} Sticker|{} Стікер|{} Стыкер|{} Sticker
+Location|Місце на карті|Месца на карце|Standort
+Contact: {}|Контакт: {}|Кантакт: {}|Kontakt: {}
+Poll: {}|Опитування: {}|Апытанне: {}|Umfrage: {}
+Story|Історія|Гісторыя|Story
+Cancelled call|Скасований дзвінок|Скасаваны званок|Abgebrochener Anruf
+Missed call|Пропущений дзвінок|Прапушчаны званок|Verpasster Anruf
+Declined call|Відхилений дзвінок|Адхілены званок|Abgelehnter Anruf
+Outgoing call|Вихідний дзвінок|Выходны званок|Ausgehender Anruf
+{} created the group “{}”|{} створює групу «{}»|{} стварае групу «{}»|{} hat die Gruppe „{}“ erstellt
+“{}” was created|Створено «{}»|Створана «{}»|„{}“ wurde erstellt
+The new name is “{}”|Нова назва: «{}»|Новая назва: «{}»|Der neue Name ist „{}“
+The photo was changed|Фото змінено|Фота зменена|Das Foto wurde geändert
+The photo was removed|Фото прибрано|Фота прыбрана|Das Foto wurde entfernt
+{} joined|{} тепер у групі|{} цяпер у групе|{} ist beigetreten
+{} added {}|{} додає {}|{} дадае {}|{} hat {} hinzugefügt
+{} left|{} більше не в групі|{} больш не ў групе|{} ist gegangen
+The group became a supergroup|Група стала супергрупою|Група стала супергрупай|Die Gruppe ist jetzt eine Supergruppe
+{} pinned a message|{} закріплює повідомлення|{} замацоўвае паведамленне|{} hat eine Nachricht angeheftet
+{} took a screenshot|{} робить знімок екрана|{} робіць здымак экрана|{} hat einen Screenshot gemacht
+Auto-delete is off|Автовидалення вимкнено|Аўтавыдаленне выключана|Automatisches Löschen ist aus
+Messages disappear after {}|Повідомлення зникають через {}|Паведамленні знікаюць праз {}|Nachrichten verschwinden nach {}
+{} is on Telegram now|{} тепер у Telegram|{} цяпер у Telegram|{} ist jetzt bei Telegram
+The topic “{}” was created|Створено тему «{}»|Створана тэма «{}»|Das Thema „{}“ wurde erstellt
+A video chat has started|Почався відеочат|Пачаўся відэачат|Ein Videochat hat begonnen
+The video chat has ended|Відеочат завершено|Відэачат завершаны|Der Videochat ist beendet
+The photo has expired|Фото зникло|Фота знікла|Das Foto ist abgelaufen
+The video has expired|Відео зникло|Відэа знікла|Das Video ist abgelaufen
+The voice message has expired|Голосове зникло|Галасавое знікла|Die Sprachnachricht ist abgelaufen
+{} changed the background|{} змінює тло|{} мяняе фон|{} hat den Hintergrund geändert
+{} changed the theme|{} змінює тему|{} мяняе тэму|{} hat das Design geändert
+RostGram cannot show this yet|RostGram поки не вміє це показувати|RostGram пакуль не ўмее гэта паказваць|RostGram kann das noch nicht anzeigen
+service messages|службові повідомлення|службовыя паведамленні|Dienstnachrichten
+bot|бот|бот|Bot
+online|у мережі|у сетцы|online
+last seen {}|у мережі {}|у сетцы {}|zuletzt {} online
+last seen recently|нещодавно в мережі|нядаўна ў сетцы|kürzlich online
+last seen within a week|у мережі цього тижня|у сетцы на гэтым тыдні|diese Woche online
+last seen within a month|у мережі цього місяця|у сетцы ў гэтым месяцы|diesen Monat online
+last seen a long time ago|давно не в мережі|даўно не ў сетцы|lange nicht online
+just now|щойно|толькі што|gerade eben
+{} min ago|{} хв тому|{} хв таму|vor {} Min
+today at {}|сьогодні о {}|сёння а {}|heute um {}
+yesterday at {}|вчора о {}|учора а {}|gestern um {}
+Today|Сьогодні|Сёння|Heute
+Yesterday|Вчора|Учора|Gestern
+{} B|{} Б|{} Б|{} B
+{} KB|{} КБ|{} КБ|{} KB
+MB|МБ|МБ|MB
+GB|ГБ|ГБ|GB
+Messages|Повідомлення|Паведамленні|Nachrichten
+Silent messages|Тихі повідомлення|Ціхія паведамленні|Stille Nachrichten
+Incoming calls|Вхідні дзвінки|Уваходныя званкі|Eingehende Anrufe
+Background connection|Зв'язок у фоні|Сувязь у фоне|Verbindung im Hintergrund
+New message|Нове повідомлення|Новае паведамленне|Neue Nachricht
+A new secret chat|Новий секретний чат|Новы сакрэтны чат|Neuer geheimer Chat
+Reply|Відповісти|Адказаць|Antworten
+Answer|Відповісти|Адказаць|Annehmen
+RostGram is connected|RostGram на зв'язку|RostGram на сувязі|RostGram ist verbunden
+You can hide this notification, the connection stays|Це сповіщення можна приховати, зв'язок залишиться|Гэта апавяшчэнне можна схаваць, сувязь застанецца|Du kannst diese Mitteilung ausblenden, die Verbindung bleibt
+A call needs the microphone|Для дзвінка потрібен мікрофон|Для званка патрэбны мікрафон|Ein Anruf braucht das Mikrofon
+Calling|Дзвоню|Званю|Rufe an
+Ringing|Гудки|Гудкі|Es klingelt
+Is calling you|Дзвонить тобі|Звоніць табе|Ruft dich an
+Exchanging keys|Обмін ключами|Абмен ключамі|Schlüssel werden ausgetauscht
+Connecting|З'єдную|Злучаю|Verbinde
+The connection is weak|Зв'язок слабкий|Сувязь слабая|Die Verbindung ist schwach
+The call has ended|Дзвінок завершено|Званок завершаны|Der Anruf ist beendet
+The same on both phones? Then nobody is listening|На обох телефонах однакові? Отже, ніхто не слухає|На абодвух тэлефонах аднолькавыя? Значыць, ніхто не слухае|Auf beiden Handys gleich? Dann hört niemand mit
+Decline|Відхилити|Адхіліць|Ablehnen
+Unmute|Увімкнути мікрофон|Уключыць мікрафон|Ton an
+Microphone|Мікрофон|Мікрафон|Mikrofon
+End|Завершити|Завяршыць|Beenden
+Speaker|Динамік|Дынамік|Lautsprecher
+All|Усі|Усе|Alle
+Write|Написати|Напісаць|Schreiben
+Tor, {}%|Tor, {}%|Tor, {}%|Tor, {} %
+Tor is not working|Tor не працює|Tor не працуе|Tor funktioniert nicht
+No network|Немає мережі|Няма сеткі|Kein Netz
+Updating|Оновлюю|Абнаўляю|Aktualisiere
+People, chats, messages|Люди, чати, повідомлення|Людзі, чаты, паведамленні|Personen, Chats, Nachrichten
+Close search|Закрити пошук|Закрыць пошук|Suche schließen
+Ghost mode is on|Режим привида ввімкнено|Рэжым прывіда ўключаны|Geistermodus ist an
+Search|Пошук|Пошук|Suche
+Nothing here yet|Тут поки порожньо|Тут пакуль пуста|Hier ist noch nichts
+Press “Write” to start talking|Натисни «Написати», щоб почати розмову|Націсні «Напісаць», каб пачаць размову|Tippe auf „Schreiben“, um loszulegen
+Archive|Архів|Архіў|Archiv
+Verified|Перевірено|Праверана|Verifiziert
+Muted|Без звуку|Без гуку|Stumm
+Draft: |Чернетка: |Чарнавік: |Entwurf: 
+Pinned|Закріплено|Замацавана|Angeheftet
+Unpin|Відкріпити|Адмацаваць|Lösen
+Pin|Закріпити|Замацаваць|Anheften
+Mark as read|Прочитано|Прачытана|Als gelesen markieren
+Mark as unread|Не прочитано|Не прачытана|Als ungelesen markieren
+Mute|Без звуку|Без гуку|Stummschalten
+Unarchive|З архіву|З архіва|Aus dem Archiv
+On Telegram|У Telegram|У Telegram|Auf Telegram
+Nothing was found|Нічого не знайдено|Нічога не знойдзена|Nichts gefunden
+This message is gone|Цього повідомлення вже немає|Гэтага паведамлення ўжо няма|Diese Nachricht gibt es nicht mehr
+Not a word here yet|Тут поки жодного слова|Тут пакуль ні слова|Hier steht noch kein Wort
+To the newest|До найновіших|Да самых новых|Zum Neuesten
+Join|Вступити|Уступіць|Beitreten
+Waiting for the other side to come online and take the key|Чекаємо, поки інша сторона зайде в мережу й візьме ключ|Чакаем, пакуль іншы бок зойдзе ў сетку і возьме ключ|Warte, bis die andere Seite online ist und den Schlüssel nimmt
+The secret chat is closed|Секретний чат закрито|Сакрэтны чат закрыты|Der geheime Chat ist geschlossen
+Unblock|Розблокувати|Разблакаваць|Entsperren
+Back|Назад|Назад|Zurück
+Secret chat|Секретний чат|Сакрэтны чат|Geheimer Chat
+Phrase of the chat|Фраза чату|Фраза чата|Phrase des Chats
+Call|Подзвонити|Патэлефанаваць|Anrufen
+Editing|Редагування|Рэдагаванне|Bearbeiten
+Cancel|Скасувати|Скасаваць|Abbrechen
+Attach|Прикріпити|Прымацаваць|Anhängen
+Photos and videos|Фото й відео|Фота і відэа|Fotos und Videos
+Point on the map|Точка на карті|Кропка на карце|Punkt auf der Karte
+Message under the phrase|Повідомлення під фразою|Паведамленне пад фразай|Nachricht mit Phrase
+Secret message|Секретне повідомлення|Сакрэтнае паведамленне|Geheime Nachricht
+Message|Повідомлення|Паведамленне|Nachricht
+Keyboard|Клавіатура|Клавіятура|Tastatur
+Stickers|Стікери|Стыкеры|Sticker
+The microphone is busy|Мікрофон зайнятий|Мікрафон заняты|Das Mikrofon ist belegt
+Save|Зберегти|Захаваць|Speichern
+Send|Надіслати|Адправіць|Senden
+Record a voice message|Записати голосове|Запісаць галасавое|Sprachnachricht aufnehmen
+The app does not know where you are. Paste coordinates or a link from a map|Застосунок не знає, де ти. Встав координати або посилання з карти|Праграма не ведае, дзе ты. Устаў каардынаты або спасылку з карты|Die App weiß nicht, wo du bist. Füge Koordinaten oder einen Kartenlink ein
+No keys|Немає ключів|Няма ключоў|Keine Schlüssel
+This build was made without API_ID and API_HASH. README tells how to get them|Цю збірку зроблено без API_ID та API_HASH. Як їх отримати, написано в README|Гэтая зборка зроблена без API_ID і API_HASH. Як іх атрымаць, напісана ў README|Diese Version wurde ohne API_ID und API_HASH gebaut. Im README steht, wie man sie bekommt
+E-mail for signing in|Пошта для входу|Пошта для ўваходу|E-Mail für die Anmeldung
+Telegram asks for an e-mail to send the codes to|Telegram просить пошту, щоб надсилати на неї коди|Telegram просіць пошту, каб дасылаць на яе коды|Telegram möchte eine E-Mail für die Codes
+E-mail|Пошта|Пошта|E-Mail
+The code from the e-mail|Код із листа|Код з ліста|Der Code aus der E-Mail
+The e-mail is on its way|Лист уже в дорозі|Ліст ужо ў дарозе|Die E-Mail ist unterwegs
+Code|Код|Код|Code
+What is your name?|Як тебе звати?|Як цябе клічуць?|Wie heißt du?
+This number is new to Telegram|Цей номер новий для Telegram|Гэты нумар новы для Telegram|Diese Nummer ist neu bei Telegram
+Name|Ім'я|Імя|Name
+The official Telegram is needed|Потрібен офіційний Telegram|Патрэбны афіцыйны Telegram|Das offizielle Telegram wird gebraucht
+Telegram asks this number to pay for signing in. Sign in once in the official app, then here with a QR code|Telegram просить цей номер заплатити за вхід. Увійди раз в офіційному застосунку, а потім тут за QR-кодом|Telegram просіць гэты нумар заплаціць за ўваход. Увайдзі раз у афіцыйнай праграме, а потым тут па QR-кодзе|Telegram verlangt von dieser Nummer Geld für die Anmeldung. Melde dich einmal in der offiziellen App an, dann hier per QR-Code
+A private Telegram: no ads, Tor inside and chats that only the two of you can read|Приватний Telegram: без реклами, з Tor усередині й чатами, які прочитаєте лише ви вдвох|Прыватны Telegram: без рэкламы, з Tor унутры і чатамі, якія прачытаеце толькі вы ўдваіх|Ein privates Telegram: ohne Werbung, mit Tor und Chats, die nur ihr zwei lesen könnt
+Sign in through Tor|Увійти через Tor|Увайсці праз Tor|Über Tor anmelden
+Connecting, {}%|Підключаюся, {}%|Падключаюся, {}%|Verbinde, {} %
+Connected|Підключено|Падключана|Verbunden
+Could not connect|Не вдалося підключитися|Не ўдалося падключыцца|Keine Verbindung möglich
+Telegram will not see your address, but it is slower|Telegram не побачить твою адресу, але буде повільніше|Telegram не ўбачыць твой адрас, але будзе павольней|Telegram sieht deine Adresse nicht, aber es ist langsamer
+Ghost mode|Режим привида|Рэжым прывіда|Geistermodus
+Nobody sees that you have read|Ніхто не бачить, що ти прочитав повідомлення|Ніхто не бачыць, што паведамленне прачытана|Niemand sieht, dass du gelesen hast
+Start|Почати|Пачаць|Los
+An unofficial app, not connected with Telegram|Неофіційний застосунок, не пов'язаний із Telegram|Неафіцыйная праграма, не звязаная з Telegram|Eine inoffizielle App, nicht mit Telegram verbunden
+Next|Далі|Далей|Weiter
+Your number|Твій номер|Твой нумар|Deine Nummer
+With the country code. The app does not read the SIM card, so type it yourself|З кодом країни. Застосунок не читає SIM-карту, тож введи його вручну|З кодам краіны. Праграма не чытае SIM-карту, таму ўвядзі яго ўручную|Mit Ländervorwahl. Die App liest die SIM-Karte nicht, gib sie selbst ein
+Phone number|Номер телефону|Нумар тэлефона|Telefonnummer
+Sign in with a QR code|Увійти за QR-кодом|Увайсці па QR-кодзе|Mit QR-Code anmelden
+The code is in Telegram on your other device|Код у Telegram на твоєму іншому пристрої|Код у Telegram на тваёй іншай прыладзе|Der Code ist in Telegram auf deinem anderen Gerät
+The code comes by SMS to +{}|Код прийде в SMS на +{}|Код прыйдзе ў SMS на +{}|Der Code kommt per SMS an +{}
+You will be called and told the code|Тобі подзвонять і назвуть код|Табе патэлефануюць і назавуць код|Du wirst angerufen und bekommst den Code
+The code is on fragment.com|Код на fragment.com|Код на fragment.com|Der Code ist auf fragment.com
+Type the code for +{}|Введи код для +{}|Увядзі код для +{}|Gib den Code für +{} ein
+The code|Код|Код|Der Code
+Another number|Інший номер|Іншы нумар|Andere Nummer
+Send it another way|Надіслати інакше|Даслаць інакш|Anders senden
+Cloud password|Хмарний пароль|Воблачны пароль|Cloud-Passwort
+The second lock of your account|Другий замок твого акаунта|Другі замок твайго акаўнта|Das zweite Schloss deines Kontos
+Hint: {}|Підказка: {}|Падказка: {}|Hinweis: {}
+Password|Пароль|Пароль|Passwort
+Sign in with QR|Вхід за QR|Уваход па QR|Anmeldung mit QR
+In Telegram on another device: Settings, Devices, Link a device|У Telegram на іншому пристрої: Налаштування, Пристрої, Під'єднати пристрій|У Telegram на іншай прыладзе: Налады, Прылады, Падключыць прыладу|In Telegram auf einem anderen Gerät: Einstellungen, Geräte, Gerät verbinden
+Sign in with a number|Увійти за номером|Увайсці па нумары|Mit Nummer anmelden
+Stop|Зупинити|Спыніць|Stopp
+{}% of {}|{}% з {}|{}% з {}|{} % von {}
+Call back|Передзвонити|Ператэлефанаваць|Zurückrufen
+Forwarded from {}|Переслано від {}|Пераслана ад {}|Weitergeleitet von {}
+came without the phrase|прийшло без фрази|прыйшло без фразы|kam ohne die Phrase
+🔐 Sealed with a phrase. Press the lock above and type it|🔐 Зашифровано фразою. Натисни замок угорі й введи її|🔐 Зашыфравана фразай. Націсні замок уверсе і ўвядзі яе|🔐 Mit einer Phrase verschlüsselt. Tippe oben auf das Schloss und gib sie ein
+The text was written by somebody else|Текст написав хтось інший|Тэкст напісаў нехта іншы|Den Text hat jemand anderes geschrieben
+Disappearing photo|Зникаюче фото|Знікальнае фота|Selbstlöschendes Foto
+Disappearing video|Зникаюче відео|Знікальнае відэа|Selbstlöschendes Video
+Play|Відтворити|Прайграць|Abspielen
+edited |змінено |зменена |bearbeitet 
+Not sent|Не надіслано|Не адпраўлена|Nicht gesendet
+Read|Прочитано|Прачытана|Gelesen
+Sent|Надіслано|Адпраўлена|Gesendet
+The poll is closed|Опитування завершено|Апытанне завершана|Die Umfrage ist beendet
+Anonymous poll|Анонімне опитування|Ананімнае апытанне|Anonyme Umfrage
+Public poll|Відкрите опитування|Адкрытае апытанне|Offene Umfrage
+Your vote|Твій голос|Твой голас|Deine Stimme
+RostGram cannot press this button yet|RostGram поки не вміє натискати цю кнопку|RostGram пакуль не ўмее націскаць гэтую кнопку|RostGram kann diese Taste noch nicht drücken
+Emoji|Емодзі|Эмодзі|Emoji
+Recent|Недавні|Нядаўнія|Zuletzt
+Recent stickers will be here|Тут будуть недавні стікери|Тут будуць нядаўнія стыкеры|Hier erscheinen zuletzt benutzte Sticker
+No saved GIFs yet|Збережених GIF поки немає|Захаваных GIF пакуль няма|Noch keine gespeicherten GIFs
+New group|Нова група|Новая група|Neue Gruppe
+Write to|Кому написати|Каму напісаць|Schreiben an
+Name of the group|Назва групи|Назва групы|Name der Gruppe
+Name, @name or number|Ім'я, @ім'я або номер|Імя, @імя або нумар|Name, @Name oder Nummer
+Find by the number|Знайти за номером|Знайсці па нумары|Nach Nummer suchen
+The number goes to Telegram once and is not saved to contacts|Номер надсилається в Telegram один раз і не зберігається в контактах|Нумар дасылаецца ў Telegram адзін раз і не захоўваецца ў кантактах|Die Nummer geht einmal an Telegram und wird nicht in den Kontakten gespeichert
+Notes for yourself|Нотатки для себе|Нататкі для сябе|Notizen für dich
+Chosen|Вибрано|Выбрана|Ausgewählt
+Create|Створити|Стварыць|Erstellen
+About|Про себе|Пра сябе|Info
+Press to copy|Натисни, щоб скопіювати|Націсні, каб скапіяваць|Tippen zum Kopieren
+Copied|Скопійовано|Скапіявана|Kopiert
+Number|Номер|Нумар|Nummer
+There is no key yet|Ключа ще немає|Ключа яшчэ няма|Es gibt noch keinen Schlüssel
+If these signs are the same on both phones, nobody reads the chat, not even Telegram|Якщо ці знаки однакові на обох телефонах, чат ніхто не читає, навіть Telegram|Калі гэтыя знакі аднолькавыя на абодвух тэлефонах, чат ніхто не чытае, нават Telegram|Sind diese Zeichen auf beiden Handys gleich, liest niemand mit, nicht einmal Telegram
+Chat|Чат|Чат|Chat
+A phrase for two|Фраза на двох|Фраза на дваіх|Eine Phrase für zwei
+On: {}|Увімкнено: {}|Уключана: {}|An: {}
+Encrypt texts on top of Telegram|Шифрувати тексти поверх Telegram|Шыфраваць тэксты паўзверх Telegram|Texte zusätzlich zu Telegram verschlüsseln
+Auto-delete|Автовидалення|Аўтавыдаленне|Automatisch löschen
+Off|Вимкнено|Выключана|Aus
+After {}|Через {}|Праз {}|Nach {}
+Start a secret chat|Почати секретний чат|Пачаць сакрэтны чат|Geheimen Chat starten
+Only on these two phones, even Telegram has no key|Лише на цих двох телефонах, ключа немає навіть у Telegram|Толькі на гэтых двух тэлефонах, ключа няма нават у Telegram|Nur auf diesen zwei Handys, selbst Telegram hat keinen Schlüssel
+Block|Заблокувати|Заблакаваць|Blockieren
+Close the secret chat|Закрити секретний чат|Закрыць сакрэтны чат|Geheimen Chat schließen
+Leave|Вийти|Выйсці|Verlassen
+Delete the chat|Видалити чат|Выдаліць чат|Chat löschen
+When to delete new messages|Коли видаляти нові повідомлення|Калі выдаляць новыя паведамленні|Wann neue Nachrichten gelöscht werden
+Never|Ніколи|Ніколі|Nie
+Close|Закрити|Закрыць|Schließen
+Delete|Видалити|Выдаліць|Löschen
+Nobody will be able to write here, the key is erased on both phones|Писати сюди більше ніхто не зможе, ключ зітреться на обох телефонах|Пісаць сюды больш ніхто не зможа, ключ сатрэцца на абодвух тэлефонах|Niemand kann hier mehr schreiben, der Schlüssel wird auf beiden Handys gelöscht
+The chat will leave the list|Чат зникне зі списку|Чат знікне са спіса|Der Chat verschwindet aus der Liste
+The messages will be erased, they cannot be brought back|Повідомлення зітруться, повернути їх не можна|Паведамленні сатруцца, вярнуць іх нельга|Die Nachrichten werden gelöscht und sind nicht wiederherstellbar
+For the other side too|І в іншої сторони|І ў іншага боку|Auch bei der anderen Seite
+This chat is closed to you|Цей чат для тебе закритий|Гэты чат для цябе закрыты|Dieser Chat ist für dich geschlossen
+RostGram cannot open such links yet|RostGram поки не вміє відкривати такі посилання|RostGram пакуль не ўмее адкрываць такія спасылкі|RostGram kann solche Links noch nicht öffnen
+There is no app for this link|Для цього посилання немає застосунку|Для гэтай спасылкі няма праграмы|Für diesen Link gibt es keine App
+RostGram is locked|RostGram замкнено|RostGram замкнёны|RostGram ist gesperrt
+Open|Відкрити|Адкрыць|Öffnen
+Settings|Налаштування|Налады|Einstellungen
+Name, about, link|Ім'я, про себе, посилання|Імя, пра сябе, спасылка|Name, Info, Link
+Privacy|Приватність|Прыватнасць|Privatsphäre
+Ghost, lock, what others see|Привид, замок, що бачать інші|Прывід, замок, што бачаць іншыя|Geist, Sperre, was andere sehen
+On, the address is hidden|Увімкнено, адресу приховано|Уключаны, адрас схаваны|An, die Adresse ist verborgen
+Not working, the network is closed|Не працює, мережу закрито|Не працуе, сетка закрыта|Funktioniert nicht, das Netz ist gesperrt
+Hide the address from Telegram|Приховати адресу від Telegram|Схаваць адрас ад Telegram|Adresse vor Telegram verbergen
+Devices|Пристрої|Прылады|Geräte
+Where your account is open|Де відкрито твій акаунт|Дзе адкрыты твой акаўнт|Wo dein Konto geöffnet ist
+Look|Вигляд|Выгляд|Aussehen
+Themes, text, motion|Теми, текст, рух|Тэмы, тэкст, рух|Designs, Text, Bewegung
+Work and storage|Робота й пам'ять|Праца і памяць|Betrieb und Speicher
+Notifications, downloads, cache|Сповіщення, завантаження, кеш|Апавяшчэнні, загрузкі, кеш|Mitteilungen, Downloads, Cache
+Profile|Профіль|Профіль|Profil
+Ghost|Привид|Прывід|Geist
+Messages are not marked as read. You can do it yourself: press and hold a message|Повідомлення не позначаються прочитаними. Позначити можна вручну: довго натисни на повідомлення|Паведамленні не пазначаюцца прачытанымі. Пазначыць можна ўручную: доўга націсні на паведамленне|Nachrichten werden nicht als gelesen markiert. Von Hand geht es: Nachricht lange drücken
+Hide “typing”|Не показувати «друкує»|Не паказваць «друкуе»|„Schreibt“ verbergen
+RostGram never says that you are online, but Telegram may show it for a while after you send something|RostGram ніколи не каже, що ти в мережі, але після надсилання Telegram може трохи це показувати|RostGram ніколі не кажа, што ты ў сетцы, але пасля адпраўкі Telegram можа крыху гэта паказваць|RostGram meldet dich nie als online, aber Telegram kann es nach dem Senden kurz anzeigen
+Phone|Телефон|Тэлефон|Handy
+Lock|Замок|Замок|Sperre
+Finger, face or the code of the phone|Палець, обличчя або код телефону|Палец, твар або код тэлефона|Finger, Gesicht oder Code des Handys
+No screenshots|Заборонити знімки екрана|Забараніць здымкі экрана|Keine Screenshots
+And hide the chats in the list of apps|І сховати чати у списку застосунків|І схаваць чаты ў спісе праграм|Und die Chats in der App-Übersicht verbergen
+Hide the text of notifications|Приховувати текст сповіщень|Хаваць тэкст апавяшчэнняў|Text der Mitteilungen verbergen
+Links|Посилання|Спасылкі|Links
+Clean links|Чистити посилання|Чысціць спасылкі|Links säubern
+Take out tracking marks when you send and open them|Прибирати мітки стеження, коли надсилаєш і відкриваєш|Прыбіраць меткі сачэння, калі дасылаеш і адкрываеш|Tracking-Marken beim Senden und Öffnen entfernen
+Link previews|Перегляд посилань|Прагляд спасылак|Linkvorschau
+The link goes to the server of Telegram for this|Для нього посилання йде на сервер Telegram|Для яго спасылка ідзе на сервер Telegram|Dafür geht der Link an den Server von Telegram
+Calls|Дзвінки|Званкі|Anrufe
+Connect directly|З'єднувати напряму|Злучаць наўпрост|Direkt verbinden
+Less delay, but the other side learns your address. Off: through the servers of Telegram, the address is hidden|Затримка менша, але інша сторона дізнається твою адресу. Вимкнено: через сервери Telegram, адресу приховано|Затрымка меншая, але іншы бок даведаецца твой адрас. Выключана: праз серверы Telegram, адрас схаваны|Weniger Verzögerung, aber die andere Seite erfährt deine Adresse. Aus: über die Server von Telegram, die Adresse bleibt verborgen
+RostGram does not read the SIM card, the number, the contacts or the list of apps, and does not ask where you are|RostGram не читає SIM-карту, номер, контакти та список застосунків і не питає, де ти|RostGram не чытае SIM-карту, нумар, кантакты і спіс праграм і не пытаецца, дзе ты|RostGram liest weder SIM-Karte noch Nummer, Kontakte oder App-Liste und fragt nicht, wo du bist
+When I am online|Коли я в мережі|Калі я ў сетцы|Wann ich online bin
+My photo|Моє фото|Маё фота|Mein Foto
+Link in forwarded messages|Посилання в пересланих повідомленнях|Спасылка ў перасланых паведамленнях|Link in weitergeleiteten Nachrichten
+Who can call me|Хто може мені дзвонити|Хто можа мне званіць|Wer mich anrufen darf
+Who can add me to groups|Хто може додавати мене до груп|Хто можа дадаваць мяне ў групы|Wer mich zu Gruppen hinzufügen darf
+What others see|Що бачать інші|Што бачаць іншыя|Was andere sehen
+Everybody|Усі|Усе|Alle
+Contacts|Контакти|Кантакты|Kontakte
+Nobody|Ніхто|Ніхто|Niemand
+Exceptions made in another app will be erased|Винятки, зроблені в іншому застосунку, зітруться|Выключэнні, зробленыя ў іншай праграме, сатруцца|Ausnahmen aus einer anderen App werden gelöscht
+Turn Tor off|Вимкнути Tor|Выключыць Tor|Tor ausschalten
+Turn Tor on|Увімкнути Tor|Уключыць Tor|Tor einschalten
+On|Увімкнено|Уключаны|An
+Not working|Не працює|Не працуе|Funktioniert nicht
+Try again|Спробувати ще раз|Паспрабаваць яшчэ раз|Noch einmal versuchen
+Messages and files through Tor|Повідомлення й файли через Tor|Паведамленні і файлы праз Tor|Nachrichten und Dateien über Tor
+Nothing goes out until Tor is connected|Поки Tor не підключився, нічого не йде в мережу|Пакуль Tor не падключыўся, нічога не ідзе ў сетку|Bis Tor verbunden ist, geht nichts ins Netz
+Allow calls past Tor|Дозволити дзвінки повз Tor|Дазволіць званкі міма Tor|Anrufe an Tor vorbei erlauben
+Tor cannot carry the sound of calls. With this setting a call shows your address to the servers of Telegram|Tor не передає звук дзвінків. З цим налаштуванням дзвінок розкриє твою адресу серверам Telegram|Tor не перадае гук званкоў. З гэтай наладай званок раскрые твой адрас серверам Telegram|Tor überträgt keinen Anrufton. Damit zeigt ein Anruf deine Adresse den Servern von Telegram
+now|зараз|зараз|jetzt
+This device|Цей пристрій|Гэтая прылада|Dieses Gerät
+Others|Інші|Іншыя|Andere
+End all the others|Завершити всі інші|Завяршыць усе іншыя|Alle anderen beenden
+All other devices|Усі інші пристрої|Усе іншыя прылады|Alle anderen Geräte
+One will have to sign in there again|Там доведеться увійти знову|Там давядзецца ўвайсці зноў|Dort muss man sich neu anmelden
+Theme|Тема|Тэма|Design
+Theme from a file|Тема з файлу|Тэма з файла|Design aus einer Datei
+Themes of other Telegram apps: .attheme and .tdesktop-theme. The colours adjust themselves|Теми звичайного Telegram: .attheme і .tdesktop-theme. Кольори підлаштуються самі|Тэмы звычайнага Telegram: .attheme і .tdesktop-theme. Колеры падладзяцца самі|Designs anderer Telegram-Apps: .attheme und .tdesktop-theme. Die Farben passen sich an
+Brightness|Яскравість|Яркасць|Helligkeit
+System|Система|Сістэма|System
+Light|Світла|Светлая|Hell
+Dark|Темна|Цёмная|Dunkel
+Black background|Чорне тло|Чорны фон|Schwarzer Hintergrund
+For AMOLED screens, in the dark theme|Для екранів AMOLED, у темній темі|Для экранаў AMOLED, у цёмнай тэме|Für AMOLED-Bildschirme, im dunklen Design
+Text|Текст|Тэкст|Text
+Size|Розмір|Памер|Größe
+Between lines|Між рядками|Паміж радкамі|Zeilenabstand
+normal|звичайно|звычайна|normal
+Between letters|Між літерами|Паміж літарамі|Buchstabenabstand
+Corners of messages|Кути повідомлень|Куты паведамленняў|Ecken der Nachrichten
+Motion|Рух|Рух|Bewegung
+Refresh rate, Hz|Частота екрана, Гц|Частата экрана, Гц|Bildfrequenz, Hz
+Auto|Сам|Сам|Auto
+Less motion|Менше руху|Менш руху|Weniger Bewegung
+Calm transitions, stickers and GIFs stand still|Спокійні переходи, стікери та GIF не рухаються|Спакойныя пераходы, стыкеры і GIF не рухаюцца|Ruhige Übergänge, Sticker und GIFs stehen still
+This does not look like a Telegram theme|Це не схоже на тему Telegram|Гэта не падобна на тэму Telegram|Das sieht nicht nach einem Telegram-Design aus
+The theme “{}” is on|Тему «{}» увімкнено|Тэма «{}» уключана|Das Design „{}“ ist an
+Hi! Look what the chat is like now|Привіт! Глянь, який тепер чат|Прывітанне! Глянь, які цяпер чат|Hi! Schau, wie der Chat jetzt aussieht
+Beautiful. And easy to read|Гарно. І читати легко|Прыгожа. І чытаць лёгка|Schön. Und gut zu lesen
+Reset|Скинути|Скінуць|Zurücksetzen
+Notifications|Сповіщення|Апавяшчэнні|Mitteilungen
+Stay connected|Залишатися на зв'язку|Заставацца на сувязі|Verbunden bleiben
+Otherwise messages and calls come only while the app is open. Google is not involved|Інакше повідомлення й дзвінки прийдуть, лише коли застосунок відкрито. Google не бере участі|Інакш паведамленні і званкі прыйдуць, толькі калі праграма адкрыта. Google не ўдзельнічае|Sonst kommen Nachrichten und Anrufe nur bei offener App. Google ist nicht beteiligt
+Do not put to sleep|Не присипляти|Не ўсыпляць|Nicht schlafen legen
+Let RostGram work without battery limits, or the phone may cut the connection|Дозволь RostGram працювати без обмежень батареї, інакше телефон може перервати зв'язок|Дазволь RostGram працаваць без абмежаванняў батарэі, інакш тэлефон можа перарваць сувязь|Erlaube RostGram den Betrieb ohne Akkubegrenzung, sonst kann das Handy die Verbindung trennen
+Energy saving|Економія енергії|Эканомія энергіі|Energiesparen
+As the phone|Як у телефоні|Як у тэлефоне|Wie das Handy
+Always|Завжди|Заўсёды|Immer
+60 Hz, no animations, photos and GIFs load when you tap them.|60 Гц, без анімацій, фото й GIF завантажуються за дотиком.|60 Гц, без анімацый, фота і GIF загружаюцца па націску.|60 Hz, keine Animationen, Fotos und GIFs laden beim Antippen.
+Downloads|Завантаження|Загрузка|Downloads
+Photos and GIFs by themselves|Фото й GIF самі|Фота і GIF самі|Fotos und GIFs automatisch
+Storage|Пам'ять|Памяць|Speicher
+Files: {}|Файли: {}|Файлы: {}|Dateien: {}
+Messages: {}, encrypted|Повідомлення: {}, зашифровані|Паведамленні: {}, зашыфраваныя|Nachrichten: {}, verschlüsselt
+Clear the files|Очистити файли|Ачысціць файлы|Dateien löschen
+The messages stay, photos and videos will be downloaded again when needed|Листування залишиться, фото й відео завантажаться знову, коли знадобляться|Перапіска застанецца, фота і відэа загрузяцца зноў, калі спатрэбяцца|Die Nachrichten bleiben, Fotos und Videos werden bei Bedarf neu geladen
+First name|Ім'я|Імя|Vorname
+Last name|Прізвище|Прозвішча|Nachname
+username|ім'я користувача|імя карыстальніка|Benutzername
+The name of this phone in the list of devices|Назва цього телефону у списку пристроїв|Назва гэтага тэлефона ў спісе прылад|Name dieses Handys in der Geräteliste
+Saved. The name of the phone changes after a restart|Збережено. Назва телефону зміниться після перезапуску|Захавана. Назва тэлефона зменіцца пасля перазапуску|Gespeichert. Der Handyname ändert sich nach einem Neustart
+Saved|Збережено|Захавана|Gespeichert
+Sign out|Вийти|Выйсці|Abmelden
+Sign out?|Вийти?|Выйсці?|Abmelden?
+Secret chats will be erased from this phone forever. The usual ones stay in Telegram|Секретні чати зітруться з цього телефону назавжди. Звичайні залишаться в Telegram|Сакрэтныя чаты сатруцца з гэтага тэлефона назаўсёды. Звычайныя застануцца ў Telegram|Geheime Chats werden für immer von diesem Handy gelöscht. Die normalen bleiben in Telegram
+Source code|Вихідний код|Зыходны код|Quellcode
+Made of|З чого зроблено|З чаго зроблена|Woraus es besteht
+Connection with Telegram and secret chats, Boost 1.0|Зв'язок із Telegram і секретні чати, Boost 1.0|Сувязь з Telegram і сакрэтныя чаты, Boost 1.0|Verbindung mit Telegram und geheime Chats, Boost 1.0
+Sound of calls, LGPL 3.0|Звук дзвінків, LGPL 3.0|Гук званкоў, LGPL 3.0|Ton der Anrufe, LGPL 3.0
+Built by the Guardian Project, BSD|Збірка Guardian Project, BSD|Зборка Guardian Project, BSD|Gebaut vom Guardian Project, BSD
+AES-256-GCM and scrypt for chats with a phrase, MIT|AES-256-GCM і scrypt для чатів із фразою, MIT|AES-256-GCM і scrypt для чатаў з фразай, MIT|AES-256-GCM und scrypt für Chats mit Phrase, MIT
+Font, OFL 1.1|Шрифт, OFL 1.1|Шрыфт, OFL 1.1|Schrift, OFL 1.1
+The code of RostGram is open under GPL 3.0. Chats with a phrase on this phone: {}|Код RostGram відкритий за GPL 3.0. Чатів із фразою на цьому телефоні: {}|Код RostGram адкрыты па GPL 3.0. Чатаў з фразай на гэтым тэлефоне: {}|Der Code von RostGram ist offen unter GPL 3.0. Chats mit Phrase auf diesem Handy: {}
+Delete the message?|Видалити повідомлення?|Выдаліць паведамленне?|Nachricht löschen?
+Delete for everyone|Видалити в усіх|Выдаліць ва ўсіх|Für alle löschen
+Delete for me|Видалити в мене|Выдаліць у мяне|Für mich löschen
+Keep it|Залишити|Пакінуць|Behalten
+Send again|Надіслати ще раз|Адправіць яшчэ раз|Erneut senden
+Copy|Копіювати|Капіяваць|Kopieren
+Edit|Змінити|Змяніць|Bearbeiten
+Forward|Переслати|Пераслаць|Weiterleiten
+The other side will see that you have read it|Інша сторона побачить, що ти прочитав|Іншы бок убачыць, што прачытана|Die andere Seite sieht, dass du es gelesen hast
+Forward to|Кому переслати|Каму пераслаць|Weiterleiten an
+No author|Без автора|Без аўтара|Ohne Autor
+You cannot forward into a chat with a phrase: write it yourself|У чат із фразою пересилати не можна: напиши сам|У чат з фразай перасылаць нельга: напішы ўручную|In einen Chat mit Phrase kann man nicht weiterleiten: schreib es selbst
+Texts are encrypted on the phone. Compare these signs aloud or in person, they have to be the same:|Тексти шифруються на телефоні. Звірте ці знаки вголос або особисто, вони мають збігатися:|Тэксты шыфруюцца на тэлефоне. Зверце гэтыя знакі ўголас або асабіста, яны мусяць супадаць:|Texte werden auf dem Handy verschlüsselt. Vergleicht diese Zeichen laut oder persönlich, sie müssen gleich sein:
+Both of you type the same phrase. Texts will be encrypted before they are sent, and Telegram will see only a set of letters. Works with RostGram and Veilgram|Ви обоє вводите ту саму фразу. Тексти шифруються до надсилання, і Telegram бачить лише набір літер. Працює з RostGram і Veilgram|Вы абодва ўводзіце тую ж фразу. Тэксты шыфруюцца да адпраўкі, і Telegram бачыць толькі набор літар. Працуе з RostGram і Veilgram|Ihr gebt beide dieselbe Phrase ein. Texte werden vor dem Senden verschlüsselt, Telegram sieht nur Buchstabensalat. Geht mit RostGram und Veilgram
+New phrase|Нова фраза|Новая фраза|Neue Phrase
+Phrase|Фраза|Фраза|Phrase
+Make one and copy|Придумати й скопіювати|Прыдумаць і скапіяваць|Erzeugen und kopieren
+Do not send it over Telegram. If you forget it, nobody can read the old messages. Files are not encrypted this way|Не надсилай її через Telegram. Якщо забудеш, старі повідомлення ніхто не прочитає. Файли так не шифруються|Не дасылай яе праз Telegram. Калі забудзеш, старыя паведамленні ніхто не прачытае. Файлы так не шыфруюцца|Schick sie nicht über Telegram. Vergisst du sie, kann niemand die alten Nachrichten lesen. Dateien werden so nicht verschlüsselt
+Could not make the key|Не вдалося створити ключ|Не ўдалося стварыць ключ|Der Schlüssel konnte nicht erstellt werden
+At least {} letters|Щонайменше {} літер|Не менш за {} літар|Mindestens {} Buchstaben
+Change|Змінити|Змяніць|Ändern
+Turn on|Увімкнути|Уключыць|Einschalten
+Remove the phrase|Прибрати фразу|Прыбраць фразу|Phrase entfernen
+Caption|Підпис|Подпіс|Bildtext
+As a file|Як файл|Як файл|Als Datei
+Vanishes, {} s|Зникне, {} с|Знікне, {} с|Verschwindet, {} s
+Goes as it is, with the place and the camera if they are written inside|Піде як є, з місцем і камерою, якщо вони записані всередині|Пойдзе як ёсць, з месцам і камерай, калі яны запісаны ўнутры|Geht unverändert raus, mit Ort und Kamera, falls sie gespeichert sind
+The place and the camera are taken out of photos|Місце й камера з фото прибираються|Месца і камера з фота прыбіраюцца|Ort und Kamera werden aus Fotos entfernt
+Remove|Прибрати|Прыбраць|Entfernen
+Add|Додати|Дадаць|Hinzufügen
+The request was sent|Запит надіслано|Запыт адпраўлены|Die Anfrage wurde gesendet
+Could not join|Не вдалося вступити|Не ўдалося ўступіць|Beitritt nicht möglich
+Ask to join|Попроситися|Папрасіцца|Beitritt anfragen
+Saved to the gallery|Збережено в галерею|Захавана ў галерэю|In der Galerie gespeichert
+The file is in Downloads, there is no app to open it|Файл у завантаженнях, застосунку для нього немає|Файл у загрузках, праграмы для яго няма|Die Datei ist in den Downloads, es gibt keine App dafür
+Could not save|Не вдалося зберегти|Не ўдалося захаваць|Speichern nicht möglich
+Own theme|Своя тема|Свая тэма|Eigenes Design
+Paste the bridges: there is no connection without them|Встав мости: без них з'єднатися не можна|Устаў масты: без іх злучыцца нельга|Füge die Brücken ein: ohne sie geht es nicht
+Getting past blocks|Обхід блокувань|Абыход блакіровак|Sperren umgehen
+Direct|Прямо|Прама|Direkt
+Own|Свої|Свае|Eigene
+Now: {}|Зараз: {}|Зараз: {}|Jetzt: {}
+Get bridges from the Tor bot|Отримати мости в бота Tor|Атрымаць масты ў бота Tor|Brücken vom Tor-Bot holen
+Opens @GetBridgesBot. Copy its answer and paste it below|Відкриється @GetBridgesBot. Скопіюй його відповідь і встав нижче|Адкрыецца @GetBridgesBot. Скапіюй яго адказ і ўстаў ніжэй|Öffnet @GetBridgesBot. Kopiere die Antwort und füge sie unten ein
+Bridges: obfs4, webtunnel, snowflake|Мости obfs4, webtunnel, snowflake|Масты obfs4, webtunnel, snowflake|Brücken: obfs4, webtunnel, snowflake
+Apply bridges: {}|Застосувати мости: {}|Прымяніць масты: {}|Brücken anwenden: {}
+Auto tries a direct connection, then Snowflake and obfs4. If Telegram is blocked for you, connect through Snowflake first, then ask the bot for bridges.|«Сам» пробує пряме з'єднання, потім Snowflake і obfs4. Якщо Telegram у тебе заблоковано, спершу підключися через Snowflake, а потім запитай мости в бота.|«Сам» спрабуе прамое злучэнне, потым Snowflake і obfs4. Калі Telegram у цябе заблакаваны, спачатку падключыся праз Snowflake, а потым запытай масты ў бота.|„Auto“ versucht es direkt, dann über Snowflake und obfs4. Ist Telegram bei dir gesperrt, verbinde dich erst über Snowflake und frage dann den Bot nach Brücken.
+Tor hides the address, not the number: Telegram still knows whose account this is|Tor приховує адресу, але не номер: Telegram усе одно знає, чий це акаунт|Tor хавае адрас, але не нумар: Telegram усё роўна ведае, чый гэта акаўнт|Tor verbirgt die Adresse, nicht die Nummer: Telegram weiß weiterhin, wem das Konto gehört
+Accounts|Акаунти|Акаўнты|Konten
+Add account|Додати акаунт|Дадаць акаўнт|Konto hinzufügen
+Opening|Відкриваю|Адкрываю|Wird geöffnet
+Not signed in yet|Вхід не завершено|Уваход не скончаны|Noch nicht angemeldet
+Open now|Відкрито зараз|Адкрыты зараз|Jetzt offen
+Back to the chats|Повернутися до чатів|Вярнуцца да чатаў|Zurück zu den Chats
+Tor is on|Tor увімкнено|Tor уключаны|Tor ist an
+The phone did not give the microphone|Телефон не дав мікрофон|Тэлефон не даў мікрафон|Das Telefon hat das Mikrofon nicht freigegeben
+The phones did not find each other, call again|Телефони не знайшли один одного, подзвони ще раз|Тэлефоны не знайшлі адзін аднаго, патэлефануй яшчэ раз|Die Telefone haben sich nicht gefunden, ruf noch einmal an
+Rainbow above the message field|Веселка над полем повідомлення|Вясёлка над полем паведамлення|Regenbogen über dem Nachrichtenfeld
+When it glows|Коли світиться|Калі свеціцца|Wann er leuchtet
+Sometimes|Іноді|Часам|Manchmal
+“Sometimes”: lights up for a few seconds when a message comes or goes. It stays dark while energy is saved and with “Less motion”|«Іноді»: спалахує на кілька секунд, коли приходить або йде повідомлення. Під час економії енергії та з «Менше руху» не світиться|«Часам»: успыхвае на некалькі секунд, калі прыходзіць або сыходзіць паведамленне. Пры эканоміі энергіі і з «Менш руху» не свеціцца|„Manchmal“: leuchtet ein paar Sekunden auf, wenn eine Nachricht kommt oder geht. Beim Energiesparen und mit „Weniger Bewegung“ bleibt er dunkel
+My number on this phone|Мій номер на цьому телефоні|Мой нумар на гэтым тэлефоне|Meine Nummer auf diesem Telefon
+Show|Показувати|Паказваць|Anzeigen
+As it is|Як є|Як ёсць|Wie sie ist
+Hide|Сховати|Схаваць|Verbergen
+Another|Інший|Іншы|Eine andere
+What to show instead of the number|Що показувати замість номера|Што паказваць замест нумара|Was statt der Nummer gezeigt wird
+Only you see it: on the screen and in screenshots. The number in Telegram stays the same, who sees it is decided by the rules below|Видно лише тобі: на екрані та знімках. У Telegram номер залишається тим самим, а хто його бачить, вирішують правила нижче|Бачна толькі табе: на экране і здымках. У Telegram нумар застаецца ранейшым, а хто яго бачыць, вырашаюць правілы ніжэй|Nur du siehst das: auf dem Bildschirm und in Bildschirmfotos. In Telegram bleibt die Nummer gleich, wer sie sieht, bestimmen die Regeln unten
+Safety of the phone|Безпека телефона|Бяспека тэлефона|Sicherheit des Telefons
+No root found|Root не знайдено|Root не знойдзены|Kein Root gefunden
+Checked each time the app is opened. A well hidden root cannot be found|Перевіряю щоразу, коли застосунок відкривається. Добре схований root знайти не можна|Правяраю кожны раз, калі праграма адкрываецца. Добра схаваны root знайсці нельга|Wird bei jedem Öffnen der App geprüft. Ein gut versteckter Root lässt sich nicht finden
+Unsafe mode: this phone has root|Небезпечний режим: на телефоні є root|Небяспечны рэжым: на тэлефоне ёсць root|Unsicherer Modus: Dieses Telefon hat Root
+Programs with root can read your chats, whatever the cipher is. Found: {}|Програми з root можуть прочитати твої чати, хоч би який був шифр. Знайдено: {}|Праграмы з root могуць прачытаць твае чаты, які б ні быў шыфр. Знойдзена: {}|Programme mit Root können deine Chats lesen, egal wie sie verschlüsselt sind. Gefunden: {}
+Warn about root|Попереджати про root|Папярэджваць пра root|Vor Root warnen
+A code is needed to switch it off|Щоб вимкнути, потрібен код|Каб выключыць, патрэбны код|Zum Ausschalten ist ein Code nötig
+Switch off|Вимкнути|Выключыць|Ausschalten
+Do you understand the risk?|Ти розумієш ризик?|Ты разумееш рызыку?|Verstehst du das Risiko?
+This does not make it safer: only the warning goes. The code is on the page of RostGram on GitHub, next to the explanation|Безпечніше від цього не стане: попередження просто зникне. Код написано на сторінці RostGram на GitHub, поруч із поясненням|Бяспечней ад гэтага не стане: папярэджанне проста знікне. Код напісаны на старонцы RostGram на GitHub, побач з тлумачэннем|Sicherer wird es dadurch nicht: Nur die Warnung verschwindet. Der Code steht auf der Seite von RostGram auf GitHub neben der Erklärung
+What Telegram knows about the phone|Що Telegram знає про телефон|Што Telegram ведае пра тэлефон|Was Telegram über das Telefon weiß
+Invented phone|Вигаданий телефон|Выдуманы тэлефон|Erfundenes Telefon
+The model, the version of Android, the language and the time zone are not yours|Модель, версія Android, мова та часовий пояс не твої|Мадэль, версія Android, мова і гадзінны пояс не твае|Modell, Android-Version, Sprache und Zeitzone sind nicht deine
+Change it to another one|Змінити на інший|Змяніць на іншы|Gegen ein anderes tauschen
+Telegram hears of changes after a restart of the app. It sees your number, your chats and your IP address anyway, the address is hidden by Tor|Зміни підуть у Telegram після перезапуску застосунку. Номер, чати та твою IP-адресу Telegram бачить однаково, адресу ховає Tor|Змены пойдуць у Telegram пасля перазапуску праграмы. Нумар, чаты і твой IP-адрас Telegram бачыць усё роўна, адрас хавае Tor|Telegram erfährt Änderungen nach einem Neustart der App. Deine Nummer, deine Chats und deine IP-Adresse sieht es trotzdem, die Adresse verbirgt Tor
+{} does not work, the network is closed|{} не працює, мережу закрито|{} не працуе, сетка закрыта|{} funktioniert nicht, das Netz ist geschlossen
+{} is connected|{} підключено|{} падключаны|{} ist verbunden
+{} is connecting, {}%|{} підключається, {}%|{} падключаецца, {}%|{} verbindet sich, {}%
+A link, a subscription or a configuration|Посилання, підписка або налаштування|Спасылка, падпіска або налады|Ein Link, ein Abo oder eine Konfiguration
+A proxy of Telegram sees that you use Telegram, but not the messages|Проксі Telegram бачить, що ти користуєшся Telegram, але не бачить повідомлень|Проксі Telegram бачыць, што ты карыстаешся Telegram, але не бачыць паведамленняў|Ein Telegram-Proxy sieht, dass du Telegram benutzt, aber nicht die Nachrichten
+Allow calls past it|Дозволити дзвінки повз|Дазволіць званкі міма|Anrufe daran vorbei erlauben
+Bitmask: the free servers of Riseup. This is plain OpenVPN without a disguise, it is often blocked in Russia. Snowflake under Tor or a VLESS Reality server of your own works better there|Bitmask: безкоштовні сервери Riseup. Це звичайний OpenVPN без маскування, у Росії його часто блокують. Там краще Snowflake у розділі Tor або свій сервер VLESS Reality|Bitmask: бясплатныя серверы Riseup. Гэта звычайны OpenVPN без маскіроўкі, у Расіі яго часта блакуюць. Там лепш Snowflake у раздзеле Tor або свой сервер VLESS Reality|Bitmask: die kostenlosen Server von Riseup. Das ist einfaches OpenVPN ohne Tarnung, in Russland oft gesperrt. Dort hilft eher Snowflake unter Tor oder ein eigener VLESS-Reality-Server
+Calls are closed on this connection: they would show your address. You can allow them under Connection|З'єднання закрите для дзвінків: вони розкриють твою адресу. Їх можна дозволити в розділі «З'єднання»|Злучэнне закрыта для званкоў: яны раскрыюць твой адрас. Іх можна дазволіць у раздзеле «Злучэнне»|Anrufe sind über diese Verbindung gesperrt: Sie würden deine Adresse zeigen. Du kannst sie unter „Verbindung“ erlauben
+Cannot be read|Не читається|Не чытаецца|Nicht lesbar
+Cards|Картки|Карткі|Karten
+Chats|Чати|Чаты|Chats
+Compact|Щільний|Шчыльны|Kompakt
+Connection|З'єднання|Злучэнне|Verbindung
+Everything comes at once, and while the battery is saved the app looks for messages every 15 minutes|Усе приходить одразу, а під час економії батареї застосунок перевіряє повідомлення раз на 15 хвилин|Усё прыходзіць адразу, а пры эканоміі батарэі праграма правярае паведамленні раз на 15 хвілін|Alles kommt sofort, beim Energiesparen sieht die App alle 15 Minuten nach Nachrichten
+Find one that works|Шукати робочий самому|Шукаць рабочы самому|Selbst einen funktionierenden suchen
+From a file|З файлу|З файла|Aus einer Datei
+If a server does not answer, the next one is tried|Якщо сервер не відповідає, пробується наступний|Калі сервер не адказвае, спрабуецца наступны|Antwortet ein Server nicht, wird der nächste versucht
+Layout|Вигляд|Выгляд|Ansicht
+Messages and calls come at once. This takes the most of the battery|Повідомлення та дзвінки приходять одразу. Батареї йде найбільше|Паведамленні і званкі прыходзяць адразу. Батарэі ідзе больш за ўсё|Nachrichten und Anrufe kommen sofort. Das braucht am meisten Akku
+Messages and calls come only while the app is open|Повідомлення та дзвінки приходять, лише коли застосунок відкрито|Паведамленні і званкі прыходзяць, толькі калі праграма адкрыта|Nachrichten und Anrufe kommen nur, solange die App offen ist
+Paste|Вставити з буфера|Уставіць з буфера|Einfügen
+Refresh the subscriptions|Оновити підписки|Абнавіць падпіскі|Abos aktualisieren
+Seldom|Рідше|Радзей|Selten
+Server|Сервер|Сервер|Server
+Servers|Сервери|Серверы|Server
+Servers added: {}|Додано серверів: {}|Дададзена сервераў: {}|Server hinzugefügt: {}
+Sprout|Паросток|Парастак|Spross
+Straight. Tor, own servers, getting past blocks|Напряму. Tor, свої сервери, обхід блокувань|Напрамую. Tor, свае серверы, абыход блакіровак|Direkt. Tor, eigene Server, Sperren umgehen
+Telegram sees your IP address. If it is blocked, choose Tor or a server|Telegram бачить твою IP-адресу. Якщо його заблоковано, вибери Tor або сервер|Telegram бачыць твой IP-адрас. Калі ён заблакіраваны, выберы Tor або сервер|Telegram sieht deine IP-Adresse. Ist es gesperrt, wähle Tor oder einen Server
+The address is hidden|Адресу сховано|Адрас схаваны|Die Adresse ist verborgen
+The app looks for messages about every 15 minutes, calls do not come in the background|Повідомлення перевіряються приблизно раз на 15 хвилин, дзвінки у фоні не приходять|Паведамленні правяраюцца прыкладна раз на 15 хвілін, званкі ў фоне не прыходзяць|Die App sieht etwa alle 15 Minuten nach Nachrichten, Anrufe kommen im Hintergrund nicht
+The program did not start|Програма не запустилася|Праграма не запусцілася|Das Programm ist nicht gestartet
+The server did not reach Telegram|Сервер не довів до Telegram|Сервер не давёў да Telegram|Der Server hat Telegram nicht erreicht
+The sound of calls goes straight to the servers of Telegram, and they see your address|Звук дзвінків іде прямо до серверів Telegram, і вони побачать твою адресу|Гук званкоў ідзе прама да сервераў Telegram, і яны ўбачаць твой адрас|Der Ton der Anrufe geht direkt zu den Servern von Telegram, und sie sehen deine Adresse
+The subscription answered {}|Сервер підписки відповів {}|Сервер падпіскі адказаў {}|Das Abo hat mit {} geantwortet
+The way out|Як виходити в мережу|Як выходзіць у сетку|Der Weg ins Netz
+There is no new server here that I understand|Тут немає нового сервера, який я розумію|Тут няма новага сервера, які я разумею|Hier ist kein neuer Server, den ich verstehe
+Understood: VLESS, Reality, XHTTP, VMess, Trojan, Shadowsocks, Hysteria 2, TUIC, AnyTLS, WireGuard, OpenVPN, OpenConnect, SOCKS5, MTProto proxies. Only RostGram goes through the server, not the whole phone|Розумію: VLESS, Reality, XHTTP, VMess, Trojan, Shadowsocks, Hysteria 2, TUIC, AnyTLS, WireGuard, OpenVPN, OpenConnect, SOCKS5, проксі MTProto. Через сервер іде лише RostGram, не весь телефон|Разумею: VLESS, Reality, XHTTP, VMess, Trojan, Shadowsocks, Hysteria 2, TUIC, AnyTLS, WireGuard, OpenVPN, OpenConnect, SOCKS5, проксі MTProto. Праз сервер ідзе толькі RostGram, не ўвесь тэлефон|Verstanden: VLESS, Reality, XHTTP, VMess, Trojan, Shadowsocks, Hysteria 2, TUIC, AnyTLS, WireGuard, OpenVPN, OpenConnect, SOCKS5, MTProto-Proxys. Nur RostGram geht über den Server, nicht das ganze Telefon
+While the app is in the background|Коли застосунок згорнуто|Калі праграма згорнута|Während die App im Hintergrund ist
+3 months|3 місяці|3 месяцы|3 Monate
+A month|Місяць|Месяц|Ein Monat
+A page for the browser|Сторінка для браузера|Старонка для браўзера|Eine Seite für den Browser
+A page, text or data, without photos and videos|Сторінка, текст або дані, без фото й відео|Старонка, тэкст або даныя, без фота і відэа|Als Seite, Text oder Daten, ohne Fotos und Videos
+A week|Тиждень|Тыдзень|Eine Woche
+An icon of your own|Своя іконка|Свая іконка|Eigenes Symbol
+Another time|Інший час|Іншы час|Andere Zeit
+Any picture, it becomes a shortcut on the home screen|Будь-яка картинка, з'явиться ярликом на робочому столі|Любая карцінка, з'явіцца ярлыком на працоўным стале|Ein beliebiges Bild, es wird zur Verknüpfung auf dem Startbildschirm
+At least {} signs|Не коротше {} знаків|Не карацей за {} знакаў|Mindestens {} Zeichen
+Backup|Резервна копія|Рэзервовая копія|Sicherung
+Black and white|Чорно-біла|Чорна-белая|Schwarzweiß
+Bring a copy back|Відновити з копії|Аднавіць з копіі|Aus einer Kopie wiederherstellen
+Checking: {} of {}|Перевіряю: {} з {}|Правяраю: {} з {}|Prüfe: {} von {}
+Cherry|Вишня|Вішня|Kirsche
+Colours of the app after the icon|Колір застосунку під іконку|Колер праграмы пад іконку|Farben der App nach dem Symbol
+Everything is back|Усе відновлено|Усё адноўлена|Alles ist wieder da
+Find the fastest|Знайти найшвидший|Знайсці самы хуткі|Den schnellsten finden
+Gold|Золото|Золата|Gold
+Icon|Іконка|Іконка|Symbol
+In an hour|За годину|Праз гадзіну|In einer Stunde
+Iris|Ірис|Ірыс|Iris
+JSON data|Дані JSON|Даныя JSON|JSON-Daten
+Keeps a message of somebody else with one press, the author is not told|Зберігає чуже повідомлення одним натисканням, автору про це не повідомляється|Захоўвае чужое паведамленне адным націскам, аўтару пра гэта не паведамляецца|Bewahrt eine fremde Nachricht mit einem Tippen auf, der Autor erfährt nichts davon
+Kept in saved messages|Збережено в обраному|Захавана ў абраным|In „Gespeichertes“ abgelegt
+Lock on the chat|Замок на чат|Замок на чат|Schloss für den Chat
+Lock the chat|Закрити чат|Закрыць чат|Chat sperren
+Make a copy|Зберегти копію|Захаваць копію|Kopie anlegen
+Messages read: {}|Прочитано повідомлень: {}|Прачытана паведамленняў: {}|Gelesene Nachrichten: {}
+Messages saved: {}|Збережено повідомлень: {}|Захавана паведамленняў: {}|Gespeicherte Nachrichten: {}
+Midnight|Північ|Поўнач|Mitternacht
+Move it and stretch it with two fingers|Рухай і розтягуй двома пальцями|Рухай і расцягвай двума пальцамі|Mit zwei Fingern verschieben und vergrößern
+No server has answered|Жоден сервер не відповів|Ніводзін сервер не адказаў|Kein Server hat geantwortet
+Nothing here. To send later, press and hold the button that sends|Тут порожньо. Щоб надіслати пізніше, натисни й тримай кнопку надсилання|Тут пуста. Каб адправіць пазней, націсні і трымай кнопку адпраўкі|Hier ist nichts. Zum späteren Senden die Sendetaste gedrückt halten
+Open the chat|Відкрити чат|Адкрыць чат|Chat öffnen
+Opens with a finger, a face or the code of the phone|Відкривається пальцем, обличчям або кодом телефона|Адкрываецца пальцам, тварам або кодам тэлефона|Öffnet sich mit Finger, Gesicht oder dem Code des Telefons
+Plain text|Простий текст|Просты тэкст|Einfacher Text
+Press a message to send it now|Натисни на повідомлення, щоб надіслати зараз|Націсні на паведамленне, каб адправіць зараз|Auf eine Nachricht tippen, um sie jetzt zu senden
+Rainbow|Веселка|Вясёлка|Regenbogen
+Remove files that were not opened for|Видаляти файли, які не відкривалися|Выдаляць файлы, якія не адкрываліся|Dateien löschen, die nicht geöffnet wurden seit
+Restored, except the phrases: they belong to another account|Відновлено, крім фраз: вони від іншого акаунта|Адноўлена, акрамя фраз: яны ад іншага акаўнта|Wiederhergestellt, außer den Phrasen: Sie gehören zu einem anderen Konto
+Save the chat to a file|Зберегти чат у файл|Захаваць чат у файл|Chat in eine Datei speichern
+Scheduled messages|Відкладені повідомлення|Адкладзеныя паведамленні|Geplante Nachrichten
+Sea|Море|Мора|Meer
+Send later|Надіслати пізніше|Адправіць пазней|Später senden
+Settings, servers and phrases of chats, with a password. Telegram keeps the messages|Налаштування, сервери та фрази чатів, під паролем. Листування зберігає Telegram|Налады, серверы і фразы чатаў, пад паролем. Перапіску захоўвае Telegram|Einstellungen, Server und Phrasen der Chats, mit Passwort. Die Nachrichten bewahrt Telegram auf
+Sunset|Захід сонця|Захад сонца|Sonnenuntergang
+Switch on the screen lock of the phone first|Спочатку увімкни блокування екрана в налаштуваннях телефона|Спачатку ўключы блакіроўку экрана ў наладах тэлефона|Schalte zuerst die Bildschirmsperre des Telefons ein
+Take the lock off|Зняти замок|Зняць замок|Schloss entfernen
+The button “To saved messages”|Кнопка «В обране»|Кнопка «У абранае»|Die Taste „Speichern“
+The chat is locked|Чат закрито|Чат закрыты|Der Chat ist gesperrt
+The copy is ready. It cannot be opened without the password, remember it|Копія готова. Без пароля її не відкрити, запам'ятай його|Копія гатовая. Без пароля яе не адкрыць, запомні яго|Die Kopie ist fertig. Ohne das Passwort lässt sie sich nicht öffnen, merke es dir
+The file is not encrypted: anybody who gets it can read it|Файл не зашифровано: його прочитає будь-хто, у кого він опиниться|Файл не зашыфраваны: яго прачытае любы, у каго ён апынецца|Die Datei ist nicht verschlüsselt: Jeder, der sie bekommt, kann sie lesen
+The launcher does not take shortcuts|Лаунчер не приймає ярлики|Лаўнчар не прымае ярлыкі|Der Launcher nimmt keine Verknüpfungen an
+The password of the copy|Пароль від копії|Пароль ад копіі|Passwort der Kopie
+The phone refreshes the home screen and the app may close. If the icon is gone from the home screen, it is in the list of apps|Телефон оновить робочий стіл, застосунок може закритися. Якщо значок зник з робочого столу, він є у списку застосунків|Тэлефон абновіць працоўны стол, праграма можа закрыцца. Калі значок знік з працоўнага стала, ён ёсць у спісе праграм|Das Telefon baut den Startbildschirm neu auf, die App kann sich schließen. Fehlt das Symbol auf dem Startbildschirm, steht es in der App-Liste
+Think of a password|Придумай пароль|Прыдумай пароль|Denk dir ein Passwort aus
+This chat must not be saved|Цей чат не можна зберігати|Гэты чат нельга захоўваць|Dieser Chat darf nicht gespeichert werden
+This is not a copy of RostGram|Це не копія RostGram|Гэта не копія RostGram|Das ist keine Kopie von RostGram
+To saved messages|В обране|У абранае|Speichern
+To the home screen|На робочий стіл|На працоўны стол|Auf den Startbildschirm
+Today at 20:00|Сьогодні о 20:00|Сёння ў 20:00|Heute um 20:00
+Tomorrow at 9:00|Завтра о 9:00|Заўтра ў 9:00|Morgen um 9:00
+Without a sound|Без звуку|Без гуку|Ohne Ton
+no answer|не відповідає|не адказвае|antwortet nicht
+{} ms|{} мс|{} мс|{} ms

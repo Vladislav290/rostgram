@@ -1,5 +1,8 @@
 package io.github.rostgram.ui
 
+import androidx.compose.material.icons.rounded.VpnLock
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
@@ -89,7 +92,7 @@ import org.drinkless.tdlib.TdApi
 fun Sprout(modifier: Modifier = Modifier, color: Color = MaterialTheme.colorScheme.primary, alive: Boolean = true) {
     val grow = remember { Animatable(if (alive) 0f else 1f) }
     LaunchedEffect(Unit) { grow.animateTo(1f, spring(0.55f, 60f)) }
-    val sway = if (alive && !Prefs.calm) {
+    val sway = if (alive && !Prefs.still) {
         val wind = rememberInfiniteTransition(label = "wind")
         val angle by wind.animateFloat(-2.5f, 2.5f, infiniteRepeatable(tween(2600, easing = androidx.compose.animation.core.EaseInOutSine), RepeatMode.Reverse), label = "sway")
         angle
@@ -121,10 +124,12 @@ fun Sprout(modifier: Modifier = Modifier, color: Color = MaterialTheme.colorSche
     }
 }
 
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
 fun Login(state: TdApi.AuthorizationState?) {
     var greeted by rememberSaveable { mutableStateOf(Prefs.greeted) }
     var back by rememberSaveable { mutableStateOf(false) }
+    var connecting by remember { mutableStateOf(false) }
     LaunchedEffect(state?.javaClass) { back = false }
     val step = when {
         BuildConfig.API_ID == 0 -> "keys"
@@ -139,6 +144,9 @@ fun Login(state: TdApi.AuthorizationState?) {
         state is TdApi.AuthorizationStateWaitPremiumPurchase -> "premium"
         else -> "wait"
     }
+    val lines by Td.accounts.collectAsStateWithLifecycle()
+    val second = lines.any { it.ready }
+    androidx.activity.compose.BackHandler(second) { Td.giveUp() }
     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface).systemBarsPadding().imePadding(), contentAlignment = Alignment.TopCenter) {
         AnimatedContent(step, Modifier.widthIn(max = 520.dp).fillMaxSize(), label = "login", transitionSpec = {
             (slideInHorizontally(spring(0.85f, Spring.StiffnessMediumLow)) { it / 3 } + fadeIn(tween(220))) togetherWith (slideOutHorizontally(tween(200)) { -it / 4 } + fadeOut(tween(140)))
@@ -159,6 +167,12 @@ fun Login(state: TdApi.AuthorizationState?) {
                 }
             }
         }
+        // Where Telegram is blocked, a way around it is needed before the first sign-in.
+        if (greeted) androidx.compose.material3.IconButton({ connecting = true }, Modifier.align(Alignment.TopEnd).padding(6.dp)) { androidx.compose.material3.Icon(Icons.Rounded.VpnLock, say("Соединение", "Connection")) }
+        if (connecting) androidx.compose.material3.ModalBottomSheet({ connecting = false }, sheetState = androidx.compose.material3.rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+            Column(Modifier.verticalScroll(rememberScrollState())) { Connection() }
+        }
+        if (second) androidx.compose.material3.IconButton({ Td.giveUp() }, Modifier.align(Alignment.TopStart).padding(6.dp)) { androidx.compose.material3.Icon(Icons.AutoMirrored.Rounded.ArrowBack, say("Вернуться к чатам", "Back to the chats")) }
     }
 }
 

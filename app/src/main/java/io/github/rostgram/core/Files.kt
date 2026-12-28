@@ -58,6 +58,11 @@ object Files {
         }
     }
 
+    /** Forgets the files that no screen looks at. */
+    fun trim() {
+        states.entries.removeIf { it.value.subscriptionCount.value == 0 && !it.value.value.moving }
+    }
+
     fun stop(id: Int) {
         asked.remove(id)
         Td.scope.launch { Td.call { TdApi.CancelDownloadFile(id, false) } }

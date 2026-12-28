@@ -182,4 +182,73 @@ class CoreTest {
         }
         assertNotNull(asked)
     }
+
+    @Test
+    fun `bridges are read as the bot sends them`() {
+        val text = "Your bridges:\n\nobfs4 1.2.3.4:443 ABCDEF cert=x iat-mode=0\nBridge webtunnel [2001:db8::1]:443 ABC url=https://a.b/c\nhello there my friend\nobfs4 1.2.3.4:443 ABCDEF cert=x iat-mode=0"
+        val found = io.github.rostgram.core.TorLink.bridges(text)
+        org.junit.Assert.assertEquals(2, found.size)
+        org.junit.Assert.assertTrue(found[1].startsWith("webtunnel "))
+    }
+
+    @Test
+    fun `every text has all the languages`() {
+        val lines = java.io.File("src/main/assets/words.txt").readLines()
+        org.junit.Assert.assertTrue(lines.size > 400)
+        lines.forEach { line ->
+            val parts = line.split('|')
+            org.junit.Assert.assertEquals(line, 4, parts.size)
+            val holes = parts.map { it.split("{}").size }
+            org.junit.Assert.assertEquals(line, 1, holes.distinct().size)
+        }
+    }
+
+    @Test
+    fun `a call without extra parameters gets an empty list of them`() {
+        val fix = io.github.rostgram.call.Calls::parameters
+        for (nothing in listOf(null, "", "  ", "null", "[]", "{\"cut")) org.junit.Assert.assertEquals("{}", fix(nothing))
+        org.junit.Assert.assertEquals("{\"network_use_mtproto\":true}", fix(" {\"network_use_mtproto\":true} "))
+    }
+
+    @Test
+    fun `everything that is said has a translation`() {
+        val known = java.io.File("src/main/assets/words.txt").readLines().map { it.substringBefore('|') }.toSet()
+        val said = Regex("""\bsay\("(?:[^"\\]|\\.)*",\s*"((?:[^"\\]|\\.)*)"\)""")
+        val missing = java.io.File("src/main/java").walk().filter { it.extension == "kt" }.flatMap { file ->
+            said.findAll(file.readText()).map { it.groupValues[1] }.filter { '$' !in it && '\\' !in it }
+        }.filter { it !in known }.toSet()
+        org.junit.Assert.assertEquals(emptySet<String>(), missing)
+    }
+
+    @Test
+    fun `root is seen and a clean phone is left in peace`() {
+        val guard = io.github.rostgram.core.Guard
+        val stock = "/dev/block/dm-0 / erofs ro 0 0\noverlay /vendor/lib overlay ro,lowerdir=/x 0 0\n/dev/block/dm-9 /data f2fs rw 0 0\nadb /dev/usb-ffs/adb functionfs rw 0 0"
+        val clean = { name: String -> if (name == "ro.secure") "1" else if (name == "ro.build.tags") "release-keys" else "0" }
+        org.junit.Assert.assertEquals(emptyList<String>(), guard.signs({ false }, stock, clean, "1"))
+        org.junit.Assert.assertEquals(emptyList<String>(), guard.signs({ it == "/system/bin/busybox" }, stock, clean, ""))
+        org.junit.Assert.assertEquals(listOf("/data/local/tmp/ksud"), guard.signs({ it == "/data/local/tmp/ksud" }, stock, clean, "1"))
+        org.junit.Assert.assertEquals(1, guard.signs({ false }, "$stock\nKSU /system overlay ro 0 0", clean, "1").size)
+        org.junit.Assert.assertEquals(listOf("SELinux: permissive"), guard.signs({ false }, stock, clean, "0"))
+    }
+
+    @Test
+    fun `a copy opens only with its password`() {
+        val inside = org.json.JSONObject().put("settings", org.json.JSONObject().put("corner", 9))
+        val file = io.github.rostgram.core.Backup.lock("correct horse", inside)
+        org.junit.Assert.assertFalse(String(file).contains("corner"))
+        org.junit.Assert.assertEquals(9, io.github.rostgram.core.Backup.unlock("correct horse", file).getJSONObject("settings").getInt("corner"))
+        org.junit.Assert.assertThrows(io.github.rostgram.core.TdError::class.java) { io.github.rostgram.core.Backup.unlock("wrong horse", file) }
+        org.junit.Assert.assertThrows(io.github.rostgram.core.TdError::class.java) { io.github.rostgram.core.Backup.unlock("correct horse", "hello".toByteArray()) }
+    }
+
+    @Test
+    fun `a chat becomes a file in every form`() {
+        val rows = listOf(io.github.rostgram.core.Export.Row(0, "Анна", false, "a < b & \"c\""), io.github.rostgram.core.Export.Row(90_000, "Я", true, "две\nстроки"))
+        fun make(form: io.github.rostgram.core.Export.Form) = StringBuilder().also { io.github.rostgram.core.Export.write("Чат", rows, form, it, java.time.ZoneOffset.UTC) }.toString()
+        org.junit.Assert.assertTrue(make(io.github.rostgram.core.Export.Form.Text).startsWith("[1970-01-01 00:00] Анна: a < b"))
+        org.junit.Assert.assertEquals(2, org.json.JSONObject(make(io.github.rostgram.core.Export.Form.Data)).getJSONArray("messages").length())
+        val page = make(io.github.rostgram.core.Export.Form.Page)
+        org.junit.Assert.assertTrue("a &lt; b &amp; &quot;c&quot;" in page && "<h2>1970-01-02</h2>" in page && "class=own" in page)
+    }
 }

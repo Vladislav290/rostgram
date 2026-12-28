@@ -1,5 +1,11 @@
 package io.github.rostgram.ui
 
+import io.github.rostgram.core.TdError
+import io.github.rostgram.core.Locks
+import io.github.rostgram.core.Export
+import androidx.compose.material.icons.rounded.Schedule
+import androidx.compose.material.icons.rounded.Fingerprint
+import androidx.compose.material.icons.rounded.FileDownload
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -116,6 +122,17 @@ fun Info(id: Long) {
     var asking by remember { mutableStateOf("") }
     var sealing by remember { mutableStateOf(false) }
     var timing by remember { mutableStateOf(false) }
+    var waiting by remember { mutableStateOf(false) }
+    var exporting by remember { mutableStateOf(false) }
+    var wanted by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(Export.Form.Page) }
+    val count by Export.count.collectAsStateWithLifecycle()
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val file = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
+        if (uri != null) Td.act {
+            val size = Export.chat(chat, wanted, context.contentResolver.openOutputStream(uri, "wt") ?: throw TdError(0, say("Файл не открылся", "The file did not open")))
+            Td.troubles.tryEmit(say("Сохранено сообщений: $size", "Messages saved: $size"))
+        }
+    }
     val self = user?.id == Store.me
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
         TopLine("", Way::back)
@@ -128,7 +145,7 @@ fun Info(id: Long) {
         if (about.isNotEmpty() || names.isNotEmpty() || !user?.phoneNumber.isNullOrEmpty()) Group {
             if (about.isNotEmpty()) Line(about, say("О себе", "About"), Icons.Rounded.Info, onClick = { Links.copy(about) })
             if (names.isNotEmpty()) Line("@${names.first()}", say("Нажми, чтобы скопировать", "Press to copy"), Icons.Rounded.AlternateEmail, onClick = { Links.copy("@${names.first()}"); Td.troubles.tryEmit(say("Скопировано", "Copied")) })
-            if (!user?.phoneNumber.isNullOrEmpty()) Line("+${user!!.phoneNumber}", say("Номер", "Number"), Icons.Rounded.Phone, onClick = { Links.copy("+${user.phoneNumber}") })
+            if (!user?.phoneNumber.isNullOrEmpty()) io.github.rostgram.core.Phone.shown(user).let { shown -> Line(shown, say("Номер", "Number"), Icons.Rounded.Phone, onClick = { Links.copy(shown) }) }
         }
         if (secret != null) Group(say("Секретный чат", "Secret chat")) {
             val key = secret.keyHash.takeIf { it.isNotEmpty() }?.take(16)?.joinToString("") { "%02X".format(it) }?.chunked(4)?.joinToString(" ")
@@ -140,6 +157,9 @@ fun Info(id: Long) {
                 Line(say("Фраза на двоих", "A phrase for two"), if (Phrases.version.let { Phrases.entry(id) != null }) say("Включена: ${Phrases.fingerprint(id)}", "On: ${Phrases.fingerprint(id)}") else say("Шифровать тексты поверх Telegram", "Encrypt texts on top of Telegram"), Icons.Rounded.EnhancedEncryption, onClick = { sealing = true }, arrow = true)
                 Line(say("Автоудаление", "Auto-delete"), if (chat.messageAutoDeleteTime == 0) say("Выключено", "Off") else say("Через ${Words.timer(chat.messageAutoDeleteTime)}", "After ${Words.timer(chat.messageAutoDeleteTime)}"), Icons.Rounded.Timer, onClick = { timing = true }, arrow = true)
             }
+            Toggle(say("Замок на чат", "Lock on the chat"), say("Открывается пальцем, лицом или кодом телефона", "Opens with a finger, a face or the code of the phone"), Icons.Rounded.Fingerprint, Locks.has(id)) { lockChat(id, it) }
+            if (secret == null && Store.writable(chat)) Line(say("Отложенные сообщения", "Scheduled messages"), icon = Icons.Rounded.Schedule, onClick = { waiting = true }, arrow = true)
+            if (Export.allowed(chat)) Line(say("Сохранить чат в файл", "Save the chat to a file"), count?.let { say("Прочитано сообщений: $it", "Messages read: $it") } ?: say("Страница, текст или данные, без фото и видео", "A page, text or data, without photos and videos"), Icons.Rounded.FileDownload, onClick = { if (count == null) exporting = true }, arrow = count == null)
             if (chat.type is TdApi.ChatTypePrivate && user?.type is TdApi.UserTypeRegular && !self) Line(say("Начать секретный чат", "Start a secret chat"), say("Только на этих двух телефонах, ключа нет даже у Telegram", "Only on these two phones, even Telegram has no key"), Icons.Rounded.Lock, onClick = { Td.act { Way.asked = Td.ask(TdApi.CreateNewSecretChat(user.id)).id } })
         }
         Group {
@@ -153,6 +173,17 @@ fun Info(id: Long) {
         Spacer(Modifier.navigationBarsPadding().height(20.dp))
     }
     if (sealing) PhraseSheet(chat) { sealing = false }
+    if (waiting) WaitingSheet(id) { waiting = false }
+    if (exporting) Sheet({ exporting = false }) {
+        Text(say("Файл не зашифрован: его прочитает любой, у кого он окажется", "The file is not encrypted: anybody who gets it can read it"), Modifier.padding(horizontal = 24.dp, vertical = 8.dp), style = MaterialTheme.typography.bodyMedium)
+        Group {
+            for ((form, name) in listOf(Export.Form.Page to say("Страница для браузера", "A page for the browser"), Export.Form.Text to say("Простой текст", "Plain text"), Export.Form.Data to say("Данные JSON", "JSON data"))) Line(name, ".${form.end}", onClick = {
+                exporting = false
+                wanted = form
+                file.launch(Store.title(chat).filter { it.isLetterOrDigit() || it in " -_" }.trim().ifEmpty { "chat" } + ".${form.end}")
+            })
+        }
+    }
     if (timing) Sheet({ timing = false }) {
         Text(say("Когда стирать новые сообщения", "When to delete new messages"), Modifier.padding(horizontal = 24.dp, vertical = 8.dp), style = MaterialTheme.typography.titleLarge)
         Group {

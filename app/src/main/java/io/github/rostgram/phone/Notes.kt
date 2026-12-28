@@ -15,8 +15,10 @@ import android.graphics.BitmapFactory
 import android.graphics.drawable.Icon
 import android.os.IBinder
 import androidx.core.content.ContextCompat
-import io.github.rostgram.MainActivity
+import io.github.rostgram.Screen
 import io.github.rostgram.R
+import io.github.rostgram.core.Line
+import io.github.rostgram.core.Locks
 import io.github.rostgram.core.Prefs
 import io.github.rostgram.core.Send
 import io.github.rostgram.core.Store
@@ -24,6 +26,7 @@ import io.github.rostgram.core.Talk
 import io.github.rostgram.core.Td
 import io.github.rostgram.core.Words
 import io.github.rostgram.core.say
+import kotlinx.coroutines.launch
 import org.drinkless.tdlib.TdApi
 import java.util.TreeMap
 import java.util.concurrent.ConcurrentHashMap
@@ -38,6 +41,7 @@ object Notes {
     const val REPLY = "reply"
     const val CHAT = "chat"
     const val GROUP = "group"
+    const val ACCOUNT = "account"
 
     private lateinit var context: Context
     private val manager get() = context.getSystemService(NotificationManager::class.java)
@@ -60,6 +64,19 @@ object Notes {
             channel(KEEP, say("Связь в фоне", "Background connection"), NotificationManager.IMPORTANCE_MIN) { setShowBadge(false) },
         ))
         Td.listen(::take)
+        Td.listenAll { line, update -> if (line !== Td.active) aside(line, update) }
+    }
+
+    /** Texts stay out of notifications, also on a phone with root. */
+    private val quiet get() = Prefs.hideNotifications || Prefs.lock || io.github.rostgram.core.Guard.unsafe
+
+    private val places = ConcurrentHashMap<Long, Int>()
+
+    /** The chat was looked at in ghost mode: its notification has done its work. */
+    fun hush(chat: Long) {
+        val id = places[chat] ?: return
+        val last = groups[id]?.lastKey() ?: return
+        Td.scope.launch { Td.call { TdApi.RemoveNotificationGroup(id, last) } }
     }
 
     private fun take(update: TdApi.Update) {
@@ -77,14 +94,50 @@ object Notes {
                     groups.remove(update.notificationGroupId)
                     manager.cancel(TAG, update.notificationGroupId)
                 } else {
+                    places[update.chatId] = update.notificationGroupId
                     val loud = update.notificationSoundId != 0L && update.addedNotifications.any { !it.isSilent }
                     draw(update.notificationGroupId, update.chatId, all.values.toList(), loud && update.addedNotifications.isNotEmpty())
                 }
             }
             is TdApi.UpdateAuthorizationState -> if (update.authorizationState is TdApi.AuthorizationStateClosed) {
+                groups.keys.forEach { manager.cancel(TAG, it) }
                 groups.clear()
-                manager.cancelAll()
+                places.clear()
             }
+        }
+    }
+
+    /** Accounts that are not on the screen: their chats are not kept in the memory, so the name is asked for. */
+    private fun aside(line: Line, update: TdApi.Update) {
+        val tag = "$TAG${line.slot}"
+        if ((update as? TdApi.UpdateAuthorizationState)?.authorizationState is TdApi.AuthorizationStateClosed) {
+            manager.activeNotifications.filter { it.tag == tag }.forEach { manager.cancel(tag, it.id) }
+            return
+        }
+        if (update !is TdApi.UpdateNotificationGroup || update.type is TdApi.NotificationGroupTypeCalls) return
+        val id = update.notificationGroupId
+        if (update.totalCount == 0) return manager.cancel(tag, id)
+        val last = update.addedNotifications.lastOrNull() ?: return
+        Td.scope.launch {
+            val chat = Td.call(line) { TdApi.GetChat(update.chatId) } ?: return@launch
+            val closed = quiet
+            val message = (last.type as? TdApi.NotificationTypeNewMessage)?.message
+            val text = if (closed || message == null || chat.type is TdApi.ChatTypeSecret) say("Новое сообщение", "New message") else Words.preview(message)
+            val open = Intent(context, Screen::class.java).setAction("chat.${line.slot}.${update.chatId}").putExtra(CHAT, update.chatId).putExtra(ACCOUNT, line.slot).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            val loud = update.notificationSoundId != 0L && !last.isSilent
+            val note = Notification.Builder(context, if (loud) CHATS else QUIET)
+                .setSmallIcon(R.drawable.ic_note)
+                .setContentTitle(if (closed) "RostGram" else chat.title)
+                .setContentText(text)
+                .setSubText(line.face.value?.name.takeIf { !closed })
+                .setNumber(update.totalCount)
+                .setWhen(last.date * 1000L).setShowWhen(true)
+                .setContentIntent(PendingIntent.getActivity(context, id, open, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT))
+                .setAutoCancel(true)
+                .setCategory(Notification.CATEGORY_MESSAGE)
+                .setVisibility(Notification.VISIBILITY_PRIVATE)
+                .build()
+            runCatching { manager.notify(tag, id, note) }
         }
     }
 
@@ -92,9 +145,9 @@ object Notes {
         if (visible && Talk.isOpen(chatId)) return
         val chat = Store.chats[chatId] ?: return
         val secret = chat.type is TdApi.ChatTypeSecret
-        val hidden = Prefs.hideNotifications || Prefs.lock || secret
+        val hidden = quiet || secret || Locks.has(chatId)
         val group = chat.type is TdApi.ChatTypeBasicGroup || chat.type is TdApi.ChatTypeSupergroup
-        val title = if (Prefs.hideNotifications || Prefs.lock) "RostGram" else Store.title(chat)
+        val title = if (quiet) "RostGram" else Store.title(chat)
         val photo = chat.photo?.small?.local?.takeIf { it.isDownloadingCompleted && !hidden }?.path?.let(BitmapFactory::decodeFile)?.let(::round)
 
         val style = Notification.MessagingStyle(Person.Builder().setName(say("Ты", "You")).build())
@@ -110,7 +163,7 @@ object Notes {
             val name = if (group && !hidden && message != null) Store.name(message.senderId) else title
             style.addMessage(text, one.date * 1000L, Person.Builder().setName(name.ifEmpty { title }).apply { photo?.let { setIcon(Icon.createWithBitmap(it)) } }.build())
         }
-        val open = Intent(context, MainActivity::class.java).setAction("chat.$chatId").putExtra(CHAT, chatId).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
+        val open = Intent(context, Screen::class.java).setAction("chat.$chatId").putExtra(CHAT, chatId).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
         val note = Notification.Builder(context, if (loud) CHATS else QUIET)
             .setSmallIcon(R.drawable.ic_note)
             .setStyle(style)
@@ -166,7 +219,7 @@ class KeepService : Service() {
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        val open = PendingIntent.getActivity(this, 5, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
+        val open = PendingIntent.getActivity(this, 5, Intent(this, Screen::class.java), PendingIntent.FLAG_IMMUTABLE)
         val note = Notification.Builder(this, Notes.KEEP)
             .setSmallIcon(R.drawable.ic_note)
             .setContentTitle(say("RostGram на связи", "RostGram is connected"))
@@ -185,7 +238,7 @@ class KeepService : Service() {
             val intent = Intent(context, KeepService::class.java)
             // From the background the system can refuse: then it starts when the app is opened.
             runCatching {
-                if (Prefs.keepOnline && Td.auth.value is TdApi.AuthorizationStateReady) ContextCompat.startForegroundService(context, intent) else context.stopService(intent)
+                if (Background.now == Background.Always && Td.accounts.value.any { it.ready }) ContextCompat.startForegroundService(context, intent) else context.stopService(intent)
             }
         }
     }
@@ -194,7 +247,7 @@ class KeepService : Service() {
 /** After a restart of the phone or an update of the app. */
 class BootReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        if (!Prefs.keepOnline || !Prefs.greeted) return
+        if (Background.now != Background.Always || !Prefs.greeted) return
         runCatching { ContextCompat.startForegroundService(context, Intent(context, KeepService::class.java)) }
     }
 }

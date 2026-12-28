@@ -17,17 +17,14 @@ import android.os.Looper
 import android.util.Log
 import android.widget.Toast
 import io.github.rostgram.core.Prefs
-import io.github.rostgram.core.TorLink
 import org.json.JSONObject
 import java.io.File
 import java.io.IOException
 import java.lang.ref.WeakReference
 import java.net.HttpURLConnection
-import java.net.InetSocketAddress
 import java.net.Proxy
 import java.net.URL
 import java.security.MessageDigest
-import java.util.Locale
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**
@@ -46,7 +43,7 @@ object Updates {
     private var screen = WeakReference<Activity>(null)
 
     private fun prefs(context: Context) = context.getSharedPreferences("updates", Context.MODE_PRIVATE)
-    private fun say(ru: String, en: String) = if (Locale.getDefault().language in setOf("ru", "uk", "be", "kk")) ru else en
+    private fun say(ru: String, en: String) = io.github.rostgram.core.say(ru, en)
 
     /** Call it from onCreate and onNewIntent of the main activity. */
     fun start(activity: Activity, intent: Intent? = activity.intent) {
@@ -107,7 +104,7 @@ object Updates {
 
     /** With Tor on this goes through it too, names of servers included; without a connection it just fails. */
     private fun way(): Proxy =
-        if (Prefs.tor) Proxy(Proxy.Type.SOCKS, InetSocketAddress.createUnresolved("127.0.0.1", TorLink.PORT)) else Proxy.NO_PROXY
+        io.github.rostgram.core.Gate.java()
 
     private fun open(address: String) = (URL(address).openConnection(way()) as HttpURLConnection).apply {
         connectTimeout = 15_000

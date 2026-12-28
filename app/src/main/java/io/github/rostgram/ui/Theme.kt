@@ -62,7 +62,8 @@ private fun type(): Typography {
 }
 
 /** Three round corners and a sharp one: the shape of a leaf goes through the whole app. */
-fun leaf(percent: Int = 50, tip: Int = 16) = RoundedCornerShape(topStartPercent = percent, topEndPercent = percent, bottomEndPercent = tip, bottomStartPercent = percent)
+/** Round things are really round, cards keep one sharper corner. */
+fun leaf(percent: Int = 50, tip: Int = 16) = if (percent == 50) RoundedCornerShape(50) else RoundedCornerShape(topStartPercent = percent, topEndPercent = percent, bottomEndPercent = tip, bottomStartPercent = percent)
 
 private val shapes = Shapes(
     extraSmall = RoundedCornerShape(8.dp), small = RoundedCornerShape(12.dp), medium = RoundedCornerShape(18.dp),
@@ -92,7 +93,7 @@ private fun look(): Look {
 /** When the theme changes, the colours flow from one into another. */
 @Composable
 private fun flow(scheme: ColorScheme): ColorScheme {
-    if (Prefs.calm) return scheme
+    if (Prefs.still) return scheme
     @Composable
     fun soft(color: Color): Color = animateColorAsState(color, tween(420), label = "theme").value
     return scheme.copy(
@@ -111,7 +112,7 @@ fun RostTheme(content: @Composable () -> Unit) {
     CompositionLocalProvider(LocalChat provides look.chat, LocalDark provides look.dark) {
         MaterialExpressiveTheme(
             colorScheme = flow(look.scheme),
-            motionScheme = if (Prefs.calm) MotionScheme.standard() else MotionScheme.expressive(),
+            motionScheme = if (Prefs.still) MotionScheme.standard() else MotionScheme.expressive(),
             shapes = shapes,
             typography = type,
             content = content,

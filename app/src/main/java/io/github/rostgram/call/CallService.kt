@@ -18,7 +18,7 @@ import android.os.IBinder
 import android.os.PowerManager
 import android.os.VibrationEffect
 import android.os.VibratorManager
-import io.github.rostgram.MainActivity
+import io.github.rostgram.Screen
 import io.github.rostgram.R
 import io.github.rostgram.core.Store
 import io.github.rostgram.core.say
@@ -33,6 +33,7 @@ import kotlinx.coroutines.launch
 class CallService : Service() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private var near: PowerManager.WakeLock? = null
+    private var follower: kotlinx.coroutines.Job? = null
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -44,7 +45,8 @@ class CallService : Service() {
             stopSelf()
             return START_NOT_STICKY
         }
-        scope.launch {
+        follower?.cancel()
+        follower = scope.launch {
             Calls.now.collect { now ->
                 if (now == null || now.over) {
                     silence()
@@ -111,12 +113,12 @@ class CallService : Service() {
 
         private fun note(context: Context, live: Live?): Notification {
             val ringing = live != null && !live.outgoing && live.stage == Live.Stage.Ringing
-            val name = live?.let { Store.name(Store.users[it.user]) }.orEmpty().ifEmpty { "RostGram" }
+            val name = live?.let { it.name.ifEmpty { Store.name(Store.users[it.user]) } }.orEmpty().ifEmpty { "RostGram" }
             val person = Person.Builder().setName(name).setImportant(true).build()
-            val screen = PendingIntent.getActivity(context, 1, Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_IMMUTABLE)
+            val screen = PendingIntent.getActivity(context, 1, Intent(context, Screen::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_IMMUTABLE)
             val hang = PendingIntent.getBroadcast(context, 3, Intent(CallButtons.HANG).setClass(context, CallButtons::class.java), PendingIntent.FLAG_IMMUTABLE)
             // The answer opens the app: only there the microphone can be asked for.
-            val answer = PendingIntent.getActivity(context, 2, Intent(context, MainActivity::class.java).setAction(MainActivity.ANSWER).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_IMMUTABLE)
+            val answer = PendingIntent.getActivity(context, 2, Intent(context, Screen::class.java).setAction(Screen.ANSWER).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_IMMUTABLE)
             return Notification.Builder(context, if (ringing) Notes.RING else Notes.TALK)
                 .setSmallIcon(R.drawable.ic_note)
                 .setContentIntent(screen)

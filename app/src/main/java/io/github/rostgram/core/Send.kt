@@ -26,7 +26,13 @@ object Send {
     fun fresh(end: String) = File(folder, "${UUID.randomUUID()}$end")
 
     private fun reply(id: Long) = if (id == 0L) null else TdApi.InputMessageReplyToMessage(id, null, 0, "")
-    private fun options(silent: Boolean) = TdApi.MessageSendOptions().apply { disableNotification = silent }
+    /** Without a sound, or at another time (seconds since 1970, 0 for now). */
+    class How(val silent: Boolean = false, val at: Int = 0)
+
+    private fun options(how: How) = TdApi.MessageSendOptions().apply {
+        disableNotification = how.silent
+        if (how.at > 0) schedulingState = TdApi.MessageSchedulingStateSendAtDate(how.at, 0)
+    }
 
     /** Bold, italic, code and links typed as **text**, __text__, `text`. */
     fun styled(text: String): TdApi.FormattedText = runCatching {
@@ -38,20 +44,20 @@ object Send {
     internal fun cleaned(text: String): String =
         if (!Prefs.cleanLinks) text else address.replace(text) { Rost.clean(it.value) ?: it.value }
 
-    private suspend fun send(chat: Long, content: TdApi.InputMessageContent, reply: Long, silent: Boolean) {
-        Td.ask(TdApi.SendMessage(chat, null, reply(reply), options(silent), null, content))
+    private suspend fun send(chat: Long, content: TdApi.InputMessageContent, reply: Long, how: How = How()) {
+        Td.ask(TdApi.SendMessage(chat, null, reply(reply), options(how), null, content))
     }
 
-    suspend fun text(chat: Long, typed: String, reply: Long = 0, silent: Boolean = false) {
+    suspend fun text(chat: Long, typed: String, reply: Long = 0, how: How = How()) {
         val text = styled(cleaned(typed.trim()))
         if (text.text.isEmpty()) return
         if (Phrases.entry(chat) != null) {
             // Never the open text: if sealing fails, nothing is sent.
             val sealed = Phrases.seal(chat, Store.me, text) ?: throw TdError(0, say("Не вышло зашифровать, сообщение не отправлено", "Could not encrypt, the message was not sent"))
-            sealed.forEachIndexed { i, one -> send(chat, plain(TdApi.FormattedText(one, emptyArray())), if (i == 0) reply else 0, silent) }
+            sealed.forEachIndexed { i, one -> send(chat, plain(TdApi.FormattedText(one, emptyArray())), if (i == 0) reply else 0, how) }
             return
         }
-        for (part in parts(text)) send(chat, plain(part), reply, silent)
+        for (part in parts(text)) send(chat, plain(part), reply, how)
     }
 
     /** Telegram takes 4096 letters at once. */
@@ -97,22 +103,22 @@ object Send {
 
     suspend fun sticker(chat: Long, sticker: TdApi.Sticker, reply: Long = 0) {
         allow(chat)
-        send(chat, TdApi.InputMessageSticker(TdApi.InputSticker(TdApi.InputFileId(sticker.sticker.id), null, sticker.width, sticker.height), sticker.emoji), reply, false)
+        send(chat, TdApi.InputMessageSticker(TdApi.InputSticker(TdApi.InputFileId(sticker.sticker.id), null, sticker.width, sticker.height), sticker.emoji), reply)
     }
 
     suspend fun animation(chat: Long, gif: TdApi.Animation, reply: Long = 0) {
         allow(chat)
-        send(chat, TdApi.InputMessageAnimation(TdApi.InputAnimation(TdApi.InputFileId(gif.animation.id), null, intArrayOf(), gif.duration, gif.width, gif.height), null, false, false), reply, false)
+        send(chat, TdApi.InputMessageAnimation(TdApi.InputAnimation(TdApi.InputFileId(gif.animation.id), null, intArrayOf(), gif.duration, gif.width, gif.height), null, false, false), reply)
     }
 
     suspend fun voice(chat: Long, file: File, seconds: Int, wave: ByteArray, reply: Long = 0) {
         allow(chat)
-        send(chat, TdApi.InputMessageVoiceNote(TdApi.InputVoiceNote(TdApi.InputFileLocal(file.path), seconds, wave), null, null), reply, false)
+        send(chat, TdApi.InputMessageVoiceNote(TdApi.InputVoiceNote(TdApi.InputFileLocal(file.path), seconds, wave), null, null), reply)
     }
 
     suspend fun place(chat: Long, latitude: Double, longitude: Double, reply: Long = 0) {
         allow(chat)
-        send(chat, TdApi.InputMessageLocation(TdApi.Location(latitude, longitude, 0.0)), reply, false)
+        send(chat, TdApi.InputMessageLocation(TdApi.Location(latitude, longitude, 0.0)), reply)
     }
 
     /** A photo is drawn anew, so the place and the camera written inside the file do not go with it. */
@@ -133,7 +139,7 @@ object Send {
             }
             else -> TdApi.InputMessageDocument(TdApi.InputDocument(TdApi.InputFileLocal(copy(context, uri).path), null, asFile), text)
         }
-        send(chat, content, reply, false)
+        send(chat, content, reply)
     }
 
     private fun redraw(context: Context, uri: Uri): Triple<File, Int, Int> {

@@ -17,3 +17,7 @@ The code in this repository is under the GNU General Public License, version 3 o
 | [Onest](https://github.com/simpals/onest) | OFL 1.1 | the font |
 
 This product uses software developed by the Tor Project but is not produced, sponsored or endorsed by it.
+
+The APK also holds two programs of the Tor Project for networks where Tor is blocked: [Snowflake](https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/snowflake) (BSD 3-Clause) and [obfs4proxy](https://gitlab.com/yawning/obfs4) (BSD 2-Clause). They are not in this repository: put them into `app/src/main/jniLibs/arm64-v8a` as `libsnowflake.so` and `libobfs4proxy.so`. Without them the app works, but has no bridges.
+
+For own servers the APK holds the official builds of [sing-box](https://github.com/SagerNet/sing-box) 1.14.12 (GPL 3.0 or later) and [Xray](https://github.com/XTLS/Xray-core) 26.12.22 (MPL 2.0), as `libsingbox.so` and `libxray.so`. They are not in this repository either.

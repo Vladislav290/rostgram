@@ -1,5 +1,9 @@
 package io.github.rostgram.ui
 
+import io.github.rostgram.core.Locks
+import androidx.compose.material.icons.rounded.GppBad
+import androidx.compose.material.icons.rounded.VpnLock
+import androidx.compose.foundation.clickable
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Spring
@@ -114,6 +118,16 @@ fun Chats() {
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
             Head(searching, query, { query = it }) { searching = it; if (!it) query = "" }
+            val signs by io.github.rostgram.core.Guard.signs.collectAsStateWithLifecycle()
+            if (signs.isNotEmpty() && !Prefs.rootAccepted && !searching) Surface(
+                Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp).fillMaxWidth().press(RoundedCornerShape(20.dp)) { Way.go(Place.Part("privacy")) },
+                RoundedCornerShape(20.dp), MaterialTheme.colorScheme.errorContainer, MaterialTheme.colorScheme.onErrorContainer,
+            ) {
+                Row(Modifier.padding(horizontal = 18.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Rounded.GppBad, null)
+                    Text(say("Небезопасный режим: на телефоне есть root", "Unsafe mode: this phone has root"), Modifier.padding(start = 14.dp), style = MaterialTheme.typography.titleSmall)
+                }
+            }
             AnimatedVisibility(folders.size > 1 && !searching, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
                 LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp), modifier = Modifier.padding(bottom = 8.dp)) {
                     items(folders.size, key = { folders[it].id }) { i ->
@@ -133,8 +147,9 @@ fun Chats() {
                     ChatList(folder, lists.getOrPut(folder.id) { LazyListState() }, archive = folder.id == Folder.MAIN)
                 }
             }
+            if (Style.now.bar && !searching) BottomBar()
         }
-        AnimatedVisibility(!searching, Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(20.dp), enter = androidx.compose.animation.scaleIn() + fadeIn(), exit = androidx.compose.animation.scaleOut() + fadeOut()) {
+        AnimatedVisibility(!searching && !Style.now.bar, Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(20.dp), enter = androidx.compose.animation.scaleIn() + fadeIn(), exit = androidx.compose.animation.scaleOut() + fadeOut()) {
             ExtendedFloatingActionButton({ Text(say("Написать", "Write")) }, { Icon(Icons.Rounded.Edit, null) }, { Way.go(Place.New) }, expanded = top, shape = leaf(50, 22), containerColor = MaterialTheme.colorScheme.primary, contentColor = MaterialTheme.colorScheme.onPrimary)
         }
     }
@@ -143,45 +158,54 @@ fun Chats() {
 @Composable
 private fun Head(searching: Boolean, query: String, type: (String) -> Unit, search: (Boolean) -> Unit) {
     val link by Td.link.collectAsStateWithLifecycle()
-    val tor by TorLink.state.collectAsStateWithLifecycle()
+    val connection = connectionState()
     // Short breaks are not worth the person's attention.
     var trouble by remember { mutableStateOf(false) }
     LaunchedEffect(link) {
         if (link is TdApi.ConnectionStateReady) trouble = false else { delay(900); trouble = true }
     }
     val title = when {
-        Prefs.tor && tor is TorLink.State.Starting -> say("Tor, ${(tor as TorLink.State.Starting).percent}%", "Tor, ${(tor as TorLink.State.Starting).percent}%")
-        Prefs.tor && tor is TorLink.State.Broken -> say("Tor не работает", "Tor is not working")
+        connection is TorLink.State.Starting || connection is TorLink.State.Broken -> connectionWords().substringBefore(',')
         !trouble -> "RostGram"
         link is TdApi.ConnectionStateWaitingForNetwork -> say("Нет сети", "No network")
         link is TdApi.ConnectionStateUpdating -> say("Обновляю", "Updating")
         else -> say("Подключаюсь", "Connecting")
     }
-    Row(Modifier.fillMaxWidth().statusBarsPadding().height(76.dp).padding(start = 20.dp, end = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-        AnimatedContent(searching, Modifier.weight(1f), label = "head") { field ->
-            if (field) {
-                val focus = remember { androidx.compose.ui.focus.FocusRequester() }
-                LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
-                Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh).height(52.dp).padding(start = 18.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Box(Modifier.weight(1f)) {
-                        if (query.isEmpty()) Text(say("Люди, чаты, сообщения", "People, chats, messages"), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        BasicTextField(query, type, Modifier.fillMaxWidth().focusRequester(focus), singleLine = true, textStyle = MaterialTheme.typography.bodyLarge.copy(MaterialTheme.colorScheme.onSurface), cursorBrush = SolidColor(MaterialTheme.colorScheme.primary))
-                    }
-                    IconButton({ search(false) }) { Icon(Icons.Rounded.Close, say("Закрыть поиск", "Close search")) }
+    var accounts by remember { mutableStateOf(false) }
+    val lines by Td.accounts.collectAsStateWithLifecycle()
+    val slot by Td.slot.collectAsStateWithLifecycle()
+    val colors = MaterialTheme.colorScheme
+    val focus = remember { androidx.compose.ui.focus.FocusRequester() }
+    LaunchedEffect(searching) { if (searching) runCatching { focus.requestFocus() } }
+    Surface(
+        Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 16.dp, vertical = 10.dp).height(56.dp).clip(Round)
+            .then(if (searching) Modifier else Modifier.clickable(onClickLabel = say("Поиск", "Search")) { search(true) }),
+        Round, colors.surfaceContainerHigh,
+    ) {
+        Row(Modifier.padding(start = if (searching) 4.dp else 18.dp, end = 7.dp), verticalAlignment = Alignment.CenterVertically) {
+            if (searching) IconButton({ search(false) }) { Icon(Icons.Rounded.Close, say("Закрыть поиск", "Close search")) }
+            else Icon(Icons.Rounded.Search, null, tint = colors.onSurfaceVariant)
+            Box(Modifier.weight(1f).padding(start = if (searching) 4.dp else 14.dp)) {
+                if (searching) {
+                    if (query.isEmpty()) Text(say("Люди, чаты, сообщения", "People, chats, messages"), color = colors.onSurfaceVariant)
+                    BasicTextField(query, type, Modifier.fillMaxWidth().focusRequester(focus), singleLine = true, textStyle = MaterialTheme.typography.bodyLarge.copy(colors.onSurface), cursorBrush = SolidColor(colors.primary))
+                } else AnimatedContent(title, label = "title") { Text(it, style = MaterialTheme.typography.titleLarge, color = if (it == "RostGram") colors.onSurface else colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+            }
+            if (!searching) {
+                if (connection is TorLink.State.On) Icon(Icons.Rounded.VpnLock, say("Адрес скрыт", "The address is hidden"), Modifier.padding(end = 10.dp).size(20.dp), colors.primary)
+                if (Prefs.ghost) Icon(Icons.Rounded.VisibilityOff, say("Режим призрака включён", "Ghost mode is on"), Modifier.padding(end = 10.dp).size(20.dp), colors.primary)
+                Store.pulse.collectAsStateWithLifecycle().value
+                Box {
+                    UserAvatar(Store.users[Store.me], 42.dp, Modifier.press(leaf()) { accounts = true })
+                    // Something new in another account.
+                    val others = lines.filter { it.slot != slot }.sumOf { it.unread.collectAsStateWithLifecycle().value }
+                    if (others > 0) Box(Modifier.align(Alignment.TopEnd).size(13.dp).background(colors.surfaceContainerHigh, Round).padding(2.dp).background(colors.error, Round))
                 }
-            } else Row(verticalAlignment = Alignment.CenterVertically) {
-                AnimatedContent(title, label = "title", modifier = Modifier.weight(1f)) { Text(it, style = MaterialTheme.typography.headlineMedium, maxLines = 1, overflow = TextOverflow.Ellipsis) }
-                if (Prefs.ghost) Icon(Icons.Rounded.VisibilityOff, say("Режим призрака включён", "Ghost mode is on"), Modifier.padding(end = 6.dp).size(20.dp), MaterialTheme.colorScheme.primary)
-                IconButton({ search(true) }) { Icon(Icons.Rounded.Search, say("Поиск", "Search")) }
             }
         }
-        if (!searching) {
-            Store.pulse.collectAsStateWithLifecycle().value
-            UserAvatar(Store.users[Store.me], 42.dp, Modifier.padding(start = 4.dp).press(leaf()) { Way.go(Place.Settings) })
-        }
     }
+    if (accounts) AccountSheet { accounts = false }
 }
-
 
 @Composable
 fun ChatList(folder: Folder, state: LazyListState = rememberLazyListState(), archive: Boolean = false) {
@@ -216,19 +240,20 @@ fun ChatList(folder: Folder, state: LazyListState = rememberLazyListState(), arc
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun ChatLine(row: ChatRow, folder: Folder?, modifier: Modifier = Modifier, onClick: () -> Unit = { Way.go(Place.Chat(row.id)) }) {
+    val style = Style.now
     var menu by remember { mutableStateOf(false) }
     val haptic = LocalHapticFeedback.current
     val colors = MaterialTheme.colorScheme
-    Box(modifier) {
+    Box(modifier.padding(vertical = if (style.card) 4.dp else 0.dp)) {
         Row(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp))
-                .then(if (row.pinned) Modifier.background(colors.surfaceContainerLow) else Modifier)
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(style.corner.dp))
+                .then(if (style.card) Modifier.background(if (row.pinned) colors.surfaceContainerHigh else colors.surfaceContainer) else if (row.pinned) Modifier.background(colors.surfaceContainerLow) else Modifier)
                 .combinedClickable(onLongClick = { haptic.performHapticFeedback(HapticFeedbackType.LongPress); menu = folder != null }, onClick = onClick)
-                .padding(horizontal = 12.dp, vertical = 10.dp),
+                .padding(horizontal = 12.dp, vertical = style.gap.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box {
-                Avatar(row.title, row.photo, row.mini, row.color, 56.dp, saved = row.id == Store.me && Store.me != 0L)
+                Avatar(row.title, row.photo, row.mini, row.color, style.avatar.dp, saved = row.id == Store.me && Store.me != 0L)
                 androidx.compose.animation.AnimatedVisibility(row.online, Modifier.align(Alignment.BottomEnd), enter = androidx.compose.animation.scaleIn(spring(0.5f)), exit = androidx.compose.animation.scaleOut()) {
                     Box(Modifier.size(16.dp).border(3.dp, colors.surface, Round).padding(2.dp).background(colors.primary, Round))
                 }
@@ -255,7 +280,7 @@ fun ChatLine(row: ChatRow, folder: Folder?, modifier: Modifier = Modifier, onCli
                         else if (row.author.isNotEmpty()) withStyle(SpanStyle(colors.onSurface)) { append(row.author); append(": ") }
                         append(row.preview)
                     }
-                    Text(line, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(line, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant, maxLines = style.lines, overflow = TextOverflow.Ellipsis)
                     if (row.mentions > 0) {
                         Spacer(Modifier.width(6.dp))
                         Surface(shape = Round, color = colors.tertiary, contentColor = colors.onTertiary) { Text("@", Modifier.padding(horizontal = 6.dp), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold) }
@@ -272,10 +297,11 @@ fun ChatLine(row: ChatRow, folder: Folder?, modifier: Modifier = Modifier, onCli
                 Td.act { block() }
             }
             Item(if (row.pinned) say("Открепить", "Unpin") else say("Закрепить", "Pin"), Icons.Rounded.PushPin) { act { Td.ask(TdApi.ToggleChatIsPinned(folder.list, row.id, !row.pinned)) } }
-            Item(if (row.unread > 0 || row.marked) say("Прочитано", "Mark as read") else say("Не прочитано", "Mark as unread"), Icons.Rounded.DoneAll) {
+            val waiting = (Store.chats[row.id]?.unreadCount ?: 0) > 0
+            Item(if (waiting || row.marked) say("Прочитано", "Mark as read") else say("Не прочитано", "Mark as unread"), Icons.Rounded.DoneAll) {
                 act {
-                    if (row.unread > 0) Store.chats[row.id]?.lastMessage?.let { Td.ask(TdApi.ViewMessages(row.id, longArrayOf(it.id), TdApi.MessageSourceChatList(), true)) }
-                    Td.ask(TdApi.ToggleChatIsMarkedAsUnread(row.id, row.unread == 0 && !row.marked))
+                    if (waiting) Store.chats[row.id]?.lastMessage?.let { Td.ask(TdApi.ViewMessages(row.id, longArrayOf(it.id), TdApi.MessageSourceChatList(), true)) }
+                    Td.ask(TdApi.ToggleChatIsMarkedAsUnread(row.id, !waiting && !row.marked))
                 }
             }
             Item(if (row.muted) say("Включить звук", "Unmute") else say("Выключить звук", "Mute"), Icons.AutoMirrored.Rounded.VolumeOff) { act { mute(row.id, !row.muted) } }
@@ -324,7 +350,7 @@ private fun Found(query: String) {
         // Not every letter goes to the server.
         delay(350)
         if (query.length >= 3) world = rows(Td.call { TdApi.SearchPublicChats(query.removePrefix("@"), null) }).filter { new -> chats.none { it.id == new.id } }
-        messages = Td.call { TdApi.SearchMessages(null, query, "", 40, null, null, 0, 0) }?.messages?.toList().orEmpty()
+        messages = Td.call { TdApi.SearchMessages(null, query, "", 40, null, null, 0, 0) }?.messages?.toList().orEmpty().filter { !Locks.has(it.chatId) }
         busy = false
     }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 12.dp, end = 12.dp, bottom = 40.dp)) {
