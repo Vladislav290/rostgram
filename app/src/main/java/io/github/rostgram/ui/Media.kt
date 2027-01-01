@@ -80,6 +80,7 @@ import io.github.rostgram.core.Files
 import io.github.rostgram.core.Prefs
 import io.github.rostgram.core.Td
 import io.github.rostgram.core.Words
+import io.github.rostgram.core.size
 import io.github.rostgram.core.say
 import io.github.rostgram.phone.Player
 import io.github.rostgram.phone.Wave
@@ -95,7 +96,7 @@ import java.util.zip.GZIPInputStream
 /** A picture that is first a blurred stamp and then itself. */
 @Composable
 fun Picture(file: TdApi.File?, stamp: TdApi.Minithumbnail?, modifier: Modifier, load: Boolean = true, fit: ContentScale = ContentScale.Crop): FileState? {
-    val state = fileState(file, load, 12)
+    val state = fileState(file, load, 28)
     val key = remember(file?.id) { stamp?.data?.let(::ByteKey) }
     Box(modifier) {
         if (state?.path == null || fit == ContentScale.Crop) mini(key)?.let { Image(it, null, Modifier.fillMaxSize().blur(6.dp), contentScale = fit) }
@@ -103,9 +104,6 @@ fun Picture(file: TdApi.File?, stamp: TdApi.Minithumbnail?, modifier: Modifier, 
     }
     return state
 }
-
-/** The best size of a photo for a chat, and the biggest one for the whole screen. */
-fun TdApi.Photo.size(side: Int): TdApi.PhotoSize? = sizes.filter { maxOf(it.width, it.height) >= side }.minByOrNull { it.width * it.height } ?: sizes.maxByOrNull { it.width * it.height }
 
 /** The round button on something that is still on its way. */
 @Composable
@@ -121,7 +119,7 @@ fun Progress(state: FileState?, icon: androidx.compose.ui.graphics.vector.ImageV
 
 fun toggleLoad(state: FileState?) {
     if (state == null) return
-    if (state.moving) Files.stop(state.id) else Files.load(state.id, 24)
+    if (state.moving) Files.stop(state.id) else Files.load(state.id, 32)
 }
 
 /** Stickers: still ones, vector animations, and the first frame of the ones that are videos. */

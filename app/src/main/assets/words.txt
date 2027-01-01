@@ -586,3 +586,83 @@ Tomorrow at 9:00|Завтра о 9:00|Заўтра ў 9:00|Morgen um 9:00
 Without a sound|Без звуку|Без гуку|Ohne Ton
 no answer|не відповідає|не адказвае|antwortet nicht
 {} ms|{} мс|{} мс|{} ms
+The report is ready|Звіт готовий|Справаздача гатовая|Der Bericht ist fertig
+Social|Спілкування|Зносіны|Soziales
+Code and tech|Код і техніка|Код і тэхніка|Code und Technik
+Games|Ігри|Гульні|Spiele
+Photos, video, music|Фото, відео, музика|Фота, відэа, музыка|Fotos, Video, Musik
+Business and shopping|Справи та покупки|Справы і пакупкі|Geschäft und Einkauf
+Other|Інше|Іншае|Anderes
+Found: {}. Checked: {}. No answer: {}|Знайдено: {}. Перевірено: {}. Не відповіли: {}|Знойдзена: {}. Праверана: {}. Не адказалі: {}|Gefunden: {}. Geprüft: {}. Keine Antwort: {}
+Different people often take the same nickname. A match does not mean that it is the same person|Один нік часто займають різні люди. Збіг ще не означає, що це та сама людина|Адзін нік часта займаюць розныя людзі. Супадзенне яшчэ не значыць, што гэта той самы чалавек|Denselben Namen nehmen oft verschiedene Leute. Ein Treffer heißt nicht, dass es dieselbe Person ist
+The report is saved|Звіт збережено|Справаздача захавана|Der Bericht ist gespeichert
+Save the report|Зберегти звіт|Захаваць справаздачу|Bericht speichern
+Nickname without @|Нік без @|Нік без @|Nickname ohne @
+Search for it|Шукати|Шукаць|Suchen
+I will check public pages of 900 sites and show where the nickname is taken. No phone numbers, addresses or leaked data|Перевірю публічні сторінки 900 сайтів і покажу, де такий нік зайнятий. Без номерів, адрес і злитих баз|Праверу публічныя старонкі 900 сайтаў і пакажу, дзе такі нік заняты. Без нумароў, адрасоў і злітых баз|Ich prüfe öffentliche Seiten von 900 Websites und zeige, wo der Name vergeben ist. Ohne Nummern, Adressen und geleakte Daten
+The sites will see your IP address. To hide it, turn on Tor or your own server under Connection|Сайти побачать твою IP-адресу. Щоб приховати її, увімкни Tor або свій сервер у розділі «З’єднання»|Сайты ўбачаць твой IP-адрас. Каб схаваць яго, уключы Tor або свой сервер у раздзеле «Злучэнне»|Die Websites sehen deine IP-Adresse. Um sie zu verbergen, schalte unter Verbindung Tor oder einen eigenen Server ein
+Earlier reports|Попередні звіти|Ранейшыя справаздачы|Frühere Berichte
+found: {}|знайдено: {}|знойдзена: {}|gefunden: {}
+Erase the reports|Стерти звіти|Сцерці справаздачы|Berichte löschen
+Where else this nickname is|Де ще є цей нік|Дзе яшчэ ёсць гэты нік|Wo es diesen Namen noch gibt
+A search on 900 sites|Пошук на 900 сайтах|Пошук на 900 сайтах|Suche auf 900 Websites
+Ready answers|Швидкі відповіді|Хуткія адказы|Schnellantworten
+At hand in every chat|Під рукою в кожному чаті|Пад рукой у кожным чаце|In jedem Chat zur Hand
+New answer|Нова відповідь|Новы адказ|Neue Antwort
+Press “+” in a chat, and the answer goes into the message field|У чаті натисни «+», і відповідь стане в поле повідомлення|У чаце націсні «+», і адказ стане ў поле паведамлення|Tippe im Chat auf „+“, und die Antwort steht im Nachrichtenfeld
+Way between screens|Перехід між екранами|Пераход паміж экранамі|Übergang zwischen Seiten
+Slide|Зсув|Зрух|Schieben
+Depth|Глибина|Глыбіня|Tiefe
+Fade|Туман|Туман|Nebel
+None|Немає|Няма|Keiner
+Messages jump out|Повідомлення вистрибують|Паведамленні выскокваюць|Nachrichten springen heraus
+Out of the corner of the one who writes|З кута того, хто пише|З кута таго, хто піша|Aus der Ecke dessen, der schreibt
+Chats come in a wave|Чати з’являються хвилею|Чаты з’яўляюцца хваляй|Chats kommen in einer Welle
+Living background|Живе тло чату|Жывы фон чата|Lebendiger Hintergrund
+It turns with every message|Повертається з кожним повідомленням|Паварочваецца з кожным паведамленнем|Dreht sich mit jeder Nachricht
+Confetti and hearts|Салют і серця|Салют і сэрцы|Konfetti und Herzen
+For reactions and congratulations|На реакції та вітання|На рэакцыі і віншаванні|Bei Reaktionen und Glückwünschen
+Translate|Перекласти|Перакласці|Übersetzen
+The phone gives no sound from the microphone. Check if it is switched off in the quick settings|Телефон не дає звук із мікрофона. Перевір, чи не вимкнений він у шторці|Тэлефон не дае гук з мікрафона. Праверы, ці не выключаны ён у шторцы|Das Telefon liefert keinen Ton vom Mikrofon. Prüfe, ob es in den Schnelleinstellungen ausgeschaltet ist
+Nickname|Нік|Нік|Nickname
+Mail|Пошта|Пошта|E-Mail
+Site|Сайт|Сайт|Website
+Lookup|Розвідка|Разведка|Auskunft
+Nickname, number, mail, site|Нік, номер, пошта, сайт|Нік, нумар, пошта, сайт|Nickname, Nummer, E-Mail, Website
+About the number|Про номер|Пра нумар|Über die Nummer
+Country, region, operator|Країна, регіон, оператор|Краіна, рэгіён, аператар|Land, Region, Anbieter
+Mobile|Мобільний|Мабільны|Mobil
+Landline|Міський|Гарадскі|Festnetz
+Mobile or landline|Мобільний або міський|Мабільны або гарадскі|Mobil oder Festnetz
+Toll-free|Безкоштовна лінія|Бясплатная лінія|Gebührenfrei
+Premium line, a call can be expensive|Платна лінія, дзвінок може коштувати дорого|Платная лінія, званок можа каштаваць дорага|Premiumnummer, ein Anruf kann teuer sein
+Internet telephony|Інтернет-телефонія|Інтэрнэт-тэлефанія|Internettelefonie
+Another kind|Інший|Іншы|Andere Art
+Country|Країна|Краіна|Land
+Where it was given out|Де виданий|Дзе выдадзены|Wo vergeben
+Operator at the start|Оператор при видачі|Аператар пры выдачы|Ursprünglicher Anbieter
+Kind|Вид|Від|Art
+Time zone|Часовий пояс|Часавы пояс|Zeitzone
+Registered|Зареєстрований|Зарэгістраваны|Registriert
+Careful|Обережно|Асцярожна|Vorsicht
+The site is only {} days old. Sites of cheats are usually very new|Сайту лише {} дн. Шахрайські сайти зазвичай зовсім нові|Сайту ўсяго {} дз. Махлярскія сайты звычайна зусім новыя|Die Website ist erst {} Tage alt. Betrügerische Websites sind meist ganz neu
+Paid until|Оплачений до|Аплачаны да|Bezahlt bis
+Registrar|Реєстратор|Рэгістратар|Registrar
+Name servers|Сервери імен|Серверы імёнаў|Nameserver
+There is no such number. Write it with the code of the country|Такого номера не буває. Напиши його з кодом країни|Такога нумара не бывае. Напішы яго з кодам краіны|So eine Nummer gibt es nicht. Schreibe sie mit der Landesvorwahl
+There is no open Gravatar profile|Відкритого профілю Gravatar немає|Адкрытага профілю Gravatar няма|Kein offenes Gravatar-Profil
+This does not look like a mail address|Це не схоже на пошту|Гэта не падобна на пошту|Das sieht nicht wie eine E-Mail-Adresse aus
+The register knows nothing about this site|У реєстрі про цей сайт нічого немає|У рэестры пра гэты сайт нічога няма|Das Register weiß nichts über diese Website
+This does not look like the address of a site|Це не схоже на адресу сайту|Гэта не падобна на адрас сайта|Das sieht nicht wie eine Website-Adresse aus
+No answer. Check the connection and try again|Не відповіли. Перевір з’єднання і спробуй ще раз|Не адказалі. Праверы злучэнне і паспрабуй яшчэ раз|Keine Antwort. Prüfe die Verbindung und versuche es noch einmal
+Find in Telegram|Знайти в Telegram|Знайсці ў Telegram|In Telegram finden
+It works if the person allows to be found by the number|Вийде, якщо людина дозволила знаходити себе за номером|Атрымаецца, калі чалавек дазволіў знаходзіць сябе па нумары|Klappt, wenn die Person das Finden über die Nummer erlaubt
+Nobody is seen in Telegram under this number|У Telegram за цим номером нікого не видно|У Telegram па гэтым нумары нікога не відаць|Unter dieser Nummer ist in Telegram niemand zu sehen
+Write in WhatsApp|Написати у WhatsApp|Напісаць у WhatsApp|In WhatsApp schreiben
+Without adding a contact|Без запису в контакти|Без запісу ў кантакты|Ohne Kontakt anzulegen
+Search for the nickname {}|Шукати нік {}|Шукаць нік {}|Nickname {} suchen
+Search the web|Шукати в мережі|Шукаць у сетцы|Im Netz suchen
+DuckDuckGo will open|Відкриється DuckDuckGo|Адкрыецца DuckDuckGo|DuckDuckGo wird geöffnet
+The country and the operator are found on the phone itself, the number goes nowhere. If the number was moved, the operator is another one by now. Whose number it is cannot be learned here|Країна й оператор визначаються просто на телефоні, номер нікуди не йде. Якщо номер перенесли, оператор уже інший. Чий це номер, звідси дізнатися не можна|Краіна і аператар вызначаюцца проста на тэлефоне, нумар нікуды не ідзе. Калі нумар перанеслі, аператар ужо іншы. Чый гэта нумар, адсюль даведацца нельга|Land und Anbieter werden auf dem Telefon selbst bestimmt, die Nummer wird nicht verschickt. Wurde sie mitgenommen, ist der Anbieter heute ein anderer. Wem sie gehört, lässt sich hier nicht erfahren
+I show only what the person has opened to everybody on Gravatar. Leaked data is not checked|Показую лише те, що людина сама відкрила для всіх у Gravatar. Злиті бази не перевіряю|Паказваю толькі тое, што чалавек сам адкрыў для ўсіх у Gravatar. Злітыя базы не правяраю|Ich zeige nur, was die Person auf Gravatar selbst für alle geöffnet hat. Geleakte Daten prüfe ich nicht
+The date of registration helps to tell a fake shop: such sites are usually very new|Дата реєстрації допомагає впізнати підроблений магазин: такі сайти зазвичай зовсім нові|Дата рэгістрацыі дапамагае пазнаць падробленую краму: такія сайты звычайна зусім новыя|Das Datum der Registrierung hilft, einen falschen Shop zu erkennen: Solche Websites sind meist ganz neu

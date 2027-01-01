@@ -98,19 +98,26 @@ object Td {
         all += listener
     }
 
-    fun open(context: Context, vault: Vault) {
+    /**
+     * The library is big and the security chip that opens the keys is slow: both work aside, or the first screen would wait
+     * for them. [before] runs ahead of everything that could open a connection.
+     */
+    fun open(context: Context, vault: Vault, before: () -> Unit) {
         root = context.noBackupFilesDir
         this.vault = vault
-        // The Java side of TDLib does not load the library itself.
-        for (name in listOf("c++_shared", "cryptox", "sslx", "tdjni")) System.loadLibrary(name)
-        // TDLib writes phone numbers and texts into its log: only its fatal errors are let through.
-        Client.execute(TdApi.SetLogVerbosityLevel(0))
         val slots = Prefs.accounts.split(',').mapNotNull { it.toIntOrNull() }.distinct().ifEmpty { listOf(0) }
         accounts.value = slots.map(::Line)
         active = accounts.value.firstOrNull { it.slot == Prefs.account } ?: accounts.value.first()
         slot.value = active.slot
-        Phrases.open(vault, active.slot)
-        accounts.value.forEach(::start)
+        scope.launch(Dispatchers.IO) {
+            before()
+            Phrases.open(vault, active.slot)
+            // The Java side of TDLib does not load the library itself.
+            for (name in listOf("c++_shared", "cryptox", "sslx", "tdjni")) System.loadLibrary(name)
+            // TDLib writes phone numbers and texts into its log: only its fatal errors are let through.
+            Client.execute(TdApi.SetLogVerbosityLevel(0))
+            accounts.value.forEach(::start)
+        }
     }
 
     private fun folder(slot: Int) = File(root, if (slot == 0) "td" else "td$slot")
@@ -189,6 +196,7 @@ object Td {
         val known = Prefs.accounts.split(',').mapNotNull { it.toIntOrNull() }.filter { old -> accounts.value.any { it.slot == old } }
         Prefs.accounts = (known + slots).distinct().joinToString(",")
         if (active.ready) Prefs.account = active.slot
+        if (active.ready) Prefs.inside = true
     }
 
     /** The account was left, or signing in was given up. */
@@ -198,6 +206,7 @@ object Td {
         line.unread.value = 0
         val others = accounts.value.filter { it !== line }
         if (others.isEmpty()) {
+            Prefs.inside = false
             // After leaving the last account TDLib starts from an empty place.
             start(line)
             return

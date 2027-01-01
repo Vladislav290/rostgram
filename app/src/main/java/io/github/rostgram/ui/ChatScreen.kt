@@ -1,5 +1,7 @@
 package io.github.rostgram.ui
 
+import androidx.compose.ui.layout.layout
+import androidx.compose.material.icons.rounded.Bolt
 import android.Manifest
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -195,6 +197,14 @@ fun ChatScreen(id: Long, target: Long) {
         if (newest != null && (list.firstVisibleItemIndex <= 2 || newest.message.sendingState != null)) if (Prefs.still) list.scrollToItem(0) else list.animateScrollToItem(0)
     }
 
+    // Only what comes while the chat is open jumps out, and each message only once.
+    val born = remember(id) { HashSet<Long>() }
+    val before = remember(id, ready) { if (ready) talk.bubbles.value.firstOrNull()?.id ?: 0L else Long.MAX_VALUE }
+    LaunchedEffect(newest?.id) {
+        val message = newest?.message ?: return@LaunchedEffect
+        if (message.id > before && (!message.isOutgoing || message.sendingState != null) && Burst.fits(Words.opened(message))) Burst.fire("")
+    }
+
     val colors = chatColors
     Column(Modifier.fillMaxSize().imePadding()) {
         Top(chat, { sealing = true })
@@ -206,11 +216,12 @@ fun ChatScreen(id: Long, target: Long) {
                 }
             }
         }
-        Box(Modifier.weight(1f).fillMaxWidth().background(Brush.verticalGradient(listOf(colors.top, colors.bottom)))) {
+        Box(Modifier.weight(1f).fillMaxWidth().turning(colors.top, colors.bottom, newest?.id)) {
             colors.picture?.let { AsyncImage(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
             LazyColumn(Modifier.fillMaxSize(), list, contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp), reverseLayout = true) {
                 itemsIndexed(bubbles, { _, it -> it.id }, { _, it -> it.message.content.javaClass }) { _, bubble ->
-                    Column(Modifier.animateItem(fadeInSpec = spring(stiffness = Spring.StiffnessMedium), placementSpec = spring(0.86f, Spring.StiffnessMediumLow), fadeOutSpec = spring(stiffness = Spring.StiffnessMedium)).fillMaxWidth()) {
+                    val fresh = remember(bubble.id) { bubble.id > before && (!bubble.message.isOutgoing || bubble.message.sendingState != null) && born.add(bubble.id) }
+                    Column(Modifier.born(fresh, bubble.message.isOutgoing).animateItem(fadeInSpec = spring(stiffness = Spring.StiffnessMedium), placementSpec = spring(0.86f, Spring.StiffnessMediumLow), fadeOutSpec = spring(stiffness = Spring.StiffnessMedium)).fillMaxWidth()) {
                         if (bubble.day) Day(Words.date(bubble.message.date))
                         MessageLine(
                             bubble, chat, flash == bubble.id,
@@ -220,7 +231,7 @@ fun ChatScreen(id: Long, target: Long) {
                     }
                 }
             }
-            if (Store.writable(chat)) Chroma(newest?.id, Modifier.align(Alignment.BottomCenter))
+            BurstLayer()
             if (!ready && bubbles.isEmpty()) LoadingIndicator(Modifier.align(Alignment.Center).size(56.dp))
             if (ready && bubbles.isEmpty()) Text(say("Здесь пока ни слова", "Not a word here yet"), Modifier.align(Alignment.Center).clip(leaf()).background(colors.theirs).padding(horizontal = 20.dp, vertical = 12.dp), color = colors.onTheirs)
             val down by remember { derivedStateOf { list.firstVisibleItemIndex > 4 } }
@@ -242,7 +253,7 @@ fun ChatScreen(id: Long, target: Long) {
             }
             chat.blockList != null -> Bottom { TextButton({ Td.act { Td.ask(TdApi.SetMessageSenderBlockList(sender(chat), null)) } }, Modifier.fillMaxWidth().height(56.dp)) { Text(say("Разблокировать", "Unblock")) } }
             !Store.writable(chat) -> Bottom { val muted = Store.muted(chat); TextButton({ Td.act { mute(id, !muted) } }, Modifier.fillMaxWidth().height(56.dp)) { Text(if (muted) say("Включить звук", "Unmute") else say("Выключить звук", "Mute")) } }
-            else -> Writer(chat, reply, editing, { reply = null }, { editing = null })
+            else -> Writer(chat, reply, editing, { reply = null }, { editing = null }, newest?.id)
         }
     }
 
@@ -301,7 +312,7 @@ private fun Top(chat: TdApi.Chat, seal: () -> Unit) {
 
 /** The field at the bottom: text, stickers, files, voice. */
 @Composable
-private fun Writer(chat: TdApi.Chat, reply: TdApi.Message?, editing: TdApi.Message?, dropReply: () -> Unit, dropEdit: () -> Unit) {
+private fun Writer(chat: TdApi.Chat, reply: TdApi.Message?, editing: TdApi.Message?, dropReply: () -> Unit, dropEdit: () -> Unit, beat: Any?) {
     val context = LocalContext.current
     val id = chat.id
     val keyboard = LocalSoftwareKeyboardController.current
@@ -389,15 +400,23 @@ private fun Writer(chat: TdApi.Chat, reply: TdApi.Message?, editing: TdApi.Messa
                     }
                 }
             }
-            Row(Modifier.fillMaxWidth().then(if (panel) Modifier else Modifier.navigationBarsPadding()).padding(8.dp), verticalAlignment = Alignment.Bottom) {
+            Row(Modifier.fillMaxWidth().then(if (panel) Modifier else Modifier.navigationBarsPadding()).padding(start = 8.dp, end = 8.dp, bottom = 8.dp, top = if (Prefs.chroma != 0 && !Prefs.still) CHROMA else 8.dp), verticalAlignment = Alignment.Bottom) {
                 if (recording) Recording(recorder, Modifier.weight(1f)) { recorder.stop(false); recording = false }
-                else Row(Modifier.weight(1f).clip(RoundedCornerShape(27.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh).heightIn(min = 54.dp), verticalAlignment = Alignment.Bottom) {
+                else Box(Modifier.weight(1f)) {
+                    // The light lies on the round edge of the field and shines up from it.
+                    Chroma(beat, 27.dp, Modifier.matchParentSize().layout { measurable, limits ->
+                        val more = CHROMA.roundToPx()
+                        val light = measurable.measure(androidx.compose.ui.unit.Constraints.fixed(limits.maxWidth + 2 * more, limits.maxHeight + more))
+                        layout(limits.maxWidth, limits.maxHeight) { light.place(-more, -more) }
+                    })
+                    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(27.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh).heightIn(min = 54.dp), verticalAlignment = Alignment.Bottom) {
                     Box(Modifier.padding(3.dp)) {
                         IconButton({ menu = true }) { Icon(Icons.Rounded.Add, say("Прикрепить", "Attach")) }
                         DropdownMenu(menu, { menu = false }, shape = RoundedCornerShape(22.dp)) {
                             Item(say("Фото и видео", "Photos and videos"), Icons.Rounded.Photo) { menu = false; photos.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo)) }
                             Item(say("Файл", "File"), Icons.AutoMirrored.Rounded.InsertDriveFile) { menu = false; files.launch(arrayOf("*/*")) }
                             Item(say("Точка на карте", "Point on the map"), Icons.Rounded.Place) { menu = false; place = true }
+                            for (answer in Prefs.ready.lines().filter { it.isNotBlank() }) Item(if (answer.length > 34) answer.take(33) + "…" else answer, Icons.Rounded.Bolt) { menu = false; text = insert(text, answer) }
                         }
                     }
                     Box(Modifier.weight(1f).padding(vertical = 16.dp)) {
@@ -412,6 +431,7 @@ private fun Writer(chat: TdApi.Chat, reply: TdApi.Message?, editing: TdApi.Messa
                     IconButton({ panel = !panel; if (panel) keyboard?.hide() else { focus.requestFocus(); keyboard?.show() } }, Modifier.padding(3.dp)) {
                         Icon(if (panel) Icons.Rounded.Keyboard else Icons.Rounded.EmojiEmotions, if (panel) say("Клавиатура", "Keyboard") else say("Стикеры", "Stickers"))
                     }
+                }
                 }
                 val writes = text.text.isNotBlank() || editing != null
                 Surface(
@@ -431,7 +451,7 @@ private fun Writer(chat: TdApi.Chat, reply: TdApi.Message?, editing: TdApi.Messa
                             }
                             else -> microphone.launch(Manifest.permission.RECORD_AUDIO)
                         }
-                    }, leaf(50, 20), MaterialTheme.colorScheme.primary,
+                    }.background(accentBrush()), leaf(50, 20), Color.Transparent, MaterialTheme.colorScheme.onPrimary,
                 ) {
                     AnimatedContent(if (editing != null) 2 else if (writes || recording) 1 else 0, label = "send", transitionSpec = { (scaleIn(spring(0.5f), 0.4f) + fadeIn()) togetherWith (scaleOut(targetScale = 0.4f) + fadeOut()) }, contentAlignment = Alignment.Center) {
                         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {

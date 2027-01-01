@@ -6,7 +6,7 @@
 
 An unofficial Telegram client for Android, written from scratch in Kotlin, Jetpack Compose and Material 3. The connection is kept by TDLib, the official library of Telegram; the cipher for private chats, the themes and the cleaning of links are written in Rust.
 
-> This is an early version. It builds and passes its tests, and signing in and chats work on a phone. Calls were repaired in 2.0.0 and checked between two call engines on a computer, not yet between two phones. What it lacks is written below.
+> This is an early version. It builds and passes its tests, and signing in and chats work on a phone. In 2.1.0 the sound of calls was rebuilt: it was checked between two call engines on a computer, not yet between two phones. What it lacks is written below.
 
 <p align="center">
   <img src="docs/screens/chats.webp" width="19%" alt="chats">
@@ -19,6 +19,8 @@ An unofficial Telegram client for Android, written from scratch in Kotlin, Jetpa
   <img src="docs/screens/icons.webp" width="19%" alt="icons">
   <img src="docs/screens/chroma.webp" width="19%" alt="chroma">
   <img src="docs/screens/settings.webp" width="19%" alt="settings">
+  <img src="docs/screens/lookup.webp" width="19%" alt="lookup">
+  <img src="docs/screens/trace.webp" width="19%" alt="trace">
 </p>
 
 The pictures are real screens of the app, the people and the messages are invented.
@@ -32,6 +34,9 @@ The pictures are real screens of the app, the people and the messages are invent
 - Voice calls, with four emoji to compare the key. They go through the servers of Telegram, so the other side does not learn your IP address; a direct connection is a choice in the settings
 - Up to five accounts at once, each with a database, a key and a way through Tor of its own
 
+- Translation of a message, ready answers in the “+” menu
+- Lookup: a phone number (country, and region and operator where the plan of numbers has them, read on the phone itself, and the person in Telegram if they allow it), a mail address (open Gravatar profile), a site (how old it is and who registered it)
+- Search by nickname: public pages of 900 sites, with a report you can save. Only nicknames: no phone numbers, no leaked data, no sites about health, faith, politics or intimate life. The sites see your IP address, unless Tor or your server is on. The lists come from [WhatsMyName](https://github.com/WebBreacher/WhatsMyName) and [Maigret](https://github.com/soxoj/maigret)
 - Send later or without a sound, export of a chat to a page, text or JSON, a backup of the settings with a password
 - In the background always connected, seldom, or not at all
 
@@ -58,7 +63,8 @@ The pictures are real screens of the app, the people and the messages are invent
 - Themes of other Telegram apps, `.attheme` and `.tdesktop-theme`: the colours are carried over, and a text that could not be read is repaired
 - Size of the text, space between lines and letters, corners of messages: with a live example
 - Three layouts, ten icons, an icon of your own as a shortcut, colours of the app after the icon
-- A running rainbow above the message field: never, now and then, or always
+- A running rainbow on the round edge of the message field: never, now and then, or always
+- Animations, each with a switch of its own: messages that jump out, a wave of chats, a living background, confetti and hearts, four ways between screens
 - English, Russian, Ukrainian, Belarusian and German
 - Refresh rate of 60, 90 or 120 Hz, whatever the phone has
 

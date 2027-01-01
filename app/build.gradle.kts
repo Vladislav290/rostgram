@@ -21,8 +21,8 @@ android {
         applicationId = "io.github.rostgram"
         minSdk = 31
         targetSdk = 36
-        versionCode = 4
-        versionName = "2.0.0"
+        versionCode = 5
+        versionName = "2.1.0"
         buildConfigField("int", "API_ID", secret("API_ID").ifEmpty { "0" })
         buildConfigField("String", "API_HASH", "\"${secret("API_HASH")}\"")
         ndk { abiFilters += "arm64-v8a" }
@@ -114,6 +114,11 @@ dependencies {
     implementation("androidx.media3:media3-exoplayer:1.11.2")
     implementation("androidx.media3:media3-ui:1.11.2")
     implementation("com.google.zxing:core:3.6.0")
+
+    // The plan of phone numbers of all countries, read on the phone itself
+    implementation("com.googlecode.libphonenumber:libphonenumber:9.0.46")
+    implementation("com.googlecode.libphonenumber:geocoder:3.46")
+    implementation("com.googlecode.libphonenumber:carrier:2.46")
 
     // Calls: tgcalls over WebRTC
     implementation("io.github.pytgcalls:ntgcalls:3.0.7")

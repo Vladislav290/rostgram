@@ -1,5 +1,6 @@
 package io.github.rostgram.ui
 
+import androidx.compose.material.icons.rounded.TravelExplore
 import io.github.rostgram.core.TdError
 import io.github.rostgram.core.Locks
 import io.github.rostgram.core.Export
@@ -145,7 +146,8 @@ fun Info(id: Long) {
         if (about.isNotEmpty() || names.isNotEmpty() || !user?.phoneNumber.isNullOrEmpty()) Group {
             if (about.isNotEmpty()) Line(about, say("О себе", "About"), Icons.Rounded.Info, onClick = { Links.copy(about) })
             if (names.isNotEmpty()) Line("@${names.first()}", say("Нажми, чтобы скопировать", "Press to copy"), Icons.Rounded.AlternateEmail, onClick = { Links.copy("@${names.first()}"); Td.troubles.tryEmit(say("Скопировано", "Copied")) })
-            if (!user?.phoneNumber.isNullOrEmpty()) io.github.rostgram.core.Phone.shown(user).let { shown -> Line(shown, say("Номер", "Number"), Icons.Rounded.Phone, onClick = { Links.copy(shown) }) }
+            if (names.isNotEmpty()) Line(say("Где ещё этот ник", "Where else this nickname is"), say("Поиск по 900 сайтам", "A search on 900 sites"), Icons.Rounded.TravelExplore, onClick = { Way.go(Place.Trace(names.first())) }, arrow = true)
+            if (!user?.phoneNumber.isNullOrEmpty()) io.github.rostgram.core.Phone.shown(user).let { shown -> Line(shown, say("Номер", "Number"), Icons.Rounded.Phone, onClick = { Links.copy(shown) }); if (!self) Line(say("О номере", "About the number"), say("Страна, регион, оператор", "Country, region, operator"), Icons.Rounded.TravelExplore, onClick = { Way.go(Place.Trace("+" + user!!.phoneNumber.removePrefix("+"))) }, arrow = true) }
         }
         if (secret != null) Group(say("Секретный чат", "Secret chat")) {
             val key = secret.keyHash.takeIf { it.isNotEmpty() }?.take(16)?.joinToString("") { "%02X".format(it) }?.chunked(4)?.joinToString(" ")

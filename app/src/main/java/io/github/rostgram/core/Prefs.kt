@@ -67,11 +67,18 @@ object Prefs {
     var icon by number("icon", 0) // an ordinal of AppIcon
     var iconColor by flag("icon_color", false)
     var style by number("style", 0) // an ordinal of Style
+    var moveScreens by number("move_screens", 0) // 0 slide, 1 depth, 2 dissolve, 3 none
+    var moveBubbles by flag("move_bubbles", true) // new messages jump out of their corner
+    var moveLists by flag("move_lists", true) // the list of chats comes in line by line
+    var moveBack by flag("move_back", true) // the background of a chat turns with every message
+    var moveBurst by flag("move_burst", true) // hearts and confetti
+    var ready by text("ready", "") // ready answers, one in a line
     var chroma by number("chroma", 1) // the rainbow above the message field: 0 never, 1 now and then, 2 always
 
     // Accounts: the numbers of their folders, and the one on the screen
     var accounts by text("accounts", "0")
     var account by number("account", 0)
+    var inside by flag("inside", false) // signed in the last time: the chats are shown at once, not the page for signing in
     var peeked by text("peeked", "")
     var lockedChats by text("locked_chats", "") // see Locks
 
@@ -91,7 +98,7 @@ object Prefs {
     val hertzNow get() = if (saving) 60 else hertz
 
     // They belong to this phone and its accounts, or would open or close the network on another one.
-    private val own = setOf("accounts", "account", "peeked", "masks", "locked_chats", "tor", "tunnel", "root_accepted", "greeted", "icon", "imported")
+    private val own = setOf("accounts", "account", "peeked", "masks", "locked_chats", "tor", "tunnel", "root_accepted", "greeted", "icon", "imported", "inside")
 
     /** For the copy: names and values as they are, only without what belongs to this phone. */
     fun dump(): org.json.JSONObject = org.json.JSONObject(store.all.filterKeys { it !in own })

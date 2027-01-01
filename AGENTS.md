@@ -29,7 +29,9 @@ pwsh tools/check-servers.ps1 -SingBox sing-box -Xray xray   # after the tests
 | `core/Mask.kt`, `core/Guard.kt` | The invented phone, the warning about root |
 | `core/Prefs.kt` | Settings, followed by the screens by themselves |
 | `core/Tongue.kt`, `assets/words.txt` | Languages |
-| `call/Calls.kt` | Voice calls over ntgcalls |
+| `call/Calls.kt`, `call/Wire.kt` | Voice calls over ntgcalls; the microphone and the speaker of a call are our own |
+| `core/Trace.kt`, `tools/sites.py` | The search by nickname and its list of sites |
+| `ui/Motion.kt`, `ui/Chroma.kt` | Animations, each with a switch in `Prefs`; the rainbow |
 | `phone/` | Notifications, background, recording |
 | `ui/Root.kt` | Places and the way between them. `ui/Style.kt` has the three layouts, `ui/Theme.kt` the colours |
 

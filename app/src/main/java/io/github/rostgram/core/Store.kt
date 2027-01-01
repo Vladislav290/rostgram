@@ -228,7 +228,11 @@ object Store {
                 val people = typing.getOrPut(update.chatId) { ConcurrentHashMap() }
                 if (update.action is TdApi.ChatActionCancel) people.remove(who) else people[who] = update.action to System.currentTimeMillis() + 6000
             }
-            is TdApi.UpdateNewMessage -> (update.message.senderId as? TdApi.MessageSenderUser)?.let { typing[update.message.chatId]?.remove(it.userId) }
+            is TdApi.UpdateNewMessage -> {
+                (update.message.senderId as? TdApi.MessageSenderUser)?.let { typing[update.message.chatId]?.remove(it.userId) }
+                // A picture from a friend is brought before the chat is opened.
+                chats[update.message.chatId]?.let { if (!update.message.isOutgoing && person(it) != null && !muted(it)) Files.ahead(update.message, 2) }
+            }
             else -> return
         }
         touch()

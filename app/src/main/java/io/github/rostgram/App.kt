@@ -47,9 +47,10 @@ class App : Application(), SingletonImageLoader.Factory {
         Talk.start()
         Calls.open(this)
         TorLink.open(this)
-        Tunnel.open(this, vault)
-        io.github.rostgram.core.Guard.look()
-        Td.open(this, vault)
+        Td.open(this, vault) {
+            Tunnel.open(this, vault)
+            io.github.rostgram.core.Guard.look()
+        }
         Td.scope.launch { combine(Td.auth, Td.accounts) { _, _ -> }.collect { Rest.follow(this@App) } }
     }
 

@@ -1,5 +1,7 @@
 package io.github.rostgram.ui
 
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
@@ -74,11 +76,13 @@ import io.github.rostgram.core.Store
 import io.github.rostgram.core.Td
 import io.github.rostgram.core.Words
 import io.github.rostgram.core.say
+import io.github.rostgram.core.size
+import io.github.rostgram.core.forChat
 import kotlinx.coroutines.launch
 import org.drinkless.tdlib.TdApi
 
 /** The colours of one bubble. */
-private class Ink(val back: Color, val text: Color, val soft: Color, val accent: Color, val onAccent: Color)
+private class Ink(val back: Color, val fill: Brush, val text: Color, val soft: Color, val accent: Color, val onAccent: Color)
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -93,9 +97,10 @@ fun MessageLine(bubble: Bubble, chat: TdApi.Chat, flash: Boolean, onReply: () ->
     }
     val colors = chatColors
     val mine = message.isOutgoing && !message.isChannelPost
+    val dark = LocalDark.current
     val ink = remember(colors, mine) {
         val accent = if (mine) colors.mineAccent else colors.theirsAccent
-        Ink(if (mine) colors.mine else colors.theirs, if (mine) colors.onMine else colors.onTheirs, if (mine) colors.mineSoft else colors.theirsSoft, accent, Palette.readable(if (mine) colors.mine else colors.theirs, accent))
+        Ink(if (mine) colors.mine else colors.theirs, if (mine) Brush.linearGradient(listOf(Palette.mix(colors.mine, colors.mineAccent, if (dark) 0.10f else 0.20f), Palette.mix(colors.mine, colors.mineAccent, if (dark) 0f else 0.09f))) else SolidColor(colors.theirs), if (mine) colors.onMine else colors.onTheirs, if (mine) colors.mineSoft else colors.theirsSoft, accent, Palette.readable(if (mine) colors.mine else colors.theirs, accent))
     }
     val group = chat.type is TdApi.ChatTypeBasicGroup || (chat.type as? TdApi.ChatTypeSupergroup)?.isChannel == false
     val scope = rememberCoroutineScope()
@@ -141,7 +146,7 @@ fun MessageLine(bubble: Bubble, chat: TdApi.Chat, flash: Boolean, onReply: () ->
             val touch = remember { MutableInteractionSource() }
             Column(horizontalAlignment = if (mine) Alignment.End else Alignment.Start, modifier = Modifier.widthIn(max = wide)) {
                 Box(
-                    (if (bare) Modifier else Modifier.clip(shape).background(ink.back))
+                    (if (bare) Modifier else Modifier.clip(shape).background(ink.fill))
                         .combinedClickable(touch, if (bare) null else androidx.compose.material3.ripple(), onLongClick = { haptic.performHapticFeedback(HapticFeedbackType.LongPress); onMenu() }, onDoubleClick = { react(message, "❤") }, onClick = { if (message.sendingState is TdApi.MessageSendingStateFailed) onMenu() }),
                 ) { Inside(bubble, chat, ink, bare, group && !mine && !bubble.joinsAbove, onJump, onMenu, openFile) }
                 Reactions(message, ink)
@@ -155,7 +160,7 @@ fun react(message: TdApi.Message, emoji: String) {
     val already = message.interactionInfo?.reactions?.reactions?.any { it.isChosen && (it.type as? TdApi.ReactionTypeEmoji)?.emoji == emoji } == true
     Td.act {
         val type = TdApi.ReactionTypeEmoji(emoji)
-        if (already) Td.ask(TdApi.RemoveMessageReaction(message.chatId, message.id, type)) else Td.ask(TdApi.AddMessageReaction(message.chatId, message.id, type, false, true))
+        if (already) Td.ask(TdApi.RemoveMessageReaction(message.chatId, message.id, type)) else Td.ask(TdApi.AddMessageReaction(message.chatId, message.id, type, false, true)).also { Burst.fire(emoji) }
     }
 }
 
@@ -214,14 +219,14 @@ private fun Inside(bubble: Bubble, chat: TdApi.Chat, ink: Ink, bare: Boolean, na
             }
             is TdApi.MessagePhoto -> {
                 if (vanishing || content.isSecret) Vanish(message, ink, say("Исчезающее фото", "Disappearing photo")) else {
-                    val size = content.photo.size(900)
+                    val size = content.photo.forChat()
                     Picture(size?.photo, content.photo.minithumbnail, Modifier.padding(horizontal = 4.dp).widthIn(min = 170.dp, max = 330.dp).fillMaxWidth().aspectRatio(ratio(size?.width ?: 1, size?.height ?: 1).coerceIn(0.6f, 2.2f)).clip(RoundedCornerShape((Prefs.corner - 4).coerceAtLeast(4).dp)).press { Way.go(Place.Picture(message.chatId, message.id)) }, load = Prefs.photosNow)
                 }
                 Caption(text, ink, pad, tail)
             }
             is TdApi.MessageVideo -> {
                 if (vanishing || content.isSecret) Vanish(message, ink, say("Исчезающее видео", "Disappearing video")) else Box(Modifier.padding(horizontal = 4.dp).widthIn(min = 190.dp, max = 330.dp).fillMaxWidth().aspectRatio(ratio(content.video.width, content.video.height).coerceIn(0.6f, 2.2f)).clip(RoundedCornerShape((Prefs.corner - 4).coerceAtLeast(4).dp)).press { Way.go(Place.Picture(message.chatId, message.id)) }, contentAlignment = Alignment.Center) {
-                    Picture(content.cover?.size(900)?.photo ?: content.video.thumbnail?.file, content.video.minithumbnail, Modifier.fillMaxSize())
+                    Picture(content.cover?.forChat()?.photo ?: content.video.thumbnail?.file, content.video.minithumbnail, Modifier.fillMaxSize())
                     Box(Modifier.size(56.dp).background(Color.Black.copy(alpha = 0.45f), Round), contentAlignment = Alignment.Center) { Icon(Icons.Rounded.PlayArrow, say("Смотреть", "Play"), Modifier.size(32.dp), Color.White) }
                     Text(Words.clock(content.video.duration), Modifier.align(Alignment.TopStart).padding(8.dp).background(Color.Black.copy(alpha = 0.45f), RoundedCornerShape(10.dp)).padding(horizontal = 8.dp, vertical = 3.dp), color = Color.White, style = MaterialTheme.typography.labelMedium)
                 }

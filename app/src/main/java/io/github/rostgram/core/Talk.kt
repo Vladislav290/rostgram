@@ -112,6 +112,7 @@ class Talk(val chat: Long) {
 
     private fun put(message: TdApi.Message) {
         all[message.id] = message
+        if (pretend == null) Files.ahead(message)
         versions.merge(message.id, 1, Int::plus)
     }
 

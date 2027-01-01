@@ -251,4 +251,108 @@ class CoreTest {
         val page = make(io.github.rostgram.core.Export.Form.Page)
         org.junit.Assert.assertTrue("a &lt; b &amp; &quot;c&quot;" in page && "<h2>1970-01-02</h2>" in page && "class=own" in page)
     }
+
+    @Test
+    fun `a silent microphone is noticed and a quiet room is not`() {
+        val quiet = io.github.rostgram.call.Wire.Silence(150)
+        val nothing = ShortArray(480)
+        repeat(149) { org.junit.Assert.assertFalse(quiet.next(nothing)) }
+        org.junit.Assert.assertTrue(quiet.next(nothing))
+        val room = io.github.rostgram.call.Wire.Silence(150)
+        repeat(1000) { i -> org.junit.Assert.assertFalse(room.next(ShortArray(480) { ((it + i) % 7 - 3).toShort() })) }
+    }
+
+    @Test
+    fun `quiet speech becomes louder but never breaks`() {
+        fun tone(loud: Int) = ShortArray(480) { (Math.sin(it * 0.0576) * loud).toInt().toShort() }
+        val gain = io.github.rostgram.call.Wire.Gain()
+        var last = tone(900)
+        repeat(400) { last = tone(900).also(gain::apply) }
+        org.junit.Assert.assertTrue("${gain.now}", gain.now > 3.5f)
+        org.junit.Assert.assertTrue(last.max() > 3000)
+        // A shout right after a whisper stays within the limits.
+        val shout = tone(32000).also(gain::apply)
+        org.junit.Assert.assertTrue(shout.max() in 29_000..30_001)
+        // The noise of the room is not pulled up.
+        val room = io.github.rostgram.call.Wire.Gain()
+        repeat(400) { tone(100).also(room::apply) }
+        org.junit.Assert.assertEquals(1f, room.now)
+    }
+
+    @Test
+    fun `sounds of a call are put together`() {
+        fun bytes(vararg values: Int) = ByteArray(values.size * 2) { (values[it / 2] shr it % 2 * 8).toByte() }
+        org.junit.Assert.assertArrayEquals(shortArrayOf(-300, 5, 32767), io.github.rostgram.call.Wire.mix(listOf(bytes(-300, 2, 30000), bytes(0, 3, 30000))))
+        org.junit.Assert.assertNull(io.github.rostgram.call.Wire.mix(emptyList()))
+    }
+
+    @Test
+    fun `the sites for the search are in order`() {
+        val sites = io.github.rostgram.core.Trace.sites(java.io.File("src/main/assets/sites.json").readText())
+        org.junit.Assert.assertEquals(900, sites.size)
+        for (site in sites) {
+            org.junit.Assert.assertTrue(site.name, site.check.startsWith("https://") && "{account}" in site.check && "{account}" in site.page)
+            org.junit.Assert.assertTrue(site.name, site.kind in 0..5)
+        }
+        org.junit.Assert.assertTrue(sites.none { Regex("porn|dating|escort", RegexOption.IGNORE_CASE).containsMatchIn(it.name + it.check) })
+    }
+
+    @Test
+    fun `an answer of a site is understood`() {
+        val trace = io.github.rostgram.core.Trace
+        val site = io.github.rostgram.core.Trace.Site("x", "https://x.example/{account}", "https://x.example/{account}", 200, listOf("profile"), listOf("not found"), 0, false)
+        org.junit.Assert.assertEquals(io.github.rostgram.core.Trace.Answer.Found, trace.judge(site, 200, "a profile"))
+        org.junit.Assert.assertEquals(io.github.rostgram.core.Trace.Answer.None, trace.judge(site, 200, "profile not found"))
+        org.junit.Assert.assertEquals(io.github.rostgram.core.Trace.Answer.None, trace.judge(site, 200, "something else"))
+        org.junit.Assert.assertEquals(io.github.rostgram.core.Trace.Answer.None, trace.judge(site, 404, "profile"))
+        org.junit.Assert.assertEquals(io.github.rostgram.core.Trace.Answer.None, trace.judge(site, 302, ""))
+        for (code in listOf(403, 429, 503)) org.junit.Assert.assertEquals(io.github.rostgram.core.Trace.Answer.Unknown, trace.judge(site, code, "profile"))
+        for (good in listOf("ab", "john.doe", "user_1", "Влад-7")) org.junit.Assert.assertTrue(good, trace.fits(good))
+        for (bad in listOf("", "a", "a/b", "a b", "a?x", "../x", "a&b", "x".repeat(41))) org.junit.Assert.assertFalse(bad, trace.fits(bad))
+    }
+
+    @Test
+    fun `a report survives saving and its page is safe`() {
+        val trace = io.github.rostgram.core.Trace
+        val report = io.github.rostgram.core.Trace.Report("nick", 5, 900, 900, 3, listOf(io.github.rostgram.core.Trace.Hit("A<b>", "https://a.example/?x=1&y=\"2", 1)), false)
+        org.junit.Assert.assertEquals(listOf(report), trace.read(trace.write(listOf(report))))
+        val page = trace.page(report)
+        org.junit.Assert.assertTrue("A&lt;b&gt;" in page && "x=1&amp;y=&quot;2" in page && "<b>" !in page)
+    }
+
+    @Test
+    fun `congratulations are noticed`() {
+        for (yes in listOf("С Новым годом!", "с днем рождения, Оля", "Happy Birthday", "🎉")) org.junit.Assert.assertTrue(yes, io.github.rostgram.ui.Burst.fits(yes))
+        for (no in listOf("Привет", "когда день рождения?", "")) org.junit.Assert.assertFalse(no, io.github.rostgram.ui.Burst.fits(no))
+    }
+
+    @Test
+    fun `a number is read on the phone itself`() {
+        val look = io.github.rostgram.core.Lookup
+        for (same in listOf("+7 912 345-67-89", "8 912 345 67 89", "79123456789")) org.junit.Assert.assertEquals("+79123456789", look.phone(same, "RU")?.full)
+        org.junit.Assert.assertTrue(look.phone("+7 912 345-67-89", "RU")!!.facts.size >= 3)
+        org.junit.Assert.assertEquals("+442079460958", look.phone("+44 20 7946 0958", "RU")?.full)
+        for (bad in listOf("", "123", "+7 000", "hello")) org.junit.Assert.assertNull(bad, look.phone(bad, "RU"))
+    }
+
+    @Test
+    fun `what was typed finds its door`() {
+        val look = io.github.rostgram.core.Lookup
+        org.junit.Assert.assertEquals(listOf("Nick", "Phone", "Mail", "Nick"), listOf("john_doe", "+7 912 345-67-89", "A.b@example.com", "").map { look.guess(it).name })
+        for (site in listOf("https://www.Example.com/a?b", "example.com:443", " example.com ")) org.junit.Assert.assertEquals("example.com", look.domain(site))
+        org.junit.Assert.assertEquals("xn--e1afmkfd.xn--p1ai", look.domain("пример.рф"))
+        for (bad in listOf("", "localhost", "a b.com", "1.2.3.4", "-x.com")) org.junit.Assert.assertNull(bad, look.domain(bad))
+    }
+
+    @Test
+    fun `a young site is warned about and its owner is not shown`() {
+        val json = """{"events":[{"eventAction":"registration","eventDate":"2026-12-20T10:00:00Z"},{"eventAction":"expiration","eventDate":"2027-12-20T10:00:00Z"}],"entities":[{"roles":["registrant"],"vcardArray":["vcard",[["fn",{},"text","Secret Person"]]]},{"roles":["registrar"],"vcardArray":["vcard",[["version",{},"text","4.0"],["fn",{},"text","Names Ltd"]]]}],"nameservers":[{"ldhName":"NS1.EXAMPLE.COM"}]}"""
+        val now = java.time.Instant.parse("2027-01-01T00:00:00Z").toEpochMilli()
+        val facts = io.github.rostgram.core.Lookup.siteFacts(json, now)
+        org.junit.Assert.assertEquals(5, facts.size)
+        org.junit.Assert.assertTrue(facts.any { "Names Ltd" == it.text } && facts.none { "Secret" in it.text })
+        org.junit.Assert.assertEquals(4, io.github.rostgram.core.Lookup.siteFacts(json, now + 200L * 86_400_000).size)
+        org.junit.Assert.assertEquals(0, io.github.rostgram.core.Lookup.siteFacts("{}", now).size)
+        org.junit.Assert.assertEquals(0, io.github.rostgram.core.Lookup.gravatarFacts("{\"entry\":[]}").size)
+    }
 }

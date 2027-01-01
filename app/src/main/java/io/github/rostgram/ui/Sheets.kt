@@ -1,5 +1,6 @@
 package io.github.rostgram.ui
 
+import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material.icons.rounded.Bookmark
 import android.net.Uri
 import androidx.compose.foundation.background
@@ -90,6 +91,7 @@ fun MessageMenu(bubble: Bubble, chat: TdApi.Chat, close: () -> Unit, onReply: ()
         value = (found.topReactions.toList() + found.popularReactions).filter { !it.needsPremium }.mapNotNull { (it.type as? TdApi.ReactionTypeEmoji)?.emoji }.distinct().take(24)
     }
     var deleting by remember { mutableStateOf(false) }
+    var translated by remember { mutableStateOf<String?>(null) }
     fun act(block: suspend () -> Unit) {
         close()
         Td.act { block() }
@@ -115,6 +117,10 @@ fun MessageMenu(bubble: Bubble, chat: TdApi.Chat, close: () -> Unit, onReply: ()
             if (can?.canBeReplied == true) Line(say("Ответить", "Reply"), icon = Icons.AutoMirrored.Rounded.Reply, onClick = { onReply(); close() })
             val text = Words.opened(message)
             if (text.isNotEmpty() && message.canBeSaved) Line(say("Скопировать", "Copy"), icon = Icons.Rounded.ContentCopy, onClick = { Links.copy(text, secret = chat.type is TdApi.ChatTypeSecret || Phrases.entry(chat.id) != null); close() })
+            // The text of a sealed or secret chat is not shown to the server.
+            if (text.isNotBlank() && !message.isOutgoing && chat.type !is TdApi.ChatTypeSecret && Phrases.entry(chat.id) == null) Line(say("Перевести", "Translate"), translated, Icons.Rounded.Translate, onClick = {
+                Td.act { translated = Td.ask(TdApi.TranslateMessageText(message.chatId, message.id, io.github.rostgram.core.Tongue.code, "")).text }
+            })
             if (can?.canBeEdited == true && Words.text(message.content) != null) Line(say("Изменить", "Edit"), icon = Icons.Rounded.Edit, onClick = { onEdit(); close() })
             if (can?.canBeForwarded == true) Line(say("Переслать", "Forward"), icon = Icons.AutoMirrored.Rounded.Forward, onClick = { onForward(); close() })
             // The sealed text stays in its chat, see Forward.

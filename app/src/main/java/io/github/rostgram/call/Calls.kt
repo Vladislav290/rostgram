@@ -8,10 +8,13 @@ import android.util.Log
 import androidx.core.content.ContextCompat
 import io.github.pytgcalls.ConnectionState
 import io.github.pytgcalls.NTgCalls
+import io.github.pytgcalls.VideoRotation
 import io.github.pytgcalls.media.AudioDescription
 import io.github.pytgcalls.media.MediaDescription
 import io.github.pytgcalls.media.MediaSource
+import io.github.pytgcalls.media.StreamDevice
 import io.github.pytgcalls.media.StreamMode
+import io.github.pytgcalls.models.FrameData
 import io.github.pytgcalls.p2p.RTCServer
 import io.github.rostgram.core.Gate
 import io.github.rostgram.core.Line
@@ -57,6 +60,8 @@ object Calls {
     val now = MutableStateFlow<Live?>(null)
 
     private lateinit var context: Context
+    /** The sound of the call that is going on, see [Wire]. */
+    val wire = MutableStateFlow<Wire?>(null)
     private var engine: NTgCalls? = null
     private var running = 0L
 
@@ -160,6 +165,7 @@ object Calls {
     fun mute() {
         val muted = !(now.value ?: return).muted
         now.update { it?.copy(muted = muted) }
+        wire.value?.muted = muted
         work { engine?.let { if (muted) it.mute(running) else it.unmute(running) } }
     }
 
@@ -236,15 +242,16 @@ object Calls {
         now.update { it?.takeIf { live -> !live.over }?.copy(stage = Live.Stage.Connecting, emojis = ready.emojis.toList()) ?: it }
         work {
             if (running == call.id.toLong() || now.value?.over != false) return@work
-            val devices = NTgCalls.getMediaDevices()
-            val microphone = devices.microphone.firstOrNull()
-            val speaker = devices.speaker.firstOrNull()
-            if (microphone == null || speaker == null) {
+            if (context.checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
                 now.value?.let { close(it, say("Телефон не дал микрофон", "The phone did not give the microphone")) }
                 Td.call(on) { TdApi.DiscardCall(call.id, true, "", 0, false, 0) }
                 return@work
             }
-            context.getSystemService(AudioManager::class.java).mode = AudioManager.MODE_IN_COMMUNICATION
+            context.getSystemService(AudioManager::class.java).run {
+                mode = AudioManager.MODE_IN_COMMUNICATION
+                // Another app may have left it switched off.
+                if (isMicrophoneMute) isMicrophoneMute = false
+            }
             speaker(now.value?.loud == true)
 
             val engine = NTgCalls().also { this.engine = it }
@@ -264,14 +271,23 @@ object Calls {
                 }
             }
             engine.createP2pCall(running)
-            fun device(name: String) = AudioDescription(MediaSource.DEVICE, 48000, 2, name, false)
-            engine.setStreamSources(running, StreamMode.CAPTURE, MediaDescription(device(microphone.metadata), null, null, null))
-            engine.setStreamSources(running, StreamMode.PLAYBACK, MediaDescription(device(speaker.metadata), null, null, null))
+            // The engine only carries the sound, the microphone and the speaker belong to Wire.
+            val own = AudioDescription(MediaSource.EXTERNAL, Wire.RATE, 1, "", false)
+            val id = running
+            val wire = Wire { frame -> engine.sendExternalFrame(id, StreamDevice.MICROPHONE, frame, FrameData(0, VideoRotation.VIDEO_ROTATION_0, 0, 0)) }
+            engine.onFrames { _, mode, device, frames ->
+                if (mode == StreamMode.PLAYBACK && device == StreamDevice.MICROPHONE) Wire.mix(frames.map { it.data })?.let(wire::hear)
+            }
+            engine.setStreamSources(id, StreamMode.CAPTURE, MediaDescription(own, null, null, null))
+            engine.setStreamSources(id, StreamMode.PLAYBACK, MediaDescription(own, null, null, null))
             engine.skipExchange(running, ready.encryptionKey, call.isOutgoing)
             // Straight between the phones only if both allow it: otherwise the other side would learn the address.
             engine.connectP2p(running, ready.servers.map(::server), ready.protocol.libraryVersions.toList(), ready.allowP2p && Prefs.callsDirect, parameters(ready.customParameters))
             while (early.isNotEmpty()) early.removeFirst().let { data -> runCatching { engine.sendSignalingData(running, data) }.onFailure { Log.w("Calls", "packet", it) } }
             if (now.value?.muted == true) engine.mute(running)
+            wire.muted = now.value?.muted == true
+            this.wire.value = wire
+            wire.start()
             Td.scope.launch {
                 delay(PATIENCE)
                 val live = now.value ?: return@launch
@@ -300,6 +316,8 @@ object Calls {
             early.clear()
             val id = running
             running = 0
+            wire.value?.stop()
+            wire.value = null
             runCatching { old?.stop(id) }
             context.getSystemService(AudioManager::class.java).run {
                 clearCommunicationDevice()

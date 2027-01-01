@@ -11,6 +11,8 @@ import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
@@ -58,6 +60,7 @@ sealed interface Place {
     data class Chat(val id: Long, val message: Long = 0) : Place
     data class Info(val id: Long) : Place
     data object New : Place
+    data class Trace(val nick: String = "") : Place
     data object Settings : Place
     data class Part(val name: String) : Place
     data class Picture(val chat: Long, val message: Long) : Place
@@ -118,12 +121,14 @@ fun Root(closed: Boolean, unlock: () -> Unit) = RostTheme {
     val call by Calls.now.collectAsStateWithLifecycle()
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
         Box(Modifier.fillMaxSize()) {
-            val inside = auth is TdApi.AuthorizationStateReady
+            val ready = auth is TdApi.AuthorizationStateReady
+            // While TDLib is still opening, somebody who was signed in sees the chats and not the page for signing in.
+            val inside = ready || Prefs.inside && (auth == null || auth is TdApi.AuthorizationStateWaitTdlibParameters)
             AnimatedContent(if (closed) 2 else if (inside) 1 else 0, label = "gate", transitionSpec = { fadeIn(tween(320)) togetherWith fadeOut(tween(220)) }) { gate ->
                 when (gate) {
                     2 -> Closed(unlock)
                     // The screens of one account have nothing to do with those of another.
-                    1 -> androidx.compose.runtime.key(slot) { Inside() }
+                    1 -> androidx.compose.runtime.key(slot) { Inside(ready) }
                     else -> Login(auth)
                 }
             }
@@ -140,15 +145,15 @@ fun Root(closed: Boolean, unlock: () -> Unit) = RostTheme {
 }
 
 @Composable
-private fun Inside() {
-    LaunchedEffect(Way.asked) {
-        if (Way.asked != 0L) {
+private fun Inside(ready: Boolean) {
+    LaunchedEffect(Way.asked, ready) {
+        if (ready && Way.asked != 0L) {
             Way.chat(Way.asked)
             Way.asked = 0
         }
     }
-    LaunchedEffect(Way.link) {
-        if (Way.link.isNotEmpty()) {
+    LaunchedEffect(Way.link, ready) {
+        if (ready && Way.link.isNotEmpty()) {
             Links.open(Way.link)
             Way.link = ""
         }
@@ -177,7 +182,10 @@ private fun Inside() {
             clip = part > 0f
         },
         transitionSpec = {
-            if (Prefs.still) fadeIn(tween(120)) togetherWith fadeOut(tween(90))
+            if (Prefs.moveScreens == 3) androidx.compose.animation.EnterTransition.None togetherWith androidx.compose.animation.ExitTransition.None
+            else if (Prefs.still) fadeIn(tween(120)) togetherWith fadeOut(tween(90))
+            else if (Prefs.moveScreens == 2) fadeIn(tween(240)) togetherWith fadeOut(tween(200))
+            else if (Prefs.moveScreens == 1) (scaleIn(spring(0.82f, 420f), if (Way.backwards) 1.12f else 0.86f) + fadeIn(tween(170))) togetherWith (scaleOut(tween(230), if (Way.backwards) 0.86f else 1.12f) + fadeOut(tween(170)))
             else if (Way.backwards) (slideInHorizontally(fast) { -it / 4 } + fadeIn(tween(160))) togetherWith (slideOutHorizontally(fast) { it } + fadeOut(tween(180)))
             else (slideInHorizontally(fast) { it } + fadeIn(tween(120))) togetherWith (slideOutHorizontally(fast) { -it / 4 } + fadeOut(tween(200)))
         },
@@ -190,6 +198,7 @@ private fun Inside() {
                     is Place.Chat -> if (Locks.closed(place.id)) LockedChat(place.id) else ChatScreen(place.id, place.message)
                     is Place.Info -> if (Locks.closed(place.id)) LockedChat(place.id) else Info(place.id)
                     Place.New -> NewChat()
+                    is Place.Trace -> TraceScreen(place.nick)
                     Place.Settings -> SettingsScreen()
                     is Place.Part -> SettingsPart(place.name)
                     is Place.Picture -> if (Locks.closed(place.chat)) LockedChat(place.chat) else Viewer(place.chat, place.message)

@@ -1,5 +1,8 @@
 package io.github.rostgram.ui
 
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import android.Manifest
 import android.content.pm.PackageManager
 import androidx.activity.compose.BackHandler
@@ -122,12 +125,18 @@ fun CallScreen(live: Live) {
                 }
             }
             Spacer(Modifier.weight(1f))
+            val wire by Calls.wire.collectAsStateWithLifecycle()
+            val deaf = wire?.deaf?.collectAsStateWithLifecycle()?.value == true
+            val loudness = wire?.level?.collectAsStateWithLifecycle()?.value ?: 0f
+            AnimatedVisibility(deaf && talking && !live.muted) {
+                Text(say("Телефон не даёт звук с микрофона. Проверь, не выключен ли он в шторке", "The phone gives no sound from the microphone. Check if it is switched off in the quick settings"), Modifier.padding(bottom = 18.dp).background(colors.errorContainer, RoundedCornerShape(20.dp)).padding(horizontal = 18.dp, vertical = 12.dp), color = colors.onErrorContainer, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
+            }
             Row(Modifier.fillMaxWidth(), Arrangement.SpaceEvenly, Alignment.CenterVertically) {
                 if (ringing) {
                     Key(Icons.Rounded.CallEnd, say("Отклонить", "Decline"), colors.error, colors.onError) { Calls.hang() }
                     Key(Icons.Rounded.Call, say("Ответить", "Answer"), colors.primary, colors.onPrimary) { answer() }
                 } else if (!live.over) {
-                    Key(if (live.muted) Icons.Rounded.MicOff else Icons.Rounded.Mic, if (live.muted) say("Включить", "Unmute") else say("Микрофон", "Microphone"), if (live.muted) colors.onSurface else colors.surfaceContainerHighest, if (live.muted) colors.surface else colors.onSurface) { Calls.mute() }
+                    Key(if (live.muted) Icons.Rounded.MicOff else Icons.Rounded.Mic, if (live.muted) say("Включить", "Unmute") else say("Микрофон", "Microphone"), if (live.muted) colors.onSurface else colors.surfaceContainerHighest, if (live.muted) colors.surface else colors.onSurface, if (live.muted) 0f else loudness) { Calls.mute() }
                     Key(Icons.Rounded.CallEnd, say("Закончить", "End"), colors.error, colors.onError) { Calls.hang() }
                     Key(Icons.AutoMirrored.Rounded.VolumeUp, say("Динамик", "Speaker"), if (live.loud) colors.onSurface else colors.surfaceContainerHighest, if (live.loud) colors.surface else colors.onSurface) { Calls.loud() }
                 }
@@ -138,10 +147,13 @@ fun CallScreen(live: Live) {
 }
 
 @Composable
-private fun Key(icon: ImageVector, name: String, back: Color, front: Color, onClick: () -> Unit) {
+private fun Key(icon: ImageVector, name: String, back: Color, front: Color, level: Float = 0f, onClick: () -> Unit) {
     val color by animateColorAsState(back, label = "key")
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Box(Modifier.size(78.dp).press(RoundedCornerShape(50), onClick = onClick).background(color), contentAlignment = Alignment.Center) { Icon(icon, name, Modifier.size(32.dp), front) }
+        // The ring grows with the voice: the person sees that the microphone hears them.
+        val ring by animateFloatAsState(level, tween(90), label = "voice")
+        val glow = MaterialTheme.colorScheme.primary
+        Box(Modifier.size(78.dp).drawBehind { if (ring > 0.02f) drawCircle(glow.copy(alpha = 0.35f), size.minDimension / 2 * (1 + ring * 0.42f)) }.press(RoundedCornerShape(50), onClick = onClick).background(color), contentAlignment = Alignment.Center) { Icon(icon, name, Modifier.size(32.dp), front) }
         Text(name, Modifier.padding(top = 8.dp), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }

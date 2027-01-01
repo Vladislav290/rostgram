@@ -48,11 +48,12 @@ class ShotTest {
         Demo.fill()
     }
 
-    private fun shot(name: String, palette: String = "sprout", mode: Int = 2, black: Boolean = false, content: @Composable () -> Unit) {
+    private fun shot(name: String, palette: String = "sprout", mode: Int = 2, black: Boolean = false, wait: String = "", content: @Composable () -> Unit) {
         Prefs.palette = palette
         Prefs.mode = mode
         Prefs.black = black
         rule.setContent { RostTheme { Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) { Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface)) { content() } } } }
+        if (wait.isNotEmpty()) rule.waitUntil(20_000) { rule.onAllNodes(androidx.compose.ui.test.hasText(wait)).fetchSemanticsNodes().isNotEmpty() }
         rule.mainClock.advanceTimeBy(1500)
         rule.waitForIdle()
         val folder = File(System.getProperty("shots") ?: "shots").apply { mkdirs() }
@@ -63,6 +64,14 @@ class ShotTest {
     @Test fun chatsLight() = shot("chats-light", mode = 1) { io.github.rostgram.ui.Chats() }
     @Test fun chat() = shot("chat") { io.github.rostgram.ui.ChatScreen(Demo.ANNA, 0) }
     @Test fun chroma() { Prefs.calm = false; Prefs.chroma = 2; shot("chroma") { io.github.rostgram.ui.ChatScreen(Demo.ANNA, 0) } }
+    @Test fun chromaLight() { Prefs.calm = false; Prefs.chroma = 2; shot("chroma-light", "sky", 1) { io.github.rostgram.ui.ChatScreen(Demo.ANNA, 0) } }
+    @Test fun honey() { Prefs.calm = false; Prefs.chroma = 2; shot("honey", "honey") { io.github.rostgram.ui.ChatScreen(Demo.ANNA, 0) } }
+    @Test fun motion() { Prefs.calm = false; shot("motion") { SettingsPart("look") } }
+    @Test fun ready() { Prefs.ready = "Уже еду\nПерезвоню через 10 минут\nСпасибо!"; shot("ready") { SettingsPart("ready") } }
+    private fun trace(running: Boolean) = io.github.rostgram.core.Trace.Report("sprout_demo", 1_790_000_000_000, 900, if (running) 412 else 900, 31, listOf("GitHub" to 1, "GitLab" to 1, "Steam" to 2, "Mastodon" to 0, "Habr" to 0, "SoundCloud" to 3).map { (n, k) -> io.github.rostgram.core.Trace.Hit(n, "https://${n.lowercase()}.example/sprout_demo", k) }.sortedBy { it.kind }, running)
+    @Test fun trace() { io.github.rostgram.core.Trace.now.value = trace(false); shot("trace") { io.github.rostgram.ui.TraceScreen("") }; io.github.rostgram.core.Trace.now.value = null }
+    @Test fun number() = shot("number", wait = "Найти в Telegram") { io.github.rostgram.ui.TraceScreen("+7 912 345-67-89") }
+    @Test fun traceRuns() { Prefs.calm = false; io.github.rostgram.core.Trace.now.value = trace(true); shot("trace-runs", "iris", 1) { io.github.rostgram.ui.TraceScreen("") }; io.github.rostgram.core.Trace.now.value = null }
     @Test fun chatLight() = shot("chat-light", "sky", 1) { io.github.rostgram.ui.ChatScreen(Demo.ANNA, 0) }
     @Test fun chatBlack() = shot("chat-black", "iris", 2, true) { io.github.rostgram.ui.ChatScreen(Demo.GROUP, 0) }
     @Test fun unsafe() { io.github.rostgram.core.Guard.signs.value = listOf("/data/local/tmp/ksud"); shot("unsafe") { io.github.rostgram.ui.Chats() }; io.github.rostgram.core.Guard.signs.value = emptyList() }

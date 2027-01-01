@@ -14,6 +14,9 @@ The code in this repository is under the GNU General Public License, version 3 o
 | [RustCrypto](https://github.com/RustCrypto): aes-gcm, scrypt, hmac, sha2 | MIT or Apache 2.0 | the cipher of chats with a phrase |
 | [Jetpack Compose, Media3](https://developer.android.com/jetpack) and [Material Icons](https://fonts.google.com/icons) | Apache 2.0 | the interface and video |
 | [Coil](https://github.com/coil-kt/coil), [Lottie](https://github.com/airbnb/lottie-android), [ZXing](https://github.com/zxing/zxing) | Apache 2.0 | pictures, animated stickers, QR codes |
+| [WhatsMyName](https://github.com/WebBreacher/WhatsMyName) | CC BY-SA 4.0 | the list of sites for the search by nickname, shortened by `tools/sites.py`; `assets/sites.json` stays under this license |
+| [Maigret](https://github.com/soxoj/maigret) | MIT, Copyright (c) Soxoj | more sites for the same list |
+| [libphonenumber](https://github.com/google/libphonenumber) | Apache 2.0 | country, region and operator of a phone number, without the network |
 | [Onest](https://github.com/simpals/onest) | OFL 1.1 | the font |
 
 This product uses software developed by the Tor Project but is not produced, sponsored or endorsed by it.

@@ -9,9 +9,16 @@ import java.util.concurrent.ConcurrentHashMap
 /** How far a file has come. */
 data class FileState(val id: Int, val path: String?, val part: Float, val moving: Boolean, val size: Long)
 
+/** The size for a bubble: sharp enough there, and half as heavy as the next one, which only the whole screen needs. */
+fun TdApi.Photo.forChat(): TdApi.PhotoSize? = size(780)
+
+/** The smallest size with at least so many pixels on the longer side, or the biggest one. */
+fun TdApi.Photo.size(side: Int): TdApi.PhotoSize? = sizes.filter { maxOf(it.width, it.height) >= side }.minByOrNull { it.width * it.height } ?: sizes.maxByOrNull { it.width * it.height }
+
 object Files {
     private val states = ConcurrentHashMap<Int, MutableStateFlow<FileState>>()
-    private val asked = ConcurrentHashMap.newKeySet<Int>()
+    /** What was asked for, and how urgently. */
+    private val asked = ConcurrentHashMap<Int, Int>()
 
     fun start() = Td.listen { update ->
         when (update) {
@@ -51,10 +58,24 @@ object Files {
 
     /** Starts the download once. The higher the number, the sooner, up to 32. */
     fun load(id: Int, priority: Int = 8) {
-        if (id == 0 || states[id]?.value?.path != null || !asked.add(id)) return
+        if (id == 0 || states[id]?.value?.path != null) return
+        // What was only brought ahead moves to the front when it comes onto the screen.
+        if ((asked[id] ?: 0) >= priority) return
+        asked[id] = priority
         Td.scope.launch {
             val file = Td.call { TdApi.DownloadFile(id, priority, 0, 0, false) }
             if (file == null) asked.remove(id) else states.getOrPut(id) { MutableStateFlow(read(file)) }.value = read(file)
+        }
+    }
+
+    /** What the person will most likely look at next. The picture is there before it is scrolled to. */
+    fun ahead(message: TdApi.Message, priority: Int = 3) {
+        if (!Prefs.photosNow || message.selfDestructType != null) return
+        when (val content = message.content) {
+            is TdApi.MessagePhoto -> if (!content.isSecret) content.photo.forChat()?.photo?.let { load(it.id, priority) }
+            is TdApi.MessageVideo -> if (!content.isSecret) (content.cover?.forChat()?.photo ?: content.video.thumbnail?.file)?.let { load(it.id, priority) }
+            is TdApi.MessageSticker -> load(content.sticker.sticker.id, priority)
+            is TdApi.MessageVoiceNote -> load(content.voiceNote.voice.id, priority)
         }
     }
 

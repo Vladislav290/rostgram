@@ -166,10 +166,10 @@ fun Count(value: Int, quiet: Boolean, modifier: Modifier = Modifier) {
     Surface(
         modifier.graphicsLayer { scaleX = scale.value; scaleY = scale.value },
         shape = leaf(50, 18),
-        color = if (quiet) MaterialTheme.colorScheme.surfaceContainerHighest else MaterialTheme.colorScheme.primary,
+        color = if (quiet) MaterialTheme.colorScheme.surfaceContainerHighest else Color.Transparent,
         contentColor = if (quiet) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onPrimary,
     ) {
-        Box(Modifier.widthIn(min = 22.dp).height(22.dp).padding(horizontal = 6.dp), contentAlignment = Alignment.Center) {
+        Box((if (quiet) Modifier else Modifier.background(accentBrush())).widthIn(min = 22.dp).height(22.dp).padding(horizontal = 6.dp), contentAlignment = Alignment.Center) {
             AnimatedContent(value, label = "count", transitionSpec = {
                 val up = targetState > initialState
                 (slideInVertically { if (up) it else -it } + fadeIn()) togetherWith (slideOutVertically { if (up) -it else it } + fadeOut()) using SizeTransform(clip = false)

@@ -1,5 +1,11 @@
 package io.github.rostgram.ui
 
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Celebration
+import androidx.compose.material.icons.rounded.Gradient
+import androidx.compose.material.icons.rounded.Waves
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.TravelExplore
 import io.github.rostgram.core.Backup
 import androidx.compose.material.icons.rounded.Bookmark
 import androidx.compose.material.icons.rounded.Backup
@@ -132,6 +138,10 @@ fun SettingsScreen() {
             Line(say("Устройства", "Devices"), say("Где открыт твой аккаунт", "Where your account is open"), Icons.Rounded.Devices, tint(250f), Color.White, onClick = { Way.go(Place.Part("devices")) }, arrow = true)
         }
         Group {
+            Line(say("Разведка", "Lookup"), say("Ник, номер, почта, сайт", "Nickname, number, mail, site"), Icons.Rounded.TravelExplore, tint(190f), Color.White, onClick = { Way.go(Place.Trace()) }, arrow = true)
+            Line(say("Быстрые ответы", "Ready answers"), say("Под рукой в каждом чате", "At hand in every chat"), Icons.Rounded.Bolt, tint(20f), Color.White, onClick = { Way.go(Place.Part("ready")) }, arrow = true)
+        }
+        Group {
             Line(say("Оформление", "Look"), say("Темы, текст, плавность", "Themes, text, motion"), Icons.Rounded.Palette, tint(350f), Color.White, onClick = { Way.go(Place.Part("look")) }, arrow = true)
             Line(say("Работа и память", "Work and storage"), say("Уведомления, загрузка, кэш", "Notifications, downloads, cache"), Icons.Rounded.Storage, tint(70f), Color.White, onClick = { Way.go(Place.Part("work")) }, arrow = true)
             Line(say("О приложении", "About"), "RostGram ${BuildConfig.VERSION_NAME}", Icons.Rounded.Info, tint(205f), Color.White, onClick = { Way.go(Place.Part("about")) }, arrow = true)
@@ -148,6 +158,7 @@ fun SettingsPart(name: String) {
         "devices" -> say("Устройства", "Devices")
         "look" -> say("Оформление", "Look")
         "work" -> say("Работа и память", "Work and storage")
+        "ready" -> say("Быстрые ответы", "Ready answers")
         "profile" -> say("Профиль", "Profile")
         else -> say("О приложении", "About")
     }
@@ -161,6 +172,7 @@ fun SettingsPart(name: String) {
                 "look" -> LookPart()
                 "work" -> Work()
                 "profile" -> Profile()
+                "ready" -> Ready()
                 else -> About()
             }
             Spacer(Modifier.navigationBarsPadding().height(24.dp))
@@ -350,8 +362,28 @@ private fun LookPart() {
         }
         val options = listOf(0) + rates.filter { it >= 60 }
         Choice(say("Частота экрана, Гц", "Refresh rate, Hz"), options.map { if (it == 0) say("Авто", "Auto") else "$it" }, options.indexOf(Prefs.hertz).coerceAtLeast(0)) { Prefs.hertz = options[it] }
+        if (!Prefs.calm) {
+            Choice(say("Переход между экранами", "Way between screens"), listOf(say("Сдвиг", "Slide"), say("Глубина", "Depth"), say("Туман", "Fade"), say("Нет", "None")), Prefs.moveScreens) { Prefs.moveScreens = it }
+            Toggle(say("Сообщения выпрыгивают", "Messages jump out"), say("Из угла того, кто пишет", "Out of the corner of the one who writes"), Icons.Rounded.AutoAwesome, Prefs.moveBubbles) { Prefs.moveBubbles = it }
+            Toggle(say("Чаты появляются волной", "Chats come in a wave"), icon = Icons.Rounded.Waves, on = Prefs.moveLists) { Prefs.moveLists = it }
+            Toggle(say("Живой фон чата", "Living background"), say("Поворачивается с каждым сообщением", "It turns with every message"), Icons.Rounded.Gradient, Prefs.moveBack) { Prefs.moveBack = it }
+            Toggle(say("Салют и сердца", "Confetti and hearts"), say("На реакции и поздравления", "For reactions and congratulations"), Icons.Rounded.Celebration, Prefs.moveBurst) { Prefs.moveBurst = it; if (it) Burst.fire("") }
+        }
         Toggle(say("Меньше движения", "Less motion"), say("Спокойные переходы, стикеры и GIF стоят на месте", "Calm transitions, stickers and GIFs stand still"), Icons.Rounded.Animation, Prefs.calm) { Prefs.calm = it }
     }
+}
+
+/** Short answers of one's own. They stand in the "+" menu of every chat. */
+@Composable
+private fun Ready() {
+    var text by remember { mutableStateOf("") }
+    val all = Prefs.ready.lines().filter { it.isNotBlank() }
+    Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        OutlinedTextField(text, { text = it.replace('\n', ' ').take(300) }, Modifier.weight(1f), placeholder = { Text(say("Новый ответ", "New answer")) }, shape = RoundedCornerShape(26.dp), maxLines = 3)
+        Box(Modifier.padding(start = 10.dp).size(54.dp).press(Round, enabled = text.isNotBlank()) { Prefs.ready = (all + text.trim()).distinct().takeLast(12).joinToString("\n"); text = "" }.background(accentBrush()), contentAlignment = Alignment.Center) { Icon(Icons.Rounded.Check, say("Сохранить", "Save"), tint = MaterialTheme.colorScheme.onPrimary) }
+    }
+    if (all.isNotEmpty()) Group { for (one in all) Line(one, onClick = null) { IconButton({ Prefs.ready = all.filter { it != one }.joinToString("\n") }) { Icon(Icons.Rounded.Close, say("Удалить", "Delete")) } } }
+    Note(say("В чате нажми «+», и ответ встанет в поле сообщения", "Press “+” in a chat, and the answer goes into the message field"))
 }
 
 private fun take(context: android.content.Context, uri: Uri) = Td.act {
@@ -392,8 +424,8 @@ internal fun Choice(title: String, names: List<String>, chosen: Int, choose: (In
             names.forEachIndexed { i, name ->
                 val on = i == chosen
                 val round by animateDpAsState(if (on) 22.dp else 10.dp, spring(0.6f, 500f), label = "choice")
-                Surface(Modifier.weight(1f).press(RoundedCornerShape(round)) { choose(i) }, RoundedCornerShape(round), if (on) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHighest, if (on) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant) {
-                    Text(name, Modifier.padding(vertical = 12.dp), style = if (names.size > 4) MaterialTheme.typography.labelMedium else MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center, maxLines = 1)
+                Surface(Modifier.weight(1f).press(RoundedCornerShape(round)) { choose(i) }, RoundedCornerShape(round), if (on) Color.Transparent else MaterialTheme.colorScheme.surfaceContainerHighest, if (on) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant) {
+                    Text(name, (if (on) Modifier.background(accentBrush()) else Modifier).padding(vertical = 12.dp), style = if (names.size > 4) MaterialTheme.typography.labelMedium else MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center, maxLines = 1)
                 }
             }
         }

@@ -1,5 +1,7 @@
 package io.github.rostgram.ui
 
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.ui.draw.shadow
 import io.github.rostgram.core.Locks
 import androidx.compose.material.icons.rounded.GppBad
 import androidx.compose.material.icons.rounded.VpnLock
@@ -59,7 +61,6 @@ import androidx.compose.material.icons.rounded.Verified
 import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LoadingIndicator
@@ -135,9 +136,9 @@ fun Chats() {
                         val round by animateDpAsState(if (chosen) 20.dp else 12.dp, spring(0.6f, 500f), label = "chip")
                         Surface(
                             Modifier.press(RoundedCornerShape(round)) { scope.launch { pager.animateScrollToPage(i) } }, RoundedCornerShape(round),
-                            color = if (chosen) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHigh,
+                            color = if (chosen) Color.Transparent else MaterialTheme.colorScheme.surfaceContainerHigh,
                             contentColor = if (chosen) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
-                        ) { Text(folders[i].name.ifEmpty { say("Все", "All") }, Modifier.padding(horizontal = 18.dp, vertical = 10.dp), style = MaterialTheme.typography.labelLarge) }
+                        ) { Text(folders[i].name.ifEmpty { say("Все", "All") }, (if (chosen) Modifier.background(accentBrush()) else Modifier).padding(horizontal = 18.dp, vertical = 10.dp), style = MaterialTheme.typography.labelLarge) }
                     }
                 }
             }
@@ -150,7 +151,10 @@ fun Chats() {
             if (Style.now.bar && !searching) BottomBar()
         }
         AnimatedVisibility(!searching && !Style.now.bar, Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(20.dp), enter = androidx.compose.animation.scaleIn() + fadeIn(), exit = androidx.compose.animation.scaleOut() + fadeOut()) {
-            ExtendedFloatingActionButton({ Text(say("Написать", "Write")) }, { Icon(Icons.Rounded.Edit, null) }, { Way.go(Place.New) }, expanded = top, shape = leaf(50, 22), containerColor = MaterialTheme.colorScheme.primary, contentColor = MaterialTheme.colorScheme.onPrimary)
+            Row(Modifier.shadow(10.dp, Round, spotColor = MaterialTheme.colorScheme.primary, ambientColor = MaterialTheme.colorScheme.primary).press(Round) { Way.go(Place.New) }.background(accentBrush()).height(58.dp).padding(horizontal = 18.dp), verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Rounded.Edit, say("Написать", "Write"), tint = MaterialTheme.colorScheme.onPrimary)
+                AnimatedVisibility(top) { Text(say("Написать", "Write"), Modifier.padding(start = 12.dp, end = 4.dp), color = MaterialTheme.colorScheme.onPrimary, style = MaterialTheme.typography.labelLarge, maxLines = 1) }
+            }
         }
     }
 }
@@ -207,6 +211,8 @@ private fun Head(searching: Boolean, query: String, type: (String) -> Unit, sear
     if (accounts) AccountSheet { accounts = false }
 }
 
+private val waved = HashSet<Int>()
+
 @Composable
 fun ChatList(folder: Folder, state: LazyListState = rememberLazyListState(), archive: Boolean = false) {
     val rows by remember(folder.id) { Store.list(folder.id) }.collectAsStateWithLifecycle()
@@ -224,6 +230,9 @@ fun ChatList(folder: Folder, state: LazyListState = rememberLazyListState(), arc
         else Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { LoadingIndicator(Modifier.size(56.dp)) }
         return
     }
+    // The wave runs once for each start of the app, not each time the person comes back.
+    val seen = remember(folder.id) { folder.id in waved }
+    LaunchedEffect(folder.id) { waved += folder.id }
     LazyColumn(Modifier.fillMaxSize(), state, contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 2.dp, bottom = 100.dp + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding())) {
         if (archive && stored.isNotEmpty()) item("archive", "archive") {
             Row(Modifier.animateItem().fillMaxWidth().press(RoundedCornerShape(20.dp)) { Way.go(Place.Archive) }.padding(horizontal = 12.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -233,7 +242,7 @@ fun ChatList(folder: Folder, state: LazyListState = rememberLazyListState(), arc
                 if (unread > 0) Count(unread, true)
             }
         }
-        items(rows, { it.id }, { "chat" }) { row -> ChatLine(row, folder, Modifier.animateItem(placementSpec = spring(0.82f, Spring.StiffnessMediumLow))) }
+        itemsIndexed(rows, { _, it -> it.id }, { _, _ -> "chat" }) { i, row -> ChatLine(row, folder, Modifier.cascade(i, seen).animateItem(placementSpec = spring(0.82f, Spring.StiffnessMediumLow))) }
     }
 }
 
